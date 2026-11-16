@@ -10,8 +10,13 @@
   var ALL = [], add0 = D.add;
   D.add = function (d) { ALL.push(d); return add0.apply(D, arguments); };
   var R = window.R || function () { return null; };
+  // English(lang.js가 en일 때만 intro-scenes.en.js가 SCENES_EN을 둔다): 데이터 배열·칩·부분 이름·둘러보기 장면은 만들 때 바꾸고,
+  // 맨 끝에서 모든 장면을 한 번 더 훑는다. 한국어일 때는 TR이 그대로 돌려준다.
+  var EN = window.SCENES_EN || null;
+  function TR(x) { return EN ? EN.tr(x) : x; }
+  var L = window.L || function (ko) { return ko; };
 
-  D.parts([
+  D.parts(TR([
     { n: 0, name: "시작", color: "#8fd0ff" },
     { n: 1, name: "AI와 일하기", color: "#b49cf2" },
     { n: 2, name: "매일 여는 화면", color: "#6fb6ea" },
@@ -20,7 +25,7 @@
     { n: 5, name: "학교 생활", color: "#f5a524" },
     { n: 6, name: "우리 학교에서도 하려면", color: "#e59a7a" },
     { n: 7, name: "마무리", color: "#8fd0ff" }
-  ]);
+  ]));
 
   var css = document.createElement("style");
   css.textContent = `
@@ -229,19 +234,21 @@
   function darkBg(art, flip) {
     return '<div class="art-wrap' + (flip ? " flip" : "") + '"><img src="img/art/' + art + '.jpg" alt=""></div><div class="shade"></div><div class="grain"></div><div class="vignette"></div>';
   }
-  function chips(list) { return '<div class="chiprow">' + list.map(function (c) { return '<span class="chip ' + (c.c || "") + '">' + c.t + "</span>"; }).join("") + "</div>"; }
+  function chips(list) { return '<div class="chiprow">' + list.map(function (c) { return '<span class="chip ' + (c.c || "") + '">' + TR(c.t) + "</span>"; }).join("") + "</div>"; }
 
   // 부분 시작
   function opener(o) {
+    TR(o);
+    var pn = L(o.part + "부 · ", "Part " + o.part + " · ");
     D.add({
-      id: "op" + o.part, part: o.part, label: o.part + "부 · " + D.PARTS[o.part].name, kind: "dark", min: 0.3, trans: "whip", opener: o,
+      id: "op" + o.part, part: o.part, label: pn + D.PARTS[o.part].name, kind: "dark", min: 0.3, trans: "whip", opener: o,
       notes: o.notes,
       html: darkBg(o.art, o.flip) +
         '<div class="op-num">' + String(o.part).padStart(2, "0") + "</div>" +
-        '<p class="op-kicker"><span>' + o.part + "부 · " + D.PARTS[o.part].name + "</span></p>" +
+        '<p class="op-kicker"><span>' + pn + D.PARTS[o.part].name + "</span></p>" +
         '<h2 class="op-title">' + o.lines.map(function (l) { return '<span class="ln">' + l + "</span>"; }).join("") + "</h2>" +
-        '<div class="op-ba"><div class="row was"><span class="lbl">전에는</span><span class="txt">' + o.was + '<i class="strike"></i></span></div>' +
-        '<div class="row now"><span class="lbl">이제는</span><span class="txt">' + o.now + '<i class="hl"></i></span></div></div>' +
+        '<div class="op-ba"><div class="row was"><span class="lbl">' + L("전에는", "Before") + '</span><span class="txt">' + o.was + '<i class="strike"></i></span></div>' +
+        '<div class="row now"><span class="lbl">' + L("이제는", "Now") + '</span><span class="txt">' + o.now + '<i class="hl"></i></span></div></div>' +
         '<p class="op-part">PART ' + String(o.part).padStart(2, "0") + " / 07</p>",
       build: function (el, A) {
         return [function (A) {
@@ -265,6 +272,7 @@
 
   // 둘러보기: 왼쪽 요점, 오른쪽 휴대폰(넘길 때마다 요점 하나 · 화면 이동 · 동그라미)
   function show(o) {
+    TR(o);
     o.screens = o.screens.map(ext); // 둘러보기(tour.html)도 이 이름으로 그림을 연다
     D.add({
       id: o.id, part: o.part, label: o.label, kind: "light practice", min: o.min, notes: o.notes, trans: o.trans || "push", guide: o,
@@ -293,7 +301,7 @@
           if (A.$(".side-note")) A.rise(".side-note", { delay: 520 + lis.length * 70, y: 20 });
           P = A.phone(".cam", o.phone);
           P.enter({ delay: 160 });
-          A.lt({ tag: "둘러보기", title: o.ltTitle || strip(o.title), sub: o.sub || "화면 속 이름·내용은 모두 예시입니다", delay: 1000, tone: "" });
+          A.lt({ tag: L("둘러보기", "Walkthrough"), title: o.ltTitle || strip(o.title), sub: o.sub || L("화면 속 이름·내용은 모두 예시입니다", "All names and content on screen are examples"), delay: 1000, tone: "" });
         }];
         o.steps.forEach(function (st, i) {
           beats.push(function (A) {
@@ -342,12 +350,12 @@
     }
   });
 
-  var HOOK_WORDS = [
+  var HOOK_WORDS = TR([
     ["이번 주 학사일정은?", 150, 150, 40, -4], ["등교지도 누구 차례?", 1240, 120, 44, 3], ["빈 교실 어디?", 680, 210, 52, -2],
     ["급식 메뉴", 1560, 300, 38, 5], ["평가계획서 제출했나요?", 120, 380, 46, 2], ["가정통신문 번호", 1290, 470, 42, -3],
     ["복합기 수리 요청", 200, 620, 40, 4], ["진도 어디까지 나갔지?", 1180, 690, 48, -2], ["회의 서명 받으러 한 바퀴", 140, 850, 42, -3],
     ["6교시 누가 들어가요?", 1380, 880, 44, 3], ["넵? 읽으셨어요?", 760, 900, 40, 2], ["그 자료 어느 폴더에?", 720, 60, 38, -5]
-  ];
+  ]);
   D.add({
     id: "hook", part: 0, label: "여는 이야기", kind: "dark", min: 1, trans: "fade",
     notes: "1단계: 선생님 하루에 흩어진 질문들입니다. “이 질문들, 하루에 몇 번 하시나요?” 메신저·단체방·게시판·종이·엑셀에 흩어져 있습니다.<br>2단계: 넘기면 낱말이 아래 탭 가운데 <b>AI 단추</b>로 모입니다. <b>“이 일들을 이제 AI에게 말로 부탁합니다.”</b> 메뉴를 찾아 들어가지 않아도, 말하면 AI가 학교 자료를 찾아 답하고 카드로 초안까지 만듭니다. 다음 장면에서 실제 화면으로 보여 드립니다.",
@@ -459,7 +467,7 @@
     notes: "첫 묶음이 이 앱의 핵심, <b>AI와 일하기</b>입니다. 아래 탭 가운데 AI 해죠는 학교 자료를 찾아 답하고, 부탁하면 확인 카드로 초안을 만듭니다. 먼저 AI로 무엇을 할 수 있는지 한 장으로 보고, 실제 화면과 <b>AI가 하지 않는 다섯 가지</b>를 봅니다. 원칙은 하나 — <b>AI는 초안까지, 누르는 건 선생님</b>."
   });
 
-  var HUB = [
+  var HUB = TR([
     ["학사일정·시간표·급식", "이번 주 학사일정 알려 줘", "요일별 답"],
     ["자료실·공유 드라이브", "상담 기록지 양식 어디 있어?", "출처와 함께 답"],
     ["수업교체", "목요일 4~7교시 출장, 교체해 줘", "교체안 카드"],
@@ -468,8 +476,8 @@
     ["가정통신문", "공개수업 가정통신문 초안 써 줘", "초안·번호"],
     ["신청", "2-3 교실 전자칠판 수리 요청해 줘", "수리·도서관"],
     ["수업 자료", "논설문 근거 찾기 학습지 만들어 줘", "한글 파일"]
-  ];
-  var HUB_REST = ["홈·빼꼼·알림", "시간표·진도", "전자칠판", "분실물 함·구기대회·보건실", "세특 도우미(따로)"];
+  ]);
+  var HUB_REST = TR(["홈·빼꼼·알림", "시간표·진도", "전자칠판", "분실물 함·구기대회·보건실", "세특 도우미(따로)"]);
   D.add({
     id: "map", part: 1, label: "AI로 할 수 있는 것", kind: "light", min: 1.5,
     tour: { title: "가운데 AI, 둘레에 학교 일", html: '<p>아래 탭 가운데 AI에게 말하면, 학교 일마다 답이나 확인 카드가 됩니다.</p><div class="t-grid">' + HUB.map(function (x) { return '<div class="t-box"><b>' + x[0] + "</b><span>「" + x[1] + "」 → " + x[2] + "</span></div>"; }).join("") + '</div><p>그 밖에 매일 여는 화면: ' + HUB_REST.join(" · ") + "</p>" },
@@ -519,13 +527,13 @@
     notes: "부탁하면 AI가 <b>확인 카드</b>를 만듭니다: 가정통신문 초안과 번호, 기기 수리 요청, 넵, 회의 서명부, 학습지·퀴즈(한글 파일), 수업교체안. 묻기 전에 알아서 채우고(날짜를 말하지 않으면 그럴듯한 날을 넣고 밝힘), 선생님은 카드에서 고친 뒤 <b>직접 눌러야</b> 실제로 등록되거나 보내집니다. AI가 넵을 대신 보내는 길은 일부러 만들지 않았습니다."
   });
 
-  var AIRULES = [
+  var AIRULES = TR([
     ["대신 보내지 않습니다", "넵·신청·서명부는 확인 카드까지. 보내기·등록은 선생님이 누를 때만."],
     ["링크를 열지 않습니다", "선생님 글의 주소만 서버가 읽고(학교 내부 주소 차단), 답에는 바깥 링크·그림을 그리지 않아 숨은 지시로 정보가 새지 않게."],
     ["원문을 남기지 않습니다", "붙인 파일과 드라이브 글은 그 대화 동안만. 드라이브는 읽기 전용 계정, 사진·영상은 읽지 않음."],
     ["대화는 본인만", "👍👎 평가에는 대화 내용을 담지 않고, 선생님이 「보내기」를 누른 한 번만."],
     ["한도를 정합니다", "하루 60개, 깊게 생각하기 5번. 매일 도는 요약은 가벼운 모델로 비용을 아낍니다."]
-  ];
+  ]);
   D.add({
     id: "airules", part: 1, label: "AI가 하지 않는 것", kind: "light", min: 1.2,
     tour: { title: "AI가 하지 않는 것", html: '<div class="t-grid">' + AIRULES.map(function (r) { return '<div class="t-box"><b>' + r[0] + "</b><span>" + r[1] + "</span></div>"; }).join("") + "</div>" },
@@ -562,7 +570,7 @@
     notes: "AI 다음은 매일 여는 화면입니다. 선생님 하루를 따라가 본 뒤 홈, 빼꼼, 알림을 봅니다. 하루에 가장 많이 보는 곳이라, 여기서 매일 쓸 이유를 만들었습니다."
   });
 
-  var DAY = [
+  var DAY = TR([
     ["07:50", "아침 알림", "「내 줄」이 맨 위 — 내 당번·바뀐 내 수업·겹치는 일정·오늘 마감 넵", "자동"],
     ["08:45", "교실 칠판 쪽지", "수업이 바뀐 반 칠판 귀퉁이에 「오늘 바뀐 수업」", "자동"],
     ["수업 중", "시간표 「지금」", "빈 교실·공강인 선생님을 그 자리에서", ""],
@@ -571,7 +579,7 @@
     ["오후", "AI에게 부탁", "가정통신문 번호·학부모 답장 초안·학습지", ""],
     ["15:30", "새 문서 요약", "공유 드라이브에 새로 만든 문서를 한두 문장으로", "자동"],
     ["금 15:00", "다음 주 미리 보기", "마감 넵·수업 교체·나와 관련된 일정", "자동"]
-  ];
+  ]);
   D.add({
     id: "day", part: 2, label: "선생님의 하루", kind: "light", min: 1.5, tour: { title: "아침 7시 50분부터, 금요일 오후까지", html: '<ol class="t-time">' + DAY.map(function (d) { return '<li><span class="tm">' + d[0] + "</span>" + (d[3] ? '<span class="ch">' + d[3] + "</span>" : "") + "<b>" + d[1] + "</b><span>" + d[2] + "</span></li>"; }).join("") + "</ol>" },
     notes: "선생님 하루를 따라가 보면 이렇습니다. <b>아침 7시 50분</b> 알림 맨 위에 “나에게만 해당하는 줄”이 옵니다. <b>8시 45분</b>에는 수업이 바뀐 반 교실 칠판에 쪽지가 저절로 붙습니다. 수업 중에는 시간표에서 빈 교실을, 쉬는 시간엔 넵을 한 번에. 점심 알림, 오후엔 AI에게 부탁, <b>3시 30분</b>엔 공유 드라이브 새 문서 요약, <b>금요일 3시</b>엔 다음 주 미리 보기. <b>‘자동’ 표시</b>는 선생님이 아무것도 안 해도 오는 것입니다.",
@@ -767,10 +775,10 @@
 
   D.add({
     id: "s-tv", part: 4, label: "교실 칠판 모습", kind: "light", min: 1.5,
-    tour: { title: "교실 칠판에는 이렇게", html: '<div class="t-grid">' + [["idle", "평소 — 반 이름과 큰 시계, 왼쪽 아래 [지난 알림]·[작은 창]·[분실물 함]·[숨기기]"], ["lunch", "점심시간 — 큰 시계 아래 분실물 띠(사진이 흘러가고 찾으러 갈 교무실을 크게)"], ["notice-photo", "안내 — 사진은 크게, 글은 아래"], ["memo", "8:45 — 수업이 바뀐 반에 「오늘 바뀐 수업」 쪽지"], ["alert", "긴급 — 빨간 전체 화면과 경보음"], ["voice", "음성 — 「띵」 뒤 두 번, [다시 듣기]"], ["inclass-composite", "수업 중 — 30초 뒤 숨고 안내는 구석 포스트잇(합성 그림)"]].map(function (x) { return '<div class="t-box"><img src="img/board/' + x[0] + '.jpg" alt="" loading="lazy" style="width:100%;border-radius:8px"><span>' + x[1] + "</span></div>"; }).join("") + "</div>" },
+    tour: { title: "교실 칠판에는 이렇게", html: '<div class="t-grid">' + TR([["idle", "평소 — 반 이름과 큰 시계, 왼쪽 아래 [지난 알림]·[작은 창]·[분실물 함]·[숨기기]"], ["lunch", "점심시간 — 큰 시계 아래 분실물 띠(사진이 흘러가고 찾으러 갈 교무실을 크게)"], ["notice-photo", "안내 — 사진은 크게, 글은 아래"], ["memo", "8:45 — 수업이 바뀐 반에 「오늘 바뀐 수업」 쪽지"], ["alert", "긴급 — 빨간 전체 화면과 경보음"], ["voice", "음성 — 「띵」 뒤 두 번, [다시 듣기]"], ["inclass-composite", "수업 중 — 30초 뒤 숨고 안내는 구석 포스트잇(합성 그림)"]]).map(function (x) { return '<div class="t-box"><img src="img/board/' + x[0] + '.jpg" alt="" loading="lazy" style="width:100%;border-radius:8px"><span>' + x[1] + "</span></div>"; }).join("") + "</div>" },
     notes: "교실 칠판에는 이렇게 뜹니다. 평소엔 반 이름과 큰 시계. " + (window.BOARD_BTNS ? window.BOARD_BTNS.notes : "") + " <b>점심시간</b>에는 그 아래 <b>분실물 띠</b>가 붙어 보관 중인 물건 사진이 옆으로 흘러가고, 찾으러 갈 교무실이 크게 보입니다(학생용 QR은 교실에 인쇄해 붙입니다). 안내는 사진이 위에 크게. 아침 8시 45분에는 <b>수업이 바뀐 반 칠판 귀퉁이에 「오늘 바뀐 수업」 쪽지가 저절로</b> 붙습니다(사유 없이 교시·과목·교실만). 긴급은 빨간 전체 화면, 음성 안내에는 [다시 듣기]. 칠판 창 프로그램이 깔린 교실은 수업이 시작하면 30초 뒤 칠판이 저절로 숨고, 수업 중에 온 안내는 구석 포스트잇으로만 뜹니다(마지막 그림은 합성). 교실 PC 화면보호기도 학교 보안 점검 기준을 지키며 칠판을 띄웁니다.",
     html: chips([{ t: "수업" }, { t: "교실 칠판", c: "ghost" }]) + '<h2 class="title" style="width:860px">교실 칠판에는 <em>이렇게</em> 뜹니다</h2>' +
-      '<ol class="steps bt">' + [["왼쪽 아래 단추", "지난 알림 · 작은 창 · 분실물 함 · 숨기기"], ["점심시간", "큰 시계 아래 분실물 띠(사진이 흘러가요)"], ["안내", "사진은 위에 크게, 글은 아래"], ["8:45 쪽지", "수업이 바뀐 반에 「오늘 바뀐 수업」"], ["긴급", "빨간 전체 화면과 경보음"], ["음성", "「띵」 뒤 두 번, [다시 듣기]"], ["수업 중", "30초 뒤 숨고, 안내는 구석 포스트잇"]].map(function (x) { return "<li><span><b>" + x[0] + "</b> · " + x[1] + "</span></li>"; }).join("") + "</ol>" +
+      '<ol class="steps bt">' + TR([["왼쪽 아래 단추", "지난 알림 · 작은 창 · 분실물 함 · 숨기기"], ["점심시간", "큰 시계 아래 분실물 띠(사진이 흘러가요)"], ["안내", "사진은 위에 크게, 글은 아래"], ["8:45 쪽지", "수업이 바뀐 반에 「오늘 바뀐 수업」"], ["긴급", "빨간 전체 화면과 경보음"], ["음성", "「띵」 뒤 두 번, [다시 듣기]"], ["수업 중", "30초 뒤 숨고, 안내는 구석 포스트잇"]]).map(function (x) { return "<li><span><b>" + x[0] + "</b> · " + x[1] + "</span></li>"; }).join("") + "</ol>" +
       '<div class="abs tv"><div class="in">' + ["idle", "lunch", "notice-photo", "memo", "alert", "voice", "inclass-composite"].map(function (n) { return '<img src="img/board/' + n + '.jpg" alt="">'; }).join("") + "</div></div>" + (window.BOARD_BTNS ? window.BOARD_BTNS.html : "") +
       '<p class="abs tv-note">마지막 그림은 이해를 돕는 합성 그림 · 반·이름은 예시</p>',
     build: function (el, A) {
@@ -841,12 +849,12 @@
     notes: "여기서부터는 “우리 학교에서도 해 볼 수 있을까?”에 답합니다. 세 가지를 차례로 보여 드립니다. <b>먼저 정한 원칙</b>, 그리고 <b>필요한 것 세 가지</b>, 마지막으로 <b>어떻게 고쳐 왔는지</b>. 끝에 여섯 가지로 정리합니다."
   });
 
-  var PRINC = [
+  var PRINC = TR([
     ["사생활", "자리를 비우는 까닭은 본인만", ["출장·연수 사유는 <b>그 선생님 화면에만</b>", "다른 선생님 화면엔 <b>이름 없이 과목만</b>"]],
     ["보안", "교직원만, 필요한 만큼만", ["학교가 만든 계정, <b>활동 중인 교직원만</b> 읽기", "교실 칠판마다 <b>다른 열쇠</b>"]],
     ["AI", "AI는 초안까지", ["보내기·등록은 <b>늘 선생님이</b> 누름", "붙인 파일 원문은 <b>저장하지 않음</b>"]],
     ["읽기 쉬움", "누구나 같은 정보를", ["휴대폰 먼저, 글자는 <b>네 단계로만</b>", "흐린 글씨도 <b>또렷하게</b>(대비 4.8 : 1 이상)"]]
-  ];
+  ]);
   D.add({
     id: "principles", part: 6, label: "먼저 정한 네 가지", kind: "light", min: 1.5,
     tour: { title: "먼저 정한 네 가지 — 누가 무엇을 보는지부터", html: '<div class="t-grid">' + PRINC.map(function (p) { return '<div class="t-box"><b>' + p[0] + " · " + p[1] + "</b><ul>" + p[2].map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></div>"; }).join("") + "</div>" },
@@ -866,11 +874,11 @@
     }
   });
 
-  var NEED = [
+  var NEED = TR([
     ["학교 계정과 웹앱", "앱 장터 없이 <b>주소로</b> 열고, 홈 화면에 설치하면 앱처럼", ["교직원 계정", "푸시 알림", "교실 칠판 화면"]],
     ["학교 자료 연결", "새로 적게 하지 않고 <b>이미 있는 자료를 읽어</b> 옵니다", ["구글 캘린더(학사일정)", "공유 드라이브(읽기만)", "주간소식 PDF", "NEIS 급식·날씨"]],
     ["AI", "매일 일은 가벼운 모델, 깊게 생각하기는 <b>하루 5번</b>으로 비용 관리", ["하루 질문 한도", "초안까지만", "학생 정보 넣지 않기"]]
-  ];
+  ]);
   D.add({
     id: "stack", part: 6, label: "필요한 것은 세 가지", kind: "light", min: 1.3,
     tour: { title: "필요한 것은 세 가지", html: '<div class="t-grid">' + NEED.map(function (n, i) { return '<div class="t-box"><b>' + (i + 1) + ". " + n[0] + "</b><span>" + n[1] + "</span></div>"; }).join("") + '</div><p class="t-note">만든 재료: Next.js 웹앱 · Vercel(서울) · Supabase(데이터베이스·로그인·행 단위 권한) · Claude AI · 한글(HWPX) 서식 채우기</p>' },
@@ -893,14 +901,14 @@
     }
   });
 
-  var LESSONS = [
+  var LESSONS = TR([
     ["저녁에 쓴 나에게 메모가 다음 날 아침에야 와요", "나에게 보낸 메모는 바로 도착", "10월 18일"],
     ["다시 보려고 눌렀더니 알림이 사라졌어요", "요약 알림은 「확인」을 눌러야만 지워지게", "10월 16일"],
     ["6교시 수업교체가 공강에 반영이 안 돼요", "빈 교실·공강을 그날 실제 시간표로 계산", "10월 16일"],
     ["같은 분께 받은 넵은 대화방처럼 보고 싶어요", "받은 넵을 보낸 선생님별 방으로", "10월 18일"],
     ["내일 출장인데 홈에 「수업 3시간」이래요", "내 출장·연수를 홈·일정 맨 앞에(나에게만)", "10월 12일"],
     ["AI한테 조건을 일일이 주고 있어요", "묻기 전에 알아서 채우고, 초안부터", "10월 14일"]
-  ];
+  ]);
   D.add({
     id: "lessons", part: 6, label: "만드는 방식 · 말 한마디가 그날", kind: "light", min: 1.4, tour: { title: "만드는 방식 — 쓰면서 나온 말 한마디가 그날 바뀝니다", html: '<div class="t-grid">' + LESSONS.map(function (l) { return '<div class="t-box"><span class="t-q">' + l[0] + "</span><b>→ " + l[1] + "</b><span>" + l[2] + "</span></div>"; }).join("") + "</div>" },
     notes: "세 번째는 <b>만드는 방식</b>입니다. 쓰면서 실제로 나온 말과, 그래서 바뀐 것입니다. 날짜를 보시면 대개 <b>그날이나 다음 날</b> 바뀌었습니다. 처음부터 완성된 앱을 만들기보다, <b>작게 내놓고 쓰는 사람의 불편을 바로 고치는 것</b>이 쓰는 사람을 늘렸습니다.",
@@ -917,14 +925,14 @@
     }
   });
 
-  var START = [
+  var START = TR([
     ["매일 여는 것부터", "아침 알림·시간표·급식처럼 하루에 몇 번 여는 것을 먼저. 매일 열어야 다른 기능도 씁니다."],
     ["있는 자료를 읽어 오기", "학사일정(구글 캘린더)·공유 드라이브·주간소식을 새로 적게 하지 말고 읽어 옵니다."],
     ["원칙을 먼저 정하기", "사유·연락처·학생 정보를 누가 보는지 정하고, 화면과 데이터베이스가 함께 지키게."],
     ["AI에게 말로, 초안까지", "메뉴를 늘리기보다 말로 부탁하는 길을. 보내기·등록·확정은 늘 사람이 — 그래야 안심하고 맡깁니다."],
     ["의견 창구를 짧게", "말 한마디가 그날 반영되면 쓰는 사람이 늘어납니다."],
     ["연수는 휴대폰으로 함께", "따라하기 안내와 발표 다시 보기를 남겨, 나중에 혼자서도."]
-  ];
+  ]);
   D.add({
     id: "start", part: 6, label: "정리 · 시작은 여섯 가지", kind: "light", min: 1.3, tour: { title: "정리하면, 시작은 여섯 가지", html: '<div class="t-grid">' + START.map(function (s, i) { return '<div class="t-box"><b>' + (i + 1) + ". " + s[0] + "</b><span>" + s[1] + "</span></div>"; }).join("") + "</div>" },
     notes: "6부를 정리하면, 다른 학교에서 시작하신다면 이 여섯 가지를 권합니다. 특히 <b>매일 여는 것부터</b>와 <b>원칙을 먼저</b>가 중요했습니다. 알림을 켠 선생님이 늘면서 넵·서명 같은 기능도 자연스럽게 쓰이기 시작했습니다.",
@@ -1017,15 +1025,16 @@
   // ════════════════════════════════════════════════════════════
   var TRY = {};
   (window.MISSIONS || []).forEach(function (m) { (m.scenes || []).forEach(function (id) { (TRY[id] = TRY[id] || []).push(m.n); }); });
-  var NOT_IN_DEMO = { "s-life": "체험판에는 없어요" };
+  var NOT_IN_DEMO = { "s-life": L("체험판에는 없어요", "Not in the demo") };
   ALL.forEach(function (d) {
-    var t = TRY[d.id] ? "체험판 미션 " + TRY[d.id].join("·") : NOT_IN_DEMO[d.id];
+    var t = TRY[d.id] ? L("체험판 미션 ", "Demo mission ") + TRY[d.id].join("·") : NOT_IN_DEMO[d.id];
     if (!t || typeof d.html !== "string") return;
     d.tryTag = { t: t, no: !TRY[d.id] };
     // 장면 맨 위 칩 줄 끝에 하나 더(칩 줄이 없는 장면은 붙이지 않는다)
     var at = d.html.indexOf('<div class="chiprow">'), end = at < 0 ? -1 : d.html.indexOf("</div>", at);
     if (end > 0) d.html = d.html.slice(0, end) + '<span class="chip mission' + (TRY[d.id] ? "" : " no") + '">' + t + "</span>" + d.html.slice(end);
   });
+  if (EN) EN.finish(ALL);
   D.add = add0;
 
 })();

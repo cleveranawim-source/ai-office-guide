@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="lang.js"></script>
 <meta name="author" content="명지중학교 이승열">
 <title>연수 진행 꾸러미</title>
 <meta name="description" content="AI 교무실 다른 학교 연수를 여는 분께 — 진행 순서, 사전 점검, 질문에 바로 갈 장면">
@@ -36,6 +37,7 @@ button, input { font: inherit; color: inherit; }
 .hero { background: var(--night); color: #fff; }
 .hero .in { max-width: 1040px; margin: 0 auto; padding: 28px 16px 30px; display: grid; gap: 10px; }
 .hero small { font: 700 13px var(--body); letter-spacing: .08em; color: var(--glow); }
+.hero .hrow { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .hero h1 { font: 900 clamp(30px, 6vw, 46px)/1.15 var(--body); letter-spacing: -.03em; }
 .hero p { color: #cfe0f3; max-width: 44em; }
 .hero p b { color: #fff; }
@@ -91,46 +93,71 @@ section { display: grid; gap: 12px; min-width: 0; }
 </head>
 <body>
 <header class="hero"><div class="in">
-  <small>AI 교무실 · 다른 학교 연수를 여는 분께</small>
-  <h1>연수 진행 꾸러미</h1>
-  <p>소개 발표(약 45분) → <b>체험 20분</b> → 질문 10분. 발표 화면과 체험 안내는 같은 QR 하나로 이어집니다. 비밀번호는 저장소에 두지 않으니, 아래 칸에 넣고 [소개 발표 열기]를 누르면 발표의 체험판 장면에 크게 뜹니다(이 컴퓨터에 기억하지 않음).</p>
-  <div class="pwbox"><label for="pw">체험판 비밀번호</label><input id="pw" type="text" autocomplete="off" spellcheck="false" placeholder="입력"></div>
+  <div class="hrow"><small data-i18n="kick">AI 교무실 · 다른 학교 연수를 여는 분께</small><div data-lang-switch></div></div>
+  <h1 data-i18n="h1">연수 진행 꾸러미</h1>
+  <p data-i18n="lead">소개 발표(약 45분) → <b>체험 20분</b> → 질문 10분. 발표 화면과 체험 안내는 같은 QR 하나로 이어집니다. 비밀번호는 저장소에 두지 않으니, 아래 칸에 넣고 [소개 발표 열기]를 누르면 발표의 체험판 장면에 크게 뜹니다(이 컴퓨터에 기억하지 않음).</p>
+  <div class="pwbox"><label for="pw" data-i18n="pwL">체험판 비밀번호</label><input id="pw" type="text" autocomplete="off" spellcheck="false" placeholder="입력" data-i18n-attr="placeholder:pwPh"></div>
   <div class="acts">
-    <a class="btn" id="go-intro" href="intro.html" target="_blank" rel="noopener">소개 발표 열기 ↗</a>
-    <a class="btn ghost" id="go-visit" href="visit.html" target="_blank" rel="noopener">체험 안내(참석자 화면) ↗</a>
-    <a class="btn ghost" href="https://mjms-demo.vercel.app" target="_blank" rel="noopener">체험판 ↗</a>
+    <a class="btn" id="go-intro" href="intro.html" target="_blank" rel="noopener" data-i18n="goIntro">소개 발표 열기 ↗</a>
+    <a class="btn ghost" id="go-visit" href="visit.html" target="_blank" rel="noopener" data-i18n="goVisit">체험 안내(참석자 화면) ↗</a>
+    <a class="btn ghost" href="https://mjms-demo.vercel.app" target="_blank" rel="noopener" data-i18n="goDemo">체험판 ↗</a>
   </div>
 </div></header>
 <main>
   <section id="run" aria-labelledby="run-h">
-    <div class="sh"><span class="tag">진행 순서</span><h2 id="run-h">언제 무엇을</h2><p>발표 시간은 장면마다 정해 둔 분량을 더한 값입니다. 말을 빨리 하거나 건너뛰면 줄어듭니다.</p></div>
+    <div class="sh"><span class="tag" data-i18n="runT">진행 순서</span><h2 id="run-h" data-i18n="runH">언제 무엇을</h2><p data-i18n="runP">발표 시간은 장면마다 정해 둔 분량을 더한 값입니다. 말을 빨리 하거나 건너뛰면 줄어듭니다.</p></div>
     <div class="card" style="display:grid;gap:14px">
-      <div class="clock"><label for="t0"><b>시작 시각</b></label><input id="t0" type="time" value="15:30"><span id="total" style="color:var(--muted)"></span></div>
+      <div class="clock"><label for="t0"><b data-i18n="t0">시작 시각</b></label><input id="t0" type="time" value="15:30"><span id="total" style="color:var(--muted)"></span></div>
       <ol class="run" id="runlist"></ol>
     </div>
   </section>
 
   <section id="check" aria-labelledby="check-h">
-    <div class="sh"><span class="tag">사전 점검</span><h2 id="check-h">시작 30분 전</h2><p>체크한 것은 이 컴퓨터에만 남습니다.</p></div>
+    <div class="sh"><span class="tag" data-i18n="chkT">사전 점검</span><h2 id="check-h" data-i18n="chkH">시작 30분 전</h2><p data-i18n="chkP">체크한 것은 이 컴퓨터에만 남습니다.</p></div>
     <ul class="checks card" id="checks"></ul>
     <div class="warnbox" id="limits"></div>
   </section>
 
   <section id="faq" aria-labelledby="faq-h">
-    <div class="sh"><span class="tag">질문 시간</span><h2 id="faq-h">자주 나올 질문 → 바로 갈 장면</h2><p>누르면 소개 발표의 그 장면이 새 창으로 열립니다. 발표 화면에서는 장면 번호 + Enter로도 갑니다.</p></div>
+    <div class="sh"><span class="tag" data-i18n="faqT">질문 시간</span><h2 id="faq-h" data-i18n="faqH">자주 나올 질문 → 바로 갈 장면</h2><p data-i18n="faqP">누르면 소개 발표의 그 장면이 새 창으로 열립니다. 발표 화면에서는 장면 번호 + Enter로도 갑니다.</p></div>
     <div class="faq" id="faqlist"></div>
   </section>
 
-  <p class="foot">발표 조작: → 다음 · ← 이전 · 숫자+Enter 장면으로 · P 발표자 창(노트·경과 시간) · N 노트 · M 소리 · F 전체 화면 · ? 도움말</p>
-  <p class="by"><img src="img/yeol.png" alt="" width="50" height="56"><span>만든이 <b>명지중학교 이승열</b></span></p>
-  <p class="badges" aria-label="서울특별시교육청 디지털 배지"><img src="img/badge-lms.png" alt="디지털 교수학습 배지" title="디지털 교수학습 · 서울특별시교육청" width="56" height="56"><img src="img/badge-ai.png" alt="AI 융합교육 배지" title="AI 융합교육 · 서울특별시교육청" width="56" height="56"><img src="img/badge-content.png" alt="AI·디지털 교육자료 배지" title="AI·디지털 교육자료 · 서울특별시교육청" width="56" height="56"><small>서울특별시교육청 디지털 배지</small></p>
+  <p class="foot" data-i18n="foot">발표 조작: → 다음 · ← 이전 · 숫자+Enter 장면으로 · P 발표자 창(노트·경과 시간) · N 노트 · M 소리 · F 전체 화면 · ? 도움말</p>
+  <p class="by"><img src="img/yeol.png" alt="" width="50" height="56"><span data-i18n="by">만든이 <b>명지중학교 이승열</b></span></p>
+  <p class="badges" aria-label="서울특별시교육청 디지털 배지" data-i18n-attr="aria-label:b-label"><img src="img/badge-lms.png" alt="디지털 교수학습 배지" title="디지털 교수학습 · 서울특별시교육청" width="56" height="56" data-i18n-attr="alt:b-lms;title:b-lms-t"><img src="img/badge-ai.png" alt="AI 융합교육 배지" title="AI 융합교육 · 서울특별시교육청" width="56" height="56" data-i18n-attr="alt:b-ai;title:b-ai-t"><img src="img/badge-content.png" alt="AI·디지털 교육자료 배지" title="AI·디지털 교육자료 · 서울특별시교육청" width="56" height="56" data-i18n-attr="alt:b-content;title:b-content-t"><small data-i18n="b-label">서울특별시교육청 디지털 배지</small></p>
 </main>
 
+<template id="i18n-en">
+  <div data-k="_title">Facilitator kit — AI Teachers' Office</div>
+  <div data-k="_desc">For anyone running an AI Teachers' Office session at another school: running order, checks before you start, and scenes to jump to for questions</div>
+  <div data-k="kick">AI Teachers' Office · for anyone running a session at another school</div>
+  <div data-k="h1">Facilitator kit</div>
+  <div data-k="lead">Introduction talk (about 45 min) → <b>20 min hands-on</b> → 10 min questions. The talk and the demo guide share one QR code. The password isn't stored anywhere on this site: type it in the box below and press [Open the talk], and it shows large on the talk's demo scene (it isn't saved on this computer).</div>
+  <div data-k="pwL">Demo password</div>
+  <div data-k="pwPh">Enter</div>
+  <div data-k="goIntro">Open the talk ↗</div>
+  <div data-k="goVisit">Demo guide (participants' screen) ↗</div>
+  <div data-k="goDemo">Demo ↗</div>
+  <div data-k="runT">Running order</div>
+  <div data-k="runH">What happens when</div>
+  <div data-k="runP">Talk times add up the minutes planned for each scene. Talking faster or skipping scenes makes them shorter.</div>
+  <div data-k="t0">Start time</div>
+  <div data-k="chkT">Checklist</div>
+  <div data-k="chkH">30 minutes before</div>
+  <div data-k="chkP">Ticks are saved on this computer only.</div>
+  <div data-k="faqT">Question time</div>
+  <div data-k="faqH">Likely questions → the scene to show</div>
+  <div data-k="faqP">Tap to open that scene of the talk in a new window. In the talk itself, type the scene number + Enter.</div>
+  <div data-k="foot">Talk controls: → next · ← back · number + Enter to jump · P presenter window (notes, elapsed time) · N notes · M sound · L language · F full screen · ? help</div>
+</template>
+<script>LANGSW.apply()</script>
 <script>
   window.DECK = { E: {}, PARTS: [], list: [], parts: function (l) { var P = this.PARTS; l.forEach(function (p) { P[p.n] = p; }); }, add: function (d) { this.list.push(d); }, h: function () {} };
 </script>
 <script src="missions.js"></script>
 <script src="asks.js"></script>
+<script>if (window.LANG === "en") document.write('<script src="intro-scenes.en.js"><\/script>');</script>
 <script src="intro-scenes.js"></script>
 <script>
 (function () {
@@ -167,20 +194,20 @@ section { display: grid; gap: 12px; min-width: 0; }
       if (!d.opener && cur.labels.length < 6) cur.labels.push(d.label);
     });
     var talk = rows.reduce(function (n, r) { return n + r.min; }, 0) + (list.filter(function (d) { return d.id === "s-try"; })[0] || {}).min;
-    var html = '<li><span class="tm">' + hm(at - 10) + "</span><b>준비</b><span class=\"mn\">10분 전</span><span class=\"d\">발표 노트북으로 소개 발표를 열어 둡니다(비밀번호 칸을 채운 뒤 위 단추로).</span></li>";
+    var html = '<li><span class="tm">' + hm(at - 10) + "</span><b>" + L("준비", "Set up") + "</b><span class=\"mn\">" + L("10분 전", "10 min before") + "</span><span class=\"d\">" + L("발표 노트북으로 소개 발표를 열어 둡니다(비밀번호 칸을 채운 뒤 위 단추로).", "Open the talk on the presenting laptop (fill in the password box, then use the button above).") + "</span></li>";
     rows.forEach(function (r) {
-      var name = r.part ? r.part + "부 · " + P[r.part].name : "시작";
-      html += '<li style="--c:' + (P[r.part].color || "#295c9e") + '"><span class="tm">' + hm(at) + "</span><b>" + esc(name) + '</b><span class="mn">약 ' + Math.round(r.min) + "분 · " + r.n0 + "번 장면부터</span><span class=\"d\">" + r.labels.map(esc).join(" · ") + "</span></li>";
+      var name = r.part ? L(r.part + "부 · ", "Part " + r.part + " · ") + P[r.part].name : L("시작", "Opening");
+      html += '<li style="--c:' + (P[r.part].color || "#295c9e") + '"><span class="tm">' + hm(at) + "</span><b>" + esc(name) + '</b><span class="mn">' + L("약 " + Math.round(r.min) + "분 · " + r.n0 + "번 장면부터", "about " + Math.round(r.min) + " min · from scene " + r.n0) + "</span><span class=\"d\">" + r.labels.map(esc).join(" · ") + "</span></li>";
       at += r.min;
     });
     var tr = list.filter(function (d) { return d.id === "s-try"; })[0];
-    html += '<li class="hands"><span class="tm">' + hm(at) + "</span><b>체험판 안내 → 체험 20분</b><span class=\"mn\">" + no("s-try") + "번 장면</span><span class=\"d\">장면을 띄운 채 QR을 찍게 합니다. 미션 1·2·3은 모두 함께, 4~8은 고르게. 발표 화면에 [교실 칠판 띄우기]로 한 교실을 띄워 두면 모두가 그 교실로 보내 볼 수 있습니다.</span></li>";
+    html += '<li class="hands"><span class="tm">' + hm(at) + "</span><b>" + L("체험판 안내 → 체험 20분", "Demo intro → 20 min hands-on") + "</b><span class=\"mn\">" + L(no("s-try") + "번 장면", "scene " + no("s-try")) + "</span><span class=\"d\">" + L("장면을 띄운 채 QR을 찍게 합니다. 미션 1·2·3은 모두 함께, 4~8은 고르게. 발표 화면에 [교실 칠판 띄우기]로 한 교실을 띄워 두면 모두가 그 교실로 보내 볼 수 있습니다.", "Leave the scene up and have everyone scan the QR code. Missions 1–3 together, then pick from 4–8. Open one room on the presenting screen with [교실 칠판 띄우기] (open a classroom board) and everyone can send to that room.") + "</span></li>";
     at += (tr ? tr.min : 1.5) + 20;
-    html += '<li><span class="tm">' + hm(at) + "</span><b>질문</b><span class=\"mn\">약 10분 · " + no("closing") + "번 장면</span><span class=\"d\">마지막 장면의 QR(체험 안내)을 띄워 둡니다 — 체험판·미션·「우리 학교에서 시작한다면」이 모두 거기 있습니다.</span></li>";
+    html += '<li><span class="tm">' + hm(at) + "</span><b>" + L("질문", "Questions") + "</b><span class=\"mn\">" + L("약 10분 · " + no("closing") + "번 장면", "about 10 min · scene " + no("closing")) + "</span><span class=\"d\">" + L("마지막 장면의 QR(체험 안내)을 띄워 둡니다 — 체험판·미션·「우리 학교에서 시작한다면」이 모두 거기 있습니다.", "Leave the last scene's QR code (demo guide) up — the demo, the missions and “Starting at your school” are all there.") + "</span></li>";
     at += 10;
-    html += '<li><span class="tm">' + hm(at) + "</span><b>끝</b></li>";
+    html += '<li><span class="tm">' + hm(at) + "</span><b>" + L("끝", "End") + "</b></li>";
     $("runlist").innerHTML = html;
-    $("total").textContent = "발표 약 " + Math.round(talk) + "분 + 체험 20분 + 질문 10분 = 약 " + Math.round(at - start) + "분";
+    $("total").textContent = L("발표 약 " + Math.round(talk) + "분 + 체험 20분 + 질문 10분 = 약 " + Math.round(at - start) + "분", "Talk ~" + Math.round(talk) + " min + hands-on 20 min + questions 10 min = ~" + Math.round(at - start) + " min");
   }
   $("t0").value = load("t0") || "15:30";
   $("t0").addEventListener("input", function () { save("t0", $("t0").value); renderRun(); });
@@ -189,7 +216,7 @@ section { display: grid; gap: 12px; min-width: 0; }
   var done = {};
   try { done = JSON.parse(load("checks") || "{}") || {}; } catch (e) { done = {}; }
   function renderChecks() {
-    var C = [
+    var C = L([
       ["demo", "체험판이 열리는지", "mjms-demo.vercel.app — 11월 22일까지 열어 둡니다. 매일 밤 3시에 처음 상태로 돌아가 있습니다."],
       ["intro", "발표 노트북에 소개 발표", pw() ? "위 [소개 발표 열기]로 열면 체험판 장면에 비밀번호가 크게 뜹니다. F 전체 화면, P 발표자 창." : "위 칸에 비밀번호를 넣고 [소개 발표 열기]로 열어야 체험판 장면에 비밀번호가 뜹니다. F 전체 화면, P 발표자 창."],
       ["sound", "소리", "발표에 배경음·효과음이 있습니다. 강의실 스피커를 연결하거나, 필요 없으면 M으로 끕니다."],
@@ -197,12 +224,21 @@ section { display: grid; gap: 12px; min-width: 0; }
       ["names", "로그인 안내 한마디", "「명단에서 아무 이름이나, 옆 분과 겹치지 않게 고르세요. 홍길동은 제가 씁니다.」 옆 분과 짝꿍이 되어 서로 넵을 주고받습니다."],
       ["board", "칠판 미션용 화면", "발표 노트북이나 TV에서 체험판 맨 위 띠 [교실 칠판 띄우기] → 한 교실 → 칠판의 [시작]. 체험 시간에 이 화면으로 보여 주면 모두 함께 봅니다."],
       ["me", "발표자 휴대폰", "홍길동(2-3 담임)으로 로그인해 두면 시연·대답에 바로 씁니다."]
-    ];
+    ], [
+      ["demo", "The demo opens", "mjms-demo.vercel.app — open until Nov 22. It resets to its starting state every night at 3 a.m."],
+      ["intro", "The talk on the presenting laptop", pw() ? "Open it with [Open the talk] above and the password shows large on the demo scene. F full screen, P presenter window." : "Type the password in the box above and open the talk with [Open the talk] so the password shows on the demo scene. F full screen, P presenter window."],
+      ["sound", "Sound", "The talk has background music and sound effects. Connect the room speakers, or press M to turn them off."],
+      ["wifi", "Internet for participants' phones", "Write the school Wi-Fi name and password on the board or in a corner of the screen."],
+      ["names", "One line about logging in", "“Pick any name from the list — just not the same as your neighbor's. I'm using 홍길동 (Hong Gildong).” Neighbors become partners and send each other Neps."],
+      ["board", "A screen for the board mission", "On the presenting laptop or a TV: the demo's top strip [교실 칠판 띄우기] (open a classroom board) → one room → [시작] (Start) on the board. Show it during the hands-on so everyone sees it together."],
+      ["me", "The presenter's phone", "Log in as 홍길동 (Hong Gildong, homeroom 2-3) to demo and answer questions right away."]
+    ]);
     $("checks").innerHTML = C.map(function (c) {
       return '<li><label><input type="checkbox" data-k="' + c[0] + '"' + (done[c[0]] ? " checked" : "") + "><span><b>" + esc(c[1]) + '</b><span class="d">' + esc(c[2]) + "</span></span></label></li>";
     }).join("");
     var ai = (window.MISSIONS || []).reduce(function (n, m) { return n + (m.ai || 0); }, 0);
-    $("limits").innerHTML = "<b>체험판 한도</b> — AI는 한 분에 하루 10번(미션에서 " + ai + "번), 체험판 전체로 하루 400번입니다. 참석이 40명을 넘으면 AI가 일찍 막힐 수 있고, 같은 날 두 번 하면 두 번째 연수에서는 앞 연수와 다른 이름을 고르게 해 주세요. 「긴급」과 「전교실」 칠판 알림은 다른 분이 띄운 칠판에도 뜨니 체험은 안내·쪽지로 해 달라고 말씀해 주세요.";
+    $("limits").innerHTML = L("<b>체험판 한도</b> — AI는 한 분에 하루 10번(미션에서 " + ai + "번), 체험판 전체로 하루 400번입니다. 참석이 40명을 넘으면 AI가 일찍 막힐 수 있고, 같은 날 두 번 하면 두 번째 연수에서는 앞 연수와 다른 이름을 고르게 해 주세요. 「긴급」과 「전교실」 칠판 알림은 다른 분이 띄운 칠판에도 뜨니 체험은 안내·쪽지로 해 달라고 말씀해 주세요.",
+      "<b>Demo limits</b> — the AI allows 10 questions a day per person (" + ai + " for the missions) and 400 a day for the whole demo. With more than 40 participants the AI may run out early; if you run two sessions on the same day, have the second group pick different names from the first. “긴급” (urgent) and “전교실” (all rooms) board alerts also appear on boards other people opened, so ask everyone to try notices and memos only.");
   }
   $("checks").addEventListener("change", function (e) {
     var k = e.target.dataset && e.target.dataset.k; if (!k) return;
@@ -210,7 +246,7 @@ section { display: grid; gap: 12px; min-width: 0; }
   });
 
   // 질문 → 장면
-  var FAQ = [
+  var FAQ = L([
     ["비용은 얼마나 드나요?", "AI 한도·가벼운 모델로 비용 관리", "stack"],
     ["학생 정보가 AI로 가나요?", "AI가 하지 않는 다섯 가지", "airules"],
     ["개인정보·보안은?", "먼저 정한 네 가지(사생활·보안·AI·읽기 쉬움)", "principles"],
@@ -219,9 +255,18 @@ section { display: grid; gap: 12px; min-width: 0; }
     ["우리 학교도 하려면?", "필요한 것은 세 가지 · 시작은 여섯 가지", "start"],
     ["선생님들이 정말 쓰나요?", "말 한마디가 그날 바뀝니다", "lessons"],
     ["수업교체는 어떻게 계산해요?", "학사일정·이미 잡힌 교체 반영", "s-swap"]
-  ];
+  ], [
+    ["How much does it cost?", "AI limits and lighter models keep costs down", "stack"],
+    ["Does student information go to the AI?", "Five things the AI won't do", "airules"],
+    ["What about privacy and security?", "Four things decided first (privacy, security, AI, readability)", "principles"],
+    ["How long did it take to build?", "8 weeks, about 600 releases (to Oct 30)", "numbers"],
+    ["How is it different from a messenger?", "Nep: the answer is one button", "s-nep"],
+    ["What would our school need?", "Three things needed · six ways to start", "start"],
+    ["Do teachers really use it?", "One comment, changed the same day", "lessons"],
+    ["How are class swaps calculated?", "Using the school calendar and swaps already booked", "s-swap"]
+  ]);
   $("faqlist").innerHTML = FAQ.filter(function (f) { return no(f[2]) > 0; }).map(function (f) {
-    return '<a href="intro.html#' + no(f[2]) + '" target="_blank" rel="noopener"><small>' + no(f[2]) + "번 장면</small><b>" + esc(f[0]) + "</b><span>" + esc(f[1]) + "</span></a>";
+    return '<a href="intro.html#' + no(f[2]) + '" target="_blank" rel="noopener"><small>' + L(no(f[2]) + "번 장면", "Scene " + no(f[2])) + "</small><b>" + esc(f[0]) + "</b><span>" + esc(f[1]) + "</span></a>";
   }).join("");
 
   renderRun();

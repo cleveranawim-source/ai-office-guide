@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="lang.js"></script>
 <meta name="author" content="명지중학교 이승열">
 <title>AI 교무실 둘러보기</title>
 <meta name="description" content="명지중학교 AI 교무실 소개 — 기능별 실제 화면과 설명(화면 속 이름·내용은 예시)">
@@ -98,6 +99,7 @@ main { max-width: 1040px; margin: 0 auto; padding: 22px 16px 80px; display: grid
 .t-asks li b { font-weight: 700; }
 .t-asks li span { font-size: 13px; font-weight: 700; color: var(--ai); }
 .t-asks + p { color: var(--muted); font-size: 14px; }
+.t-asks li small { grid-column: 2; color: var(--muted); font-size: 12px; }
 @media (min-width: 760px) { .asks { padding: 24px 28px; } }
 /* 글로 된 장면(기능 지도·하루·원칙·구조·배운 것·시작) */
 .t-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
@@ -131,16 +133,17 @@ main { max-width: 1040px; margin: 0 auto; padding: 22px 16px 80px; display: grid
 </head>
 <body>
 <div class="g-top"><div class="in">
-  <a class="back" href="index.html"><img src="img/symbol-128.png" alt="">둘러보기</a>
-  <nav class="parts" id="parts" aria-label="부분 바로가기"></nav>
+  <a class="back" href="index.html"><img src="img/symbol-128.png" alt=""><span data-i18n="back">둘러보기</span></a>
+  <nav class="parts" id="parts" aria-label="부분 바로가기" data-i18n-attr="aria-label:navl"></nav>
+  <div data-lang-switch class="light"></div>
 </div></div>
 <header class="hero">
   <div class="art"></div><div class="shade"></div>
   <div class="in">
-    <div class="hrow"><small>MYONGJI MIDDLE SCHOOL · AI 교무실</small><div class="sig"><img src="img/yeol.png" alt="" width="45" height="50"><span>만든이<b>명지중학교 이승열</b></span></div></div>
-    <h1>학교 일을, <em>말로 부탁</em>하는 앱</h1>
-    <p>메뉴를 몰라도 됩니다. 아래 탭 가운데 <b>AI</b>에게 말하면 학교 자료로 답하고 카드로 초안까지 — <b>누르는 건 선생님</b>. 명지중학교 교직원이 매일 쓰는 학교 앱 AI 교무실을 기능별 실제 화면으로 소개합니다. 화면은 실제 앱을 <b>예시 데이터</b>로 띄워 찍은 것이라, 학교·이름·내용은 모두 지어낸 것입니다.</p>
-    <div class="acts">
+    <div class="hrow"><small data-i18n="kick">MYONGJI MIDDLE SCHOOL · AI 교무실</small><div class="sig"><img src="img/yeol.png" alt="" width="45" height="50"><span data-i18n="sig">만든이<b>명지중학교 이승열</b></span></div></div>
+    <h1 data-i18n="h1">학교 일을, <em>말로 부탁</em>하는 앱</h1>
+    <p data-i18n="lead">메뉴를 몰라도 됩니다. 아래 탭 가운데 <b>AI</b>에게 말하면 학교 자료로 답하고 카드로 초안까지 — <b>누르는 건 선생님</b>. 명지중학교 교직원이 매일 쓰는 학교 앱 AI 교무실을 기능별 실제 화면으로 소개합니다. 화면은 실제 앱을 <b>예시 데이터</b>로 띄워 찍은 것이라, 학교·이름·내용은 모두 지어낸 것입니다.</p>
+    <div class="acts" data-i18n="acts">
       <a class="btn" href="visit.html">체험판 · 미션</a>
       <a class="btn ghost" href="intro.html">소개 발표 보기(가로 화면)</a>
       <a class="btn ghost" href="#asks">열 문장</a>
@@ -150,24 +153,46 @@ main { max-width: 1040px; margin: 0 auto; padding: 22px 16px 80px; display: grid
 </header>
 <main>
   <section class="asks" id="asks" aria-labelledby="asks-h">
-    <span class="pn">핵심 · AI에게 부탁하기</span>
-    <h2 id="asks-h">말하기 → 카드 → 누르기</h2>
-    <div class="three"><div><b>① 말하기</b><span>메뉴를 찾지 않고, 평소 말로</span></div><div><b>② 카드</b><span>학교 자료를 읽고 답이나 초안 카드</span></div><div><b>③ 누르기</b><span>등록·보내기·요청은 선생님이</span></div></div>
-    <p>선생님들이 실제로 하는 부탁, 열 문장입니다.</p>
+    <span class="pn" data-i18n="askPn">핵심 · AI에게 부탁하기</span>
+    <h2 id="asks-h" data-i18n="askH">말하기 → 카드 → 누르기</h2>
+    <div class="three" data-i18n="three"><div><b>① 말하기</b><span>메뉴를 찾지 않고, 평소 말로</span></div><div><b>② 카드</b><span>학교 자료를 읽고 답이나 초안 카드</span></div><div><b>③ 누르기</b><span>등록·보내기·요청은 선생님이</span></div></div>
+    <p data-i18n="askP">선생님들이 실제로 하는 부탁, 열 문장입니다.</p>
     <ol class="t-asks" id="asks-list"></ol>
     <p class="more" id="asks-more" style="color:var(--muted);font-size:14px"></p>
   </section>
   <div id="body" style="display:grid;gap:28px"></div>
-  <p class="foot">AI 교무실 · 명지중학교 · 2026년 10월 기준 · 화면 속 학교·이름·내용은 예시입니다.</p>
-  <p class="by"><img src="img/yeol.png" alt="" width="50" height="56"><span>만든이 <b>명지중학교 이승열</b></span></p>
-  <p class="badges" aria-label="서울특별시교육청 디지털 배지"><img src="img/badge-lms.png" alt="디지털 교수학습 배지" title="디지털 교수학습 · 서울특별시교육청" width="56" height="56"><img src="img/badge-ai.png" alt="AI 융합교육 배지" title="AI 융합교육 · 서울특별시교육청" width="56" height="56"><img src="img/badge-content.png" alt="AI·디지털 교육자료 배지" title="AI·디지털 교육자료 · 서울특별시교육청" width="56" height="56"><small>서울특별시교육청 디지털 배지</small></p>
+  <p class="foot" data-i18n="foot">AI 교무실 · 명지중학교 · 2026년 10월 기준 · 화면 속 학교·이름·내용은 예시입니다.</p>
+  <p class="by"><img src="img/yeol.png" alt="" width="50" height="56"><span data-i18n="by">만든이 <b>명지중학교 이승열</b></span></p>
+  <p class="badges" aria-label="서울특별시교육청 디지털 배지" data-i18n-attr="aria-label:b-label"><img src="img/badge-lms.png" alt="디지털 교수학습 배지" title="디지털 교수학습 · 서울특별시교육청" width="56" height="56" data-i18n-attr="alt:b-lms;title:b-lms-t"><img src="img/badge-ai.png" alt="AI 융합교육 배지" title="AI 융합교육 · 서울특별시교육청" width="56" height="56" data-i18n-attr="alt:b-ai;title:b-ai-t"><img src="img/badge-content.png" alt="AI·디지털 교육자료 배지" title="AI·디지털 교육자료 · 서울특별시교육청" width="56" height="56" data-i18n-attr="alt:b-content;title:b-content-t"><small data-i18n="b-label">서울특별시교육청 디지털 배지</small></p>
 </main>
+<template id="i18n-en">
+  <div data-k="_title">AI Teachers' Office — Feature tour</div>
+  <div data-k="_desc">Myongji Middle School's AI Teachers' Office: real screens and explanations for each feature (names and content on screen are examples)</div>
+  <div data-k="back">Tour</div>
+  <div data-k="navl">Jump to a part</div>
+  <div data-k="kick">MYONGJI MIDDLE SCHOOL · AI TEACHERS' OFFICE</div>
+  <div data-k="h1">A school app you <em>just ask</em></div>
+  <div data-k="lead">You don't need to know the menus. Talk to the <b>AI</b> in the middle of the bottom tab bar and it answers from school data and drafts a card — <b>the teacher does the tapping</b>. This tour shows AI Teachers' Office, the app Myongji Middle School staff use every day, feature by feature with real screens. The screens show the real app with <b>sample data</b>, so all schools, names and content are made up. The app is in Korean; each step explains what you see.</div>
+  <div data-k="acts">
+      <a class="btn" href="visit.html">Demo · missions</a>
+      <a class="btn ghost" href="intro.html">Watch the talk (landscape)</a>
+      <a class="btn ghost" href="#asks">Ten asks</a>
+      <a class="btn ghost" href="#part6">Our principles</a>
+  </div>
+  <div data-k="askPn">THE CORE · ASKING THE AI</div>
+  <div data-k="askH">Say it → card → tap</div>
+  <div data-k="three"><div><b>① Say it</b><span>No hunting through menus — just everyday words</span></div><div><b>② Card</b><span>It reads school data and gives an answer or a draft card</span></div><div><b>③ Tap</b><span>Registering, sending and requesting stay with the teacher</span></div></div>
+  <div data-k="askP">Ten things teachers actually ask. The Korean original is under each one.</div>
+  <div data-k="foot">AI Teachers' Office · Myongji Middle School · as of October 2026 · schools, names and content on screen are examples.</div>
+</template>
+<script>LANGSW.apply()</script>
 <script>
   window.DECK = { E: {}, PARTS: [], list: [], parts: function (l) { var P = this.PARTS; l.forEach(function (p) { P[p.n] = p; }); }, add: function (d) { this.list.push(d); }, h: function () {} };
 </script>
 <script src="img/rects.js"></script>
 <script src="asks.js"></script>
 <script src="missions.js"></script>
+<script>if (window.LANG === "en") document.write('<script src="intro-scenes.en.js"><\/script>');</script>
 <script src="intro-scenes.js"></script>
 <script>
 (function () {
@@ -185,12 +210,13 @@ main { max-width: 1040px; margin: 0 auto; padding: 22px 16px 80px; display: grid
   Object.keys(parts).forEach(function (p) {
     var P = D.PARTS[p], g = parts[p];
     if (!g.items.length) return;
-    nav += '<a href="#part' + p + '">' + (+p ? P.name : "소개") + "</a>";
-    body += '<section id="part' + p + '" style="display:grid;gap:18px"><div class="part-h"><span class="pn">' + (+p ? "PART " + String(p).padStart(2, "0") : "INTRO") + "</span><h2>" + (+p ? P.name : "AI 교무실은") + "</h2>" + (g.intro ? "<p>" + g.intro.now + "</p>" : "") + "</div>" +
+    nav += '<a href="#part' + p + '">' + (+p ? P.name : L("소개", "Intro")) + "</a>";
+    body += '<section id="part' + p + '" style="display:grid;gap:18px"><div class="part-h"><span class="pn">' + (+p ? "PART " + String(p).padStart(2, "0") : "INTRO") + "</span><h2>" + (+p ? P.name : L("AI 교무실은", "What it is")) + "</h2>" + (g.intro ? "<p>" + g.intro.now + "</p>" : "") + "</div>" +
       g.items.map(function (d) { return d.guide ? card(d) : textCard(d); }).join("") + "</section>";
   });
-  document.getElementById("parts").innerHTML = '<a href="#asks">AI 열 문장</a>' + nav;
-  document.getElementById("asks-list").innerHTML = (window.ASKS || []).map(function (a) { return "<li><b>「" + a.say + "」</b><span>→ " + a.got + "</span></li>"; }).join("");
+  document.getElementById("parts").innerHTML = '<a href="#asks">' + L("AI 열 문장", "Ten asks") + "</a>" + nav;
+  var EN = window.LANG === "en";
+  document.getElementById("asks-list").innerHTML = (window.ASKS || []).map(function (a) { return "<li><b>" + (EN ? "“" + a.say + "”" : "「" + a.say + "」") + "</b><span>→ " + a.got + "</span>" + (EN && a.ko ? '<small lang="ko">「' + a.ko + "」</small>" : "") + "</li>"; }).join("");
   document.getElementById("asks-more").textContent = (window.ASKS_MORE || "") + ".";
   document.getElementById("body").innerHTML = body;
 

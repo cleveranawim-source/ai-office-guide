@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="lang.js"></script>
 <meta name="author" content="명지중학교 이승열">
 <title>AI 교무실 체험</title>
 <meta name="description" content="AI 교무실 체험 안내 — 다른 학교 선생님께: 체험판 시작, 체험 미션, 발표 다시 보기, 우리 학교에서 시작한다면">
@@ -39,6 +40,7 @@ button { font: inherit; color: inherit; }
 .top b { display: flex; gap: 8px; align-items: center; white-space: nowrap; font-weight: 800; }
 .top b img { width: 28px; height: 28px; border-radius: 8px; background: #fff; padding: 3px; }
 .top nav { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-left: auto; min-width: 0; }
+.top [data-lang-switch] { margin-left: 2px; }
 .top nav a { flex: none; text-decoration: none; font: 600 13px var(--body); color: var(--muted); padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
 
 .hero { position: relative; overflow: hidden; background: var(--night); color: #fff; }
@@ -111,6 +113,7 @@ section { display: grid; gap: 14px; min-width: 0; }
 .q::before { content: "「"; } .q::after { content: "」"; }
 .say { display: inline; font-weight: 700; color: var(--ai); background: var(--ai-tint); padding: 1px 6px; border-radius: 6px; cursor: copy; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .say::before { content: "「"; } .say::after { content: "」"; }
+html[lang="en"] .say:not([lang="ko"])::before { content: "“"; } html[lang="en"] .say:not([lang="ko"])::after { content: "”"; }
 .see { font-size: 14.5px; color: var(--muted); padding-left: 2px; }
 .see b { color: var(--ink); }
 .more-h { font: 800 19px var(--body); margin-top: 6px; }
@@ -167,60 +170,66 @@ section { display: grid; gap: 14px; min-width: 0; }
   body.only-adopt .t-box span, body.only-adopt .t-box li, body.only-adopt .t-note { font-size: 10px; }
   body.only-adopt .t-box ul { padding-left: 13px; gap: 1px; }
   .printonly { display: block; color: #555; font-size: 9.5px; text-align: right; }
+  /* 영어는 글이 길어 한 장에 들어가게 조금 더 작게 */
+  html[lang="en"] body.only-adopt { line-height: 1.38; }
+  html[lang="en"] body.only-adopt .t-box b, html[lang="en"] body.only-adopt .t-q { font-size: 10.5px; }
+  html[lang="en"] body.only-adopt .t-box span, html[lang="en"] body.only-adopt .t-box li, html[lang="en"] body.only-adopt .t-note { font-size: 9px; }
+  html[lang="en"] body.only-adopt .sh p { font-size: 9.5px; }
 }
 </style>
 </head>
 <body>
 <div class="top"><div class="in">
-  <b><img src="img/symbol-128.png" alt="">AI 교무실 체험</b>
-  <nav aria-label="바로가기"><a href="#start">시작하기</a><a href="#missions">미션</a><a href="#again">다시 보기</a><a href="#adopt">우리 학교에서</a></nav>
+  <b><img src="img/symbol-128.png" alt=""><span data-i18n="topb">AI 교무실 체험</span></b>
+  <nav aria-label="바로가기" data-i18n-attr="aria-label:navl"><a href="#start" data-i18n="n1">시작하기</a><a href="#missions" data-i18n="n2">미션</a><a href="#again" data-i18n="n3">다시 보기</a><a href="#adopt" data-i18n="n4">우리 학교에서</a></nav>
+  <div data-lang-switch class="light"></div>
 </div></div>
 <header class="hero">
   <div class="art"></div><div class="shade"></div>
   <div class="in">
-    <div class="hrow"><small>AI 교무실 · 다른 학교 선생님께</small><div class="sig"><img src="img/yeol.png" alt="" width="45" height="50"><span>만든이<b>명지중학교 이승열</b></span></div></div>
-    <h1>직접 <em>써 보세요</em></h1>
-    <p>발표에서 본 학교 앱을 <b>체험판</b>으로 써 볼 수 있습니다. 명지중학교 앱과 완전히 떨어진 따로 된 앱이고, <b>학교·선생님·학생 이름은 모두 지어낸 것</b>입니다. 아래 미션 여덟 개를 발표 순서대로 해 보세요.</p>
+    <div class="hrow"><small data-i18n="kick">AI 교무실 · 다른 학교 선생님께</small><div class="sig"><img src="img/yeol.png" alt="" width="45" height="50"><span data-i18n="sig">만든이<b>명지중학교 이승열</b></span></div></div>
+    <h1 data-i18n="h1">직접 <em>써 보세요</em></h1>
+    <p data-i18n="lead">발표에서 본 학교 앱을 <b>체험판</b>으로 써 볼 수 있습니다. 명지중학교 앱과 완전히 떨어진 따로 된 앱이고, <b>학교·선생님·학생 이름은 모두 지어낸 것</b>입니다. 아래 미션 여덟 개를 발표 순서대로 해 보세요.</p>
     <div class="acts">
-      <a class="btn" id="open-demo" href="https://mjms-demo.vercel.app" target="_blank" rel="noopener">체험판 열기 ↗</a>
-      <a class="btn ghost" href="#missions">미션 보기</a>
+      <a class="btn" id="open-demo" href="https://mjms-demo.vercel.app" target="_blank" rel="noopener" data-i18n="openDemo">체험판 열기 ↗</a>
+      <a class="btn ghost" href="#missions" data-i18n="seeM">미션 보기</a>
     </div>
-    <div class="facts"><span>11월 22일까지</span><span>매일 밤 3시에 처음 상태로</span><span>AI는 한 분에 하루 10번</span></div>
+    <div class="facts" data-i18n="facts"><span>11월 22일까지</span><span>매일 밤 3시에 처음 상태로</span><span>AI는 한 분에 하루 10번</span></div>
   </div>
 </header>
 <main>
   <section id="start" aria-labelledby="start-h">
-    <div class="sh"><span class="tag">시작하기</span><h2 id="start-h">세 단계면 들어갑니다</h2></div>
+    <div class="sh"><span class="tag" data-i18n="n1">시작하기</span><h2 id="start-h" data-i18n="startH">세 단계면 들어갑니다</h2></div>
     <div class="card start">
       <div class="row"><i>1</i><div>
-        <h3>체험판에 로그인</h3>
-        <p class="sub">위 <b>[체험판 열기]</b> → 이름 칸에 아무 선생님 이름(예: 김) → 명단에서 고르기 → 비밀번호 <span id="pw-slot">(발표자가 알려 드립니다 · 모든 계정이 같은 비밀번호)</span></p>
-        <p class="sub">옆 분과 <b>다른 이름</b>을 고르세요. <b>홍길동</b>은 발표자가 씁니다.</p>
+        <h3 data-i18n="s1h">체험판에 로그인</h3>
+        <p class="sub" data-i18n="s1p">위 <b>[체험판 열기]</b> → 이름 칸에 아무 선생님 이름(예: 김) → 명단에서 고르기 → 비밀번호 <span id="pw-slot">(발표자가 알려 드립니다 · 모든 계정이 같은 비밀번호)</span></p>
+        <p class="sub" data-i18n="s1q">옆 분과 <b>다른 이름</b>을 고르세요. <b>홍길동</b>은 발표자가 씁니다.</p>
       </div></div>
       <div class="row"><i>2</i><div>
-        <h3>짝꿍 이름 적기(골라서)</h3>
-        <p class="sub">옆 분이 고른 이름을 적어 두면 미션 문장에 들어갑니다. 서로 넵을 주고받습니다.</p>
-        <div class="pairpick"><label for="pairname">짝꿍</label><input id="pairname" type="text" placeholder="예: 강해솔" maxlength="8"></div>
+        <h3 data-i18n="s2h">짝꿍 이름 적기(골라서)</h3>
+        <p class="sub" data-i18n="s2p">옆 분이 고른 이름을 적어 두면 미션 문장에 들어갑니다. 서로 넵을 주고받습니다.</p>
+        <div class="pairpick"><label for="pairname" data-i18n="pairL">짝꿍</label><input id="pairname" type="text" placeholder="예: 강해솔" maxlength="8" data-i18n-attr="placeholder:pairPh"></div>
       </div></div>
       <div class="row"><i>3</i><div>
-        <h3>홈 화면에 추가(골라서)</h3>
-        <p class="sub">안드로이드 크롬은 ⋮ → 홈 화면에 추가, 아이폰 사파리는 공유 → 홈 화면에 추가. 앱처럼 열립니다.</p>
+        <h3 data-i18n="s3h">홈 화면에 추가(골라서)</h3>
+        <p class="sub" data-i18n="s3p">안드로이드 크롬은 ⋮ → 홈 화면에 추가, 아이폰 사파리는 공유 → 홈 화면에 추가. 앱처럼 열립니다.</p>
       </div></div>
     </div>
   </section>
 
   <section id="missions" aria-labelledby="missions-h">
-    <div class="sh"><span class="tag">체험 미션</span><h2 id="missions-h">발표 순서대로, 여덟 가지</h2><p>보라색 문장은 누르면 복사됩니다 — AI 글 칸에 붙여 넣으세요. 해 본 미션은 오른쪽 칸에 표시해 두세요(이 휴대폰에만 남습니다).</p></div>
+    <div class="sh"><span class="tag" data-i18n="mT">체험 미션</span><h2 id="missions-h" data-i18n="mH">발표 순서대로, 여덟 가지</h2><p data-i18n="mP">보라색 문장은 누르면 복사됩니다 — AI 글 칸에 붙여 넣으세요. 해 본 미션은 오른쪽 칸에 표시해 두세요(이 휴대폰에만 남습니다).</p></div>
     <div class="prog"><div class="bar"><i id="prog-bar"></i></div><b id="prog-n">0 / 8 해 봄</b></div>
     <div class="ms" id="ms"></div>
-    <h3 class="more-h">더 해 보기</h3>
+    <h3 class="more-h" data-i18n="moreH">더 해 보기</h3>
     <div class="ms" id="ms-more"></div>
     <p class="see" id="ai-sum"></p>
   </section>
 
   <section id="not" aria-labelledby="not-h">
-    <div class="sh"><span class="tag">알아 두기</span><h2 id="not-h">체험판에서는 볼 수 없는 것</h2><p>체험판은 학교 바깥과 이어지는 일을 끊어 둔 예시 학교입니다. 아래는 발표 화면으로만 보세요.</p></div>
-    <div class="card"><ul class="not">
+    <div class="sh"><span class="tag" data-i18n="notT">알아 두기</span><h2 id="not-h" data-i18n="notH">체험판에서는 볼 수 없는 것</h2><p data-i18n="notP">체험판은 학교 바깥과 이어지는 일을 끊어 둔 예시 학교입니다. 아래는 발표 화면으로만 보세요.</p></div>
+    <div class="card"><ul class="not" data-i18n="notL">
       <li><b>학교 자료 읽어 오기</b> — 구글 캘린더(학사일정)·공유 드라이브·주간소식 PDF·생기부 Q&amp;A. 체험판은 미리 넣은 예시 자료만 씁니다.</li>
       <li><b>저절로 오는 알림</b> — 평일 아침 7시 50분·점심 알림, 금요일 「다음 주 미리 보기」 같은 정해진 시각의 알림. 단, <b>띵동</b>이 보내는 지도 당번 넵(평일 아침 8시 급식지도·오후 4시 다음 날 등교지도)은 체험판에서도 당번 선생님께 갑니다.</li>
       <li><b>깊게 생각하기</b>(더 큰 AI 모델), 관리자 화면, 비밀번호 바꾸기.</li>
@@ -230,31 +239,82 @@ section { display: grid; gap: 14px; min-width: 0; }
   </section>
 
   <section id="again" aria-labelledby="again-h">
-    <div class="sh"><span class="tag">다시 보기</span><h2 id="again-h">발표를 다시 보려면</h2></div>
+    <div class="sh"><span class="tag" data-i18n="n3">다시 보기</span><h2 id="again-h" data-i18n="againH">발표를 다시 보려면</h2></div>
     <div class="ways">
-      <a class="card way" href="tour.html"><span class="tg">휴대폰 세로로</span><h3>기능 둘러보기</h3><p>소개 발표를 휴대폰으로 읽기 좋게 — AI에게 하는 부탁 열 문장, 기능마다 실제 화면과 요점.</p><span class="go">열기 →</span></a>
-      <a class="card way" href="intro.html"><span class="tg">가로 화면 · 컴퓨터</span><h3>소개 발표 다시 보기</h3><p>오늘 본 발표 그대로. 화면을 누르거나 → 키로 넘깁니다.</p><span class="go">열기 →</span></a>
+      <a class="card way" href="tour.html" data-i18n="way1"><span class="tg">휴대폰 세로로</span><h3>기능 둘러보기</h3><p>소개 발표를 휴대폰으로 읽기 좋게 — AI에게 하는 부탁 열 문장, 기능마다 실제 화면과 요점.</p><span class="go">열기 →</span></a>
+      <a class="card way" href="intro.html" data-i18n="way2"><span class="tg">가로 화면 · 컴퓨터</span><h3>소개 발표 다시 보기</h3><p>오늘 본 발표 그대로. 화면을 누르거나 → 키로 넘깁니다.</p><span class="go">열기 →</span></a>
     </div>
   </section>
 
   <section id="adopt" aria-labelledby="adopt-h">
-    <div class="sh"><span class="tag">교장·교감·정보부장님께</span><h2 id="adopt-h">우리 학교에서 시작한다면</h2><p>소개 발표 6부를 한 장으로 모았습니다. 학교에 가져가 함께 보실 수 있게 이 부분만 인쇄할 수 있습니다.</p>
-      <p class="noprint"><button type="button" class="btn" id="print-adopt">이 부분만 인쇄</button></p></div>
+    <div class="sh"><span class="tag" data-i18n="adT">교장·교감·정보부장님께</span><h2 id="adopt-h" data-i18n="adH">우리 학교에서 시작한다면</h2><p data-i18n="adP">소개 발표 6부를 한 장으로 모았습니다. 학교에 가져가 함께 보실 수 있게 이 부분만 인쇄할 수 있습니다.</p>
+      <p class="noprint"><button type="button" class="btn" id="print-adopt" data-i18n="print">이 부분만 인쇄</button></p></div>
     <div class="adopt" id="adopt-body"></div>
-    <p class="printonly">AI 교무실 소개 발표 6부 · 명지중학교 · ai-office-intro.vercel.app/visit.html</p>
+    <p class="printonly" data-i18n="printonly">AI 교무실 소개 발표 6부 · 명지중학교 · ai-office-intro.vercel.app/visit.html</p>
   </section>
 
-  <p class="foot">AI 교무실 · 명지중학교가 만들어 쓰는 학교 앱 · 2026년 10월 기준<br>체험판과 발표 화면 속 학교·이름·내용은 모두 지어낸 것입니다.</p>
-  <p class="by"><img src="img/yeol.png" alt="" width="50" height="56"><span>만든이 <b>명지중학교 이승열</b></span></p>
-  <p class="badges" aria-label="서울특별시교육청 디지털 배지"><img src="img/badge-lms.png" alt="디지털 교수학습 배지" title="디지털 교수학습 · 서울특별시교육청" width="56" height="56"><img src="img/badge-ai.png" alt="AI 융합교육 배지" title="AI 융합교육 · 서울특별시교육청" width="56" height="56"><img src="img/badge-content.png" alt="AI·디지털 교육자료 배지" title="AI·디지털 교육자료 · 서울특별시교육청" width="56" height="56"><small>서울특별시교육청 디지털 배지</small></p>
+  <p class="foot" data-i18n="foot">AI 교무실 · 명지중학교가 만들어 쓰는 학교 앱 · 2026년 10월 기준<br>체험판과 발표 화면 속 학교·이름·내용은 모두 지어낸 것입니다.</p>
+  <p class="by"><img src="img/yeol.png" alt="" width="50" height="56"><span data-i18n="by">만든이 <b>명지중학교 이승열</b></span></p>
+  <p class="badges" aria-label="서울특별시교육청 디지털 배지" data-i18n-attr="aria-label:b-label"><img src="img/badge-lms.png" alt="디지털 교수학습 배지" title="디지털 교수학습 · 서울특별시교육청" width="56" height="56" data-i18n-attr="alt:b-lms;title:b-lms-t"><img src="img/badge-ai.png" alt="AI 융합교육 배지" title="AI 융합교육 · 서울특별시교육청" width="56" height="56" data-i18n-attr="alt:b-ai;title:b-ai-t"><img src="img/badge-content.png" alt="AI·디지털 교육자료 배지" title="AI·디지털 교육자료 · 서울특별시교육청" width="56" height="56" data-i18n-attr="alt:b-content;title:b-content-t"><small data-i18n="b-label">서울특별시교육청 디지털 배지</small></p>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
   window.DECK = { E: {}, PARTS: [], list: [], parts: function (l) { var P = this.PARTS; l.forEach(function (p) { P[p.n] = p; }); }, add: function (d) { this.list.push(d); }, h: function () {} };
 </script>
+<template id="i18n-en">
+  <div data-k="_title">AI Teachers' Office — Try the demo</div>
+  <div data-k="_desc">AI Teachers' Office demo guide for teachers at other schools: getting started, demo missions, replaying the talk, and starting at your school</div>
+  <div data-k="topb">Try the demo</div>
+  <div data-k="navl">Jump to</div>
+  <div data-k="n1">Get started</div>
+  <div data-k="n2">Missions</div>
+  <div data-k="n3">Replay</div>
+  <div data-k="n4">At your school</div>
+  <div data-k="kick">AI Teachers' Office · for teachers at other schools</div>
+  <div data-k="h1">Try it <em>yourself</em></div>
+  <div data-k="lead">You can use the school app from the talk in a <b>demo</b>. It is a separate app, completely apart from Myongji Middle School's real one, and <b>every school, teacher and student name is made up</b>. The demo's screens are in Korean, so each step below gives the Korean button name with its meaning. Try the eight missions in the order of the talk.</div>
+  <div data-k="openDemo">Open the demo ↗</div>
+  <div data-k="seeM">See missions</div>
+  <div data-k="facts"><span>Open until Nov 22</span><span>Resets every night at 3 a.m.</span><span>AI: 10 questions a day per person</span></div>
+  <div data-k="startH">Three steps to get in</div>
+  <div data-k="s1h">Log in to the demo</div>
+  <div data-k="s1p"><b>[Open the demo]</b> above → type any teacher name in the name box (e.g. 김) → pick from the list → password <span id="pw-slot">(the presenter will tell you · same for every account)</span></div>
+  <div data-k="s1q">Pick a <b>different name</b> from the person next to you. <b>홍길동</b> (Hong Gildong) is the presenter's.</div>
+  <div data-k="s2h">Enter your partner's name (optional)</div>
+  <div data-k="s2p">Type the name the person next to you picked and it goes into the mission sentences. You'll send Neps to each other.</div>
+  <div data-k="pairL">Partner</div>
+  <div data-k="pairPh">e.g. 강해솔</div>
+  <div data-k="s3h">Add to home screen (optional)</div>
+  <div data-k="s3p">Android Chrome: ⋮ → Add to Home screen. iPhone Safari: Share → Add to Home Screen. It opens like an app.</div>
+  <div data-k="mT">Demo missions</div>
+  <div data-k="mH">Eight missions, in the order of the talk</div>
+  <div data-k="mP">Tap a purple sentence to copy it, then paste it into the AI text box — in English, or the Korean original. Tick the box on the right when you've tried a mission (saved on this phone only).</div>
+  <div data-k="moreH">More to try</div>
+  <div data-k="notT">Good to know</div>
+  <div data-k="notH">What the demo can't show</div>
+  <div data-k="notP">The demo is a sample school with its links to the outside world cut. See these in the talk only.</div>
+  <div data-k="notL">
+      <li><b>Reading school data</b> — Google Calendar (school calendar), shared drives, weekly-news PDFs, student-record Q&amp;A. The demo uses only sample data loaded in advance.</li>
+      <li><b>Scheduled notifications</b> — the weekday 7:50 morning and lunchtime notifications, Friday's “next week preview” and other timed alerts. However, the duty Neps sent by <b>띵동</b> (Ding-dong) — weekday 8:00 lunch duty and 16:00 next-morning gate duty — do reach the duty teachers in the demo too.</li>
+      <li><b>Think deeply</b> (a larger AI model), the admin screens, and changing passwords.</li>
+      <li>The <b>PC app</b> and the subject meeting minutes (an app another teacher made), the <b>ball-games tournament</b> bracket, and the <b>nurse's office</b> status and visit alerts.</li>
+      <li>In the demo, Neps arrive <b>right away, even evenings and weekends</b> (the real app holds Neps sent outside working hours until the next working morning).</li>
+  </div>
+  <div data-k="againH">To watch the talk again</div>
+  <div data-k="way1"><span class="tg">Phone, portrait</span><h3>Feature tour</h3><p>The talk, easy to read on a phone — ten things to ask the AI, and real screens with key points for each feature.</p><span class="go">Open →</span></div>
+  <div data-k="way2"><span class="tg">Landscape · computer</span><h3>Replay the talk</h3><p>The talk you saw today. Tap the screen or press → to advance.</p><span class="go">Open →</span></div>
+  <div data-k="adT">For principals, vice principals and IT leads</div>
+  <div data-k="adH">Starting at your school</div>
+  <div data-k="adP">Part 6 of the talk on one page. You can print just this part to share back at your school.</div>
+  <div data-k="print">Print this part only</div>
+  <div data-k="printonly">AI Teachers' Office introduction talk, part 6 · Myongji Middle School · ai-office-intro.vercel.app/visit.html?lang=en</div>
+  <div data-k="foot">AI Teachers' Office · a school app built and used by Myongji Middle School · as of October 2026<br>All schools, names and content in the demo and the talk are made up.</div>
+</template>
+<script>LANGSW.apply()</script>
 <script src="missions.js"></script>
 <script src="asks.js"></script>
+<script>if (window.LANG === "en") document.write('<script src="intro-scenes.en.js"><\/script>');</script>
 <script src="intro-scenes.js"></script>
 <script>
 (function () {
@@ -266,7 +326,7 @@ section { display: grid; gap: 14px; min-width: 0; }
   // 비밀번호는 저장소에 두지 않는다 — 발표자가 visit.html?pw=… 로 열 때만 보인다(소개 발표와 같은 셈).
   var qs = new URLSearchParams(location.search);
   var PW = (qs.get("pw") || "").replace(/[^0-9A-Za-z_-]/g, "").slice(0, 24);
-  if (PW) $("pw-slot").innerHTML = '<span class="pw">' + esc(PW) + "</span> (모든 계정이 같은 비밀번호)";
+  if (PW) $("pw-slot").innerHTML = '<span class="pw">' + esc(PW) + "</span> " + L("(모든 계정이 같은 비밀번호)", "(same for every account)");
   var DEMO = "https://mjms-demo.vercel.app";
 
   // 짝꿍 이름(이 휴대폰에만 기억) → 미션 문장의 {pair}
@@ -278,20 +338,20 @@ section { display: grid; gap: 14px; min-width: 0; }
   // 미션
   var done = {};
   try { done = JSON.parse(load("done") || "{}") || {}; } catch (e) { done = {}; }
-  function fill(s, w) { return s.replace(/\{pair\}/g, w.pair ? esc(w.pair) : "짝꿍"); }
+  function fill(s, w) { return s.replace(/\{pair\}/g, w.pair ? esc(w.pair) : L("짝꿍", "your partner")).replace(/\{pairko\}/g, w.pair ? esc(w.pair) : "짝꿍"); }
   function chips(m) {
-    var c = ["<span>약 " + (m.min || 2) + "분</span>"];
-    if (m.ai) c.push('<span class="c-ai">AI ' + m.ai + "번</span>");
-    if (m.pair) c.push('<span class="c-pair">짝꿍과</span>');
-    if (m.laptop) c.push("<span>노트북·태블릿이 있으면</span>");
-    if (m.photo) c.push("<span>사진 한 장</span>");
+    var c = ["<span>" + L("약 " + (m.min || 2) + "분", "about " + (m.min || 2) + " min") + "</span>"];
+    if (m.ai) c.push('<span class="c-ai">' + L("AI " + m.ai + "번", "AI × " + m.ai) + "</span>");
+    if (m.pair) c.push('<span class="c-pair">' + L("짝꿍과", "with your partner") + "</span>");
+    if (m.laptop) c.push("<span>" + L("노트북·태블릿이 있으면", "if you have a laptop or tablet") + "</span>");
+    if (m.photo) c.push("<span>" + L("사진 한 장", "one photo") + "</span>");
     return '<div class="chips">' + c.join("") + "</div>";
   }
   function card(m, w, more) {
     var id = more ? "x" + more : String(m.n), on = !!done[id];
     return '<article class="card m' + (on ? " done" : "") + '" id="m' + id + '"><header>' +
       '<span class="no">' + (more ? "+" : m.n) + "</span><div>" + (m.part && !more ? '<div class="pt">' + esc(m.part) + "</div>" : "") + "<h3>" + esc(m.title) + "</h3></div>" +
-      '<label class="chk"><input type="checkbox" data-id="' + id + '"' + (on ? " checked" : "") + ' aria-label="' + esc(m.title) + ' 해 봄">해 봄</label></header>' +
+      '<label class="chk"><input type="checkbox" data-id="' + id + '"' + (on ? " checked" : "") + ' aria-label="' + esc(m.title) + L(' 해 봄', ' — tried') + '">' + L('해 봄', 'Tried') + '</label></header>' +
       chips(more ? { min: 3, ai: m.ai, pair: m.pair } : m) +
       '<ol class="steps">' + m.steps.map(function (s) { return "<li><span>" + fill(s, w) + "</span></li>"; }).join("") + "</ol>" +
       (m.see ? '<p class="see">' + fill(m.see, w) + "</p>" : "") + "</article>";
@@ -301,12 +361,13 @@ section { display: grid; gap: 14px; min-width: 0; }
     $("ms").innerHTML = M.map(function (m) { return card(m, w); }).join("");
     $("ms-more").innerHTML = X.map(function (m, i) { return card(m, w, i + 1); }).join("");
     var ai = M.reduce(function (n, m) { return n + (m.ai || 0); }, 0);
-    $("ai-sum").textContent = "AI는 미션에서 " + ai + "번, 더 해 보기까지 " + (ai + X.reduce(function (n, m) { return n + (m.ai || 0); }, 0)) + "번 씁니다(한 분에 하루 10번). 나머지는 마음껏 물어보세요.";
+    var aiAll = ai + X.reduce(function (n, m) { return n + (m.ai || 0); }, 0);
+    $("ai-sum").textContent = L("AI는 미션에서 " + ai + "번, 더 해 보기까지 " + aiAll + "번 씁니다(한 분에 하루 10번). 나머지는 마음껏 물어보세요.", "The missions use the AI " + ai + " times, " + aiAll + " with “More to try” (10 a day per person). Use the rest to ask anything you like.");
     progress();
   }
   function progress() {
     var M = window.MISSIONS || [], n = M.filter(function (m) { return done[String(m.n)]; }).length;
-    $("prog-n").textContent = n + " / " + M.length + " 해 봄";
+    $("prog-n").textContent = n + " / " + M.length + L(" 해 봄", " tried");
     $("prog-bar").style.width = (M.length ? (100 * n) / M.length : 0) + "%";
   }
   document.addEventListener("change", function (e) {
@@ -325,11 +386,11 @@ section { display: grid; gap: 14px; min-width: 0; }
     var s = e.target.closest && e.target.closest(".say");
     if (!s) return;
     var text = s.textContent;
-    var ok = function () { toast("복사했어요 — AI 글 칸에 붙여 넣으세요"); };
+    var ok = function () { toast(L("복사했어요 — AI 글 칸에 붙여 넣으세요", "Copied — paste it into the AI text box")); };
     try {
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, function () { toast("길게 눌러 복사해 주세요"); });
-      else toast("길게 눌러 복사해 주세요");
-    } catch (err) { toast("길게 눌러 복사해 주세요"); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, function () { toast(L("길게 눌러 복사해 주세요", "Press and hold to copy")); });
+      else toast(L("길게 눌러 복사해 주세요", "Press and hold to copy"));
+    } catch (err) { toast(L("길게 눌러 복사해 주세요", "Press and hold to copy")); }
   });
 
   // 우리 학교에서 시작한다면: 소개 발표 6부 글(intro-scenes.js의 tour)을 그대로

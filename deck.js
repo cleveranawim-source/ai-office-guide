@@ -8,6 +8,10 @@
   "use strict";
   var W = 1920, H = 1080;
   var SHARE = window.DECK_MODE === "share"; // 연수 뒤 선생님들께 공유하는 「다시 보기」
+  // 한국어 · English(lang.js). 없으면 한국어
+  var EN = window.LANG === "en";
+  function L(ko, en) { return EN ? en : ko; }
+  function partNo(p) { return p ? L(p + "부 · ", "Part " + p + " · ") : ""; }
 
   // ── 이징: 모든 움직임은 이 다섯 가지에서 고른다 ──
   var E = {
@@ -222,7 +226,7 @@
     };
     // 휴대폰 화면 아래로 떨어지는 알림 배너
     A.banner = function (into, o) {
-      var b = h('<div class="ph-banner"><i><img src="img/symbol-128.png" alt=""></i><div><small>AI 교무실 · 지금</small><b>' + o.title + "</b><span>" + o.body + "</span></div></div>");
+      var b = h('<div class="ph-banner"><i><img src="img/symbol-128.png" alt=""></i><div><small>' + L("AI 교무실 · 지금", "AI Teachers\' Office · now") + '</small><b>' + o.title + "</b><span>" + o.body + "</span></div></div>");
       A.$(into).appendChild(b);
       A.go(b, [{ transform: "translateY(-140%)", opacity: 0 }, { transform: "none", opacity: 1 }], { d: 820, delay: o.delay || 0, e: E.spring });
       A.sfx("notify", { delay: (o.delay || 0) + 120 });
@@ -462,7 +466,7 @@
     var t = state.timer, box = state.el && $("[data-timer]", state.el);
     if (box) {
       var s = $("span", box);
-      if (s) s.textContent = t ? (t.left === 0 ? "시간 됐어요" : mmss(t.left)) : s.textContent;
+      if (s) s.textContent = t ? (t.left === 0 ? L("시간 됐어요", "Time's up") : mmss(t.left)) : s.textContent;
       box.classList.toggle("run", !!(t && t.running));
       box.classList.toggle("done", !!(t && t.left === 0));
       box.classList.toggle("paused", !!(t && !t.running && t.left > 0));
@@ -483,9 +487,9 @@
   function sync() {
     var def = scenes[state.i]; if (!def) return;
     bar.style.transform = "scaleX(" + ((state.i + 1) / scenes.length) + ")";
-    $("#hud-part").textContent = (def.part ? def.part + "부 · " : "") + partOf(def).name;
+    $("#hud-part").textContent = partNo(def.part) + partOf(def).name;
     $("#hud-label").textContent = def.label;
-    $("#hud-count").textContent = (state.i + 1) + " / " + scenes.length + (state.beats.length > 1 ? "  ·  단계 " + (state.beat + 1) + "/" + state.beats.length : "");
+    $("#hud-count").textContent = (state.i + 1) + " / " + scenes.length + (state.beats.length > 1 ? L("  ·  단계 ", "  ·  step ") + (state.beat + 1) + "/" + state.beats.length : "");
     var sc = $("#snav-count"); if (sc) sc.textContent = (state.i + 1) + " / " + scenes.length;
     $$("#hud-segs i").forEach(function (s, k) { s.classList.toggle("on", k === state.i); s.classList.toggle("past", k < state.i); });
     renderNotes();
@@ -494,21 +498,21 @@
   }
   function renderNotes() {
     var def = scenes[state.i], nx = scenes[state.i + 1];
-    notesBox.innerHTML = '<div class="nb-head"><b>' + def.label + "</b><span>" + (def.min ? "약 " + def.min + "분" : "") + (def.practiceMin ? " · 실습 타이머 " + def.practiceMin + "분 (T)" : "") + "</span></div>" +
+    notesBox.innerHTML = '<div class="nb-head"><b>' + def.label + "</b><span>" + (def.min ? L("약 " + def.min + "분", "~" + def.min + " min") : "") + (def.practiceMin ? L(" · 실습 타이머 " + def.practiceMin + "분 (T)", " · practice timer " + def.practiceMin + " min (T)") : "") + "</span></div>" +
       '<div class="nb-body">' + (def.notes || "") + "</div>" +
-      (nx ? '<div class="nb-next">다음 · ' + nx.label + "</div>" : "");
+      (nx ? '<div class="nb-next">' + L("다음 · ", "Next · ") + nx.label + "</div>" : "");
   }
   function buildOverview() {
-    var html = '<div class="ov-head"><h2>발표 구성</h2><p>장면을 누르면 그 자리로 갑니다 · 닫기 G</p></div><div class="ov-grid">';
+    var html = '<div class="ov-head"><h2>' + L("발표 구성", "Outline") + "</h2><p>" + L("장면을 누르면 그 자리로 갑니다 · 닫기 G", "Tap a scene to jump to it · close with G") + '</p></div><div class="ov-grid">';
     var byPart = {};
     scenes.forEach(function (s, i) { (byPart[s.part] = byPart[s.part] || []).push([s, i]); });
     Object.keys(byPart).forEach(function (p) {
       var part = PARTS[p], list = byPart[p];
       var mins = list.reduce(function (a, x) { return a + (x[0].min || 0); }, 0);
-      html += '<section class="ov-part' + (part.isNew ? " new" : "") + '"><h3><span>' + (+p ? p + "부" : "시작") + "</span>" + part.name + "<em>" + Math.round(mins) + "분</em></h3><ol>";
+      html += '<section class="ov-part' + (part.isNew ? " new" : "") + '"><h3><span>' + (+p ? L(p + "부", "Part " + p) : L("시작", "Start")) + "</span>" + part.name + "<em>" + Math.round(mins) + L("분", " min") + "</em></h3><ol>";
       list.forEach(function (x) {
         var s = x[0];
-        html += '<li><button type="button" data-go="' + x[1] + '"><i>' + (x[1] + 1) + "</i>" + s.label + (s.isNew ? ' <b class="nw">NEW</b>' : "") + (s.practiceMin ? ' <b class="pr">실습</b>' : "") + "</button></li>";
+        html += '<li><button type="button" data-go="' + x[1] + '"><i>' + (x[1] + 1) + "</i>" + s.label + (s.isNew ? ' <b class="nw">NEW</b>' : "") + (s.practiceMin ? ' <b class="pr">' + L("실습", "Practice") + "</b>" : "") + "</button></li>";
       });
       html += "</ol></section>";
     });
@@ -524,10 +528,10 @@
   var pw = null;
   function openPresenter() {
     try { pw = window.open("", "aio-presenter", "width=1180,height=760"); } catch (e) { pw = null; }
-    if (!pw) { showToast("발표자 창을 열 수 없는 환경이에요. N으로 노트를 켜 주세요."); return; }
+    if (!pw) { showToast(L("발표자 창을 열 수 없는 환경이에요. N으로 노트를 켜 주세요.", "The presenter window can't open here. Press N to show the notes.")); return; }
     var d = pw.document;
     d.open();
-    d.write('<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>발표자 화면 · ' + document.title + '</title><style>' +
+    d.write('<!doctype html><html lang="' + (EN ? "en" : "ko") + '"><head><meta charset="utf-8"><title>' + L("발표자 화면 · ", "Presenter view · ") + document.title + '</title><style>' +
       "body{margin:0;background:#0b1626;color:#e8eef6;font-family:'Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;display:grid;grid-template-columns:1fr 340px;height:100vh}" +
       "main{padding:28px 32px;overflow:auto}aside{background:#0f1f35;padding:28px;display:flex;flex-direction:column;gap:18px;border-left:1px solid #22406a}" +
       ".lab{font-size:15px;color:#8fb0d6;letter-spacing:.04em}.cur{font-size:30px;font-weight:700;margin:6px 0 4px}.beat{color:#8fb0d6}" +
@@ -535,9 +539,9 @@
       ".clock{font:600 46px 'IBM Plex Mono',Menlo,monospace}.small{font-size:14px;color:#8fb0d6}.tmr{font:600 40px 'IBM Plex Mono',Menlo,monospace;color:#ffd27a}" +
       "button{font:inherit;font-size:17px;padding:12px;border-radius:12px;border:1px solid #2c5384;background:#163055;color:#fff;cursor:pointer}button.big{font-size:22px;padding:18px}" +
       "</style></head><body><main><div class=lab id=part></div><div class=cur id=cur></div><div class=beat id=beat></div><div class=notes id=notes></div><div class=nx id=nx></div></main>" +
-      "<aside><div><div class=small>경과</div><div class=clock id=el>00:00</div><div class=small>목표 약 " + (window.DECK_TARGET || 50) + "분 · 지금 <span id=now></span></div></div>" +
-      "<div><div class=small>실습 타이머</div><div class=tmr id=tm>—</div></div>" +
-      "<button class=big id=nb>다음 ▶</button><button id=pb>◀ 이전</button><button id=tb>타이머 시작/멈춤 (T)</button><div class=small>키: → 다음 · ← 이전 · T 타이머 · B 화면 가리기</div></aside></body></html>");
+      "<aside><div><div class=small>" + L("경과", "Elapsed") + "</div><div class=clock id=el>00:00</div><div class=small>" + L("목표 약 " + (window.DECK_TARGET || 50) + "분 · 지금 ", "Target ~" + (window.DECK_TARGET || 50) + " min · now ") + "<span id=now></span></div></div>" +
+      "<div><div class=small>" + L("실습 타이머", "Practice timer") + "</div><div class=tmr id=tm>—</div></div>" +
+      "<button class=big id=nb>" + L("다음 ▶", "Next ▶") + "</button><button id=pb>" + L("◀ 이전", "◀ Back") + "</button><button id=tb>" + L("타이머 시작/멈춤 (T)", "Start/pause timer (T)") + "</button><div class=small>" + L("키: → 다음 · ← 이전 · T 타이머 · B 화면 가리기", "Keys: → next · ← back · T timer · B blank screen") + "</div></aside></body></html>");
     d.close();
     d.getElementById("nb").onclick = next; d.getElementById("pb").onclick = prev; d.getElementById("tb").onclick = toggleTimer;
     d.addEventListener("keydown", onKey);
@@ -548,13 +552,13 @@
     try {
       var d = pw.document, def = scenes[state.i], nx = scenes[state.i + 1];
       if (!d.getElementById("cur")) return;
-      d.getElementById("part").textContent = (def.part ? def.part + "부 · " : "") + partOf(def).name + "  ·  " + (state.i + 1) + " / " + scenes.length;
+      d.getElementById("part").textContent = partNo(def.part) + partOf(def).name + "  ·  " + (state.i + 1) + " / " + scenes.length;
       d.getElementById("cur").textContent = def.label;
-      d.getElementById("beat").textContent = state.beats.length > 1 ? "단계 " + (state.beat + 1) + " / " + state.beats.length + (state.beat < state.beats.length - 1 ? " — 넘기면 화면 안에서 다음 단계" : " — 넘기면 다음 장면") : "";
+      d.getElementById("beat").textContent = state.beats.length > 1 ? L("단계 ", "Step ") + (state.beat + 1) + " / " + state.beats.length + (state.beat < state.beats.length - 1 ? L(" — 넘기면 화면 안에서 다음 단계", " — next goes to the next step on this scene") : L(" — 넘기면 다음 장면", " — next goes to the next scene")) : "";
       d.getElementById("notes").innerHTML = def.notes || "";
-      d.getElementById("nx").textContent = nx ? "다음 장면 · " + nx.label : "마지막 장면입니다";
+      d.getElementById("nx").textContent = nx ? L("다음 장면 · ", "Next scene · ") + nx.label : L("마지막 장면입니다", "This is the last scene");
       var t = state.timer;
-      d.getElementById("tm").textContent = t ? (t.left === 0 ? "시간 됐어요" : mmss(t.left) + (t.running ? "" : " (멈춤)")) : (def.practiceMin ? def.practiceMin + "분 · 첫 단계에서 시작" : "—");
+      d.getElementById("tm").textContent = t ? (t.left === 0 ? L("시간 됐어요", "Time's up") : mmss(t.left) + (t.running ? "" : L(" (멈춤)", " (paused)"))) : (def.practiceMin ? L(def.practiceMin + "분 · 첫 단계에서 시작", def.practiceMin + " min · starts at the first step") : "—");
     } catch (e) {}
   }
   setInterval(function () {
@@ -571,7 +575,7 @@
   function onKey(e) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     var k = e.key;
-    if (/^[0-9]$/.test(k)) { digits += k; clearTimeout(onKey.t); onKey.t = setTimeout(function () { digits = ""; }, 1500); showToast("장면 " + digits + " → Enter"); return; }
+    if (/^[0-9]$/.test(k)) { digits += k; clearTimeout(onKey.t); onKey.t = setTimeout(function () { digits = ""; }, 1500); showToast(L("장면 ", "Scene ") + digits + " → Enter"); return; }
     if (k === "Enter" && digits) { var n = parseInt(digits, 10) - 1; digits = ""; go(clamp(n, 0, scenes.length - 1), 0, { dir: n >= state.i ? 1 : -1 }); return; }
     if (k === "ArrowRight" || k === "PageDown" || k === " " || k === "Enter") { e.preventDefault(); next(); }
     else if (k === "ArrowLeft" || k === "PageUp" || k === "Backspace") { e.preventDefault(); prev(); }
@@ -588,27 +592,28 @@
     else if (k === "[") soundCmd("down");
     else if (k === "]") soundCmd("up");
     else if (k === "?" || k === "h" || k === "H") { help.hidden = !help.hidden; }
+    else if ((k === "l" || k === "L") && window.LANGSW) window.LANGSW.go(EN ? "ko" : "en");
     else if (k === "Escape") { overview.hidden = true; help.hidden = true; notesBox.hidden = true; blackout.hidden = true; }
   }
   function soundCmd(c) {
     var AU = window.AUDIO; if (!AU) return;
     AU.unlock();
-    if (c === "toggle") { var on = AU.toggle(); showToast(on ? "소리 켬 · 크기 " + Math.round(AU.state.vol * 100) + "%" : "소리 끔"); if (on) sfx("pop"); }
-    else if (c === "bgm") showToast(AU.toggleBgm() ? (AU.state.on ? "배경음 켬" : "배경음 켬 · 지금은 소리 전체가 꺼져 있어요(M)") : "배경음 끔");
-    else { var v = AU.volume(c === "up" ? 0.1 : -0.1); showToast("소리 크기 " + Math.round(v * 100) + "%"); sfx("pop"); }
+    if (c === "toggle") { var on = AU.toggle(); showToast(on ? L("소리 켬 · 크기 ", "Sound on · volume ") + Math.round(AU.state.vol * 100) + "%" : L("소리 끔", "Sound off")); if (on) sfx("pop"); }
+    else if (c === "bgm") showToast(AU.toggleBgm() ? (AU.state.on ? L("배경음 켬", "Music on") : L("배경음 켬 · 지금은 소리 전체가 꺼져 있어요(M)", "Music on · all sound is off right now (M)")) : L("배경음 끔", "Music off"));
+    else { var v = AU.volume(c === "up" ? 0.1 : -0.1); showToast(L("소리 크기 ", "Volume ") + Math.round(v * 100) + "%"); sfx("pop"); }
     paintSound();
   }
   function paintSound() {
     var AU = window.AUDIO, b = $("[data-cmd=sound]"), m = $("[data-cmd=bgm]");
     if (!AU || !b) return;
-    b.textContent = (AU.state.on ? "소리 켬" : "소리 끔") + " M";
-    if (m) m.textContent = (AU.state.bgmOn ? "배경음 켬" : "배경음 끔") + " J";
+    b.textContent = (AU.state.on ? L("소리 켬", "Sound on") : L("소리 끔", "Sound off")) + " M";
+    if (m) m.textContent = (AU.state.bgmOn ? L("배경음 켬", "Music on") : L("배경음 끔", "Music off")) + " J";
   }
   function toggleFull() {
     try {
       if (document.fullscreenElement) document.exitFullscreen();
-      else { var p = document.documentElement.requestFullscreen(); if (p && p.catch) p.catch(function () { showToast("이 화면에서는 전체 화면을 쓸 수 없어요"); }); }
-    } catch (e) { showToast("이 화면에서는 전체 화면을 쓸 수 없어요"); }
+      else { var p = document.documentElement.requestFullscreen(); if (p && p.catch) p.catch(function () { showToast(L("이 화면에서는 전체 화면을 쓸 수 없어요", "Full screen isn't available here")); }); }
+    } catch (e) { showToast(L("이 화면에서는 전체 화면을 쓸 수 없어요", "Full screen isn't available here")); }
   }
 
   function start() {
@@ -622,7 +627,7 @@
     var openSound = function () {
       if (!window.AUDIO) return;
       window.AUDIO.unlock();
-      if (!opened) { opened = true; if (window.AUDIO.state.on) showToast("소리가 켜졌어요 · 끄기 M · 배경음 J · 크기 [ ]"); }
+      if (!opened) { opened = true; if (window.AUDIO.state.on) showToast(L("소리가 켜졌어요 · 끄기 M · 배경음 J · 크기 [ ]", "Sound is on · off M · music J · volume [ ]")); }
     };
     document.addEventListener("pointerdown", openSound, true);
     document.addEventListener("keydown", openSound, true);
@@ -656,6 +661,7 @@
         else if (cmd === "bgm") soundCmd("bgm");
         else if (cmd === "vol-") soundCmd("down");
         else if (cmd === "vol+") soundCmd("up");
+        else if (cmd === "lang" && window.LANGSW) window.LANGSW.go(EN ? "ko" : "en");
       }
     });
     ["#hud", "#notes", "#overview", "#help", "#toast"].forEach(function (s) {
@@ -686,21 +692,22 @@
   // ── 공유 모드: 늘 보이는 이전·다음 단추, 세로 휴대폰 안내 ──
   function setupShare() {
     document.body.classList.add("share");
-    var nav = h('<nav id="snav" aria-label="발표 넘기기">' +
-      '<a href="index.html" class="home" aria-label="처음 화면">⌂</a>' +
-      '<button type="button" data-s="prev" aria-label="이전">‹</button>' +
-      '<button type="button" data-s="list" class="list"><span id="snav-count">1 / ' + scenes.length + '</span> 목록</button>' +
-      '<button type="button" data-s="next" aria-label="다음">›</button></nav>');
+    var nav = h('<nav id="snav" aria-label="' + L("발표 넘기기", "Slide controls") + '">' +
+      '<a href="index.html" class="home" aria-label="' + L("처음 화면", "Home") + '">⌂</a>' +
+      (window.LANGSW ? '<button type="button" data-s="lang" class="lang" lang="' + (EN ? "ko" : "en") + '" aria-label="' + L("English로 보기", "한국어로 보기") + '">' + (EN ? "한국어" : "EN") + "</button>" : "") +
+      '<button type="button" data-s="prev" aria-label="' + L("이전", "Back") + '">‹</button>' +
+      '<button type="button" data-s="list" class="list"><span id="snav-count">1 / ' + scenes.length + "</span> " + L("목록", "Scenes") + "</button>" +
+      '<button type="button" data-s="next" aria-label="' + L("다음", "Next") + '">›</button></nav>');
     document.body.appendChild(nav);
     nav.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
     nav.addEventListener("pointerup", function (e) { e.stopPropagation(); });
     nav.addEventListener("click", function (e) {
       var b = e.target.closest("[data-s]"); if (!b) return;
       var k = b.getAttribute("data-s");
-      if (k === "prev") prev(); else if (k === "next") next(); else overview.hidden = !overview.hidden;
+      if (k === "prev") prev(); else if (k === "next") next(); else if (k === "lang") window.LANGSW.go(EN ? "ko" : "en"); else overview.hidden = !overview.hidden;
     });
-    var tip = h('<div id="rotate" hidden><div><b>휴대폰을 가로로 돌려 보세요</b><p>발표 화면은 가로로 볼 때 글씨가 커집니다. 세로로 보기 편한 정리본도 있어요.</p>' +
-      '<a href="' + (window.DECK_TOUR || "guide.html") + '">' + (window.DECK_TOUR ? "세로로 읽는 둘러보기로" : "따라하기 안내로 보기") + '</a><button type="button">그대로 보기</button></div></div>');
+    var tip = h('<div id="rotate" hidden><div><b>' + L("휴대폰을 가로로 돌려 보세요", "Turn your phone sideways") + "</b><p>" + L("발표 화면은 가로로 볼 때 글씨가 커집니다. 세로로 보기 편한 정리본도 있어요.", "The talk is easier to read in landscape. There's also a version made for reading upright.") + "</p>" +
+      '<a href="' + (window.DECK_TOUR || "guide.html") + '">' + (window.DECK_TOUR ? L("세로로 읽는 둘러보기로", "Open the feature tour") : L("따라하기 안내로 보기", "Open the step-by-step guide")) + '</a><button type="button">' + L("그대로 보기", "Stay here") + "</button></div></div>");
     document.body.appendChild(tip);
     var dismissed = false;
     tip.querySelector("button").addEventListener("click", function (e) { e.stopPropagation(); dismissed = true; tip.hidden = true; });

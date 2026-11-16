@@ -3,11 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="lang.js"></script>
 <meta name="author" content="명지중학교 이승열">
 <title>AI 교무실 소개</title>
 <meta name="description" content="AI 교무실 소개 — 다른 학교 선생님께: 소개 발표, 체험판 체험 안내와 미션, 기능 둘러보기(화면 속 학교·이름·내용은 예시)">
 <meta name="theme-color" content="#06121f">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="alternate" hreflang="ko" href="https://ai-office-intro.vercel.app/?lang=ko">
+<link rel="alternate" hreflang="en" href="https://ai-office-intro.vercel.app/?lang=en">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -35,12 +38,14 @@ a { color: inherit; }
 .hero .art { position: absolute; inset: -6%; background: url(img/art/cover.jpg) 70% 50% / cover no-repeat; animation: kb 22s ease-in-out infinite alternate; }
 .hero .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(4, 12, 24, .95) 0%, rgba(4, 12, 24, .78) 45%, rgba(4, 12, 24, .35) 100%), linear-gradient(0deg, rgba(4, 12, 24, .8), transparent 50%); }
 @keyframes kb { from { transform: scale(1.12) translate(2%, 1%); } to { transform: scale(1.02) translate(-2%, -1%); } }
-.hero .in { position: relative; max-width: 1040px; margin: 0 auto; padding: 36px 16px 44px; display: grid; gap: 14px; }
-.hero .sig { position: absolute; top: 30px; right: 16px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.hero .in { position: relative; max-width: 1040px; margin: 0 auto; padding: 14px 16px 44px; display: grid; gap: 14px; }
+.hero .topline { display: flex; justify-content: flex-end; }
+.hero .brandrow { position: relative; }
+.hero .sig { position: absolute; top: -6px; right: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; text-align: right; }
 .hero .sig img { height: 50px; width: auto; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .45)); }
 .hero .sig span { font-size: 11px; color: #a9bfd8; white-space: nowrap; }
 .hero .sig b { color: #fff; font-weight: 700; margin-left: 4px; }
-@media (min-width: 760px) { .hero .sig { top: 32px; flex-direction: row; align-items: center; gap: 12px; } .hero .sig img { height: 64px; } .hero .sig span { font-size: 13px; } }
+@media (min-width: 760px) { .hero .sig { flex-direction: row; align-items: center; gap: 12px; } .hero .sig img { height: 64px; } .hero .sig span { font-size: 13px; } }
 .brand { display: flex; gap: 12px; align-items: center; }
 .brand img { width: 44px; height: 44px; border-radius: 12px; background: #fff; padding: 6px; }
 .brand small { display: block; font: 600 11px var(--mono); letter-spacing: .24em; color: var(--glow); }
@@ -81,6 +86,7 @@ main { max-width: 1040px; margin: -26px auto 0; padding: 0 16px 60px; position: 
 .asks li b { font-weight: 700; }
 .asks li span { font-size: 13px; font-weight: 700; color: var(--ai); }
 .asks .more { font-size: 14px; color: var(--muted); }
+.asks li small { grid-column: 2; color: var(--muted); font-size: 12px; }
 .older { margin-top: 6px; }
 .older summary { cursor: pointer; font-weight: 700; color: var(--muted); }
 .older ul { margin-top: 8px; }
@@ -97,51 +103,80 @@ main { max-width: 1040px; margin: -26px auto 0; padding: 0 16px 60px; position: 
 <header class="hero">
   <div class="art"></div><div class="shade"></div>
   <div class="in">
-    <div class="brand"><img src="img/symbol-128.png" alt=""><div><small>MYONGJI MIDDLE SCHOOL</small><b>AI 교무실</b></div></div>
-    <div class="sig"><img src="img/yeol.png" alt="" width="45" height="50"><span>만든이<b>명지중학교 이승열</b></span></div>
-    <h1>AI 교무실을<br><em>소개합니다</em></h1>
-    <p>한 중학교가 교직원과 함께 만들어 쓰는 학교 앱입니다. 발표로 보고, 체험판으로 직접 써 보세요. 화면은 예시 데이터로 띄운 것이라 학교·선생님·학생 이름과 내용은 모두 지어낸 것입니다.</p>
+    <div class="topline"><div data-lang-switch></div></div>
+    <div class="brandrow">
+      <div class="brand"><img src="img/symbol-128.png" alt=""><div><small>MYONGJI MIDDLE SCHOOL</small><b data-i18n="brand">AI 교무실</b></div></div>
+      <div class="sig"><img src="img/yeol.png" alt="" width="45" height="50"><span data-i18n="sig">만든이<b>명지중학교 이승열</b></span></div>
+    </div>
+    <h1 data-i18n="h1">AI 교무실을<br><em>소개합니다</em></h1>
+    <p data-i18n="lead">한 중학교가 교직원과 함께 만들어 쓰는 학교 앱입니다. 발표로 보고, 체험판으로 직접 써 보세요. 화면은 예시 데이터로 띄운 것이라 학교·선생님·학생 이름과 내용은 모두 지어낸 것입니다.</p>
   </div>
 </header>
 <main>
   <div class="ways">
     <a class="way" href="intro.html">
-      <span class="tag">가로 화면 · 약 45분</span>
-      <h2>소개 발표</h2>
-      <p>핵심은 AI에게 말로 부탁하기 — 말하기 → 카드 → 누르기, AI가 하지 않는 다섯 가지, 매일 여는 화면과 수업, 지키는 원칙, 우리 학교에서 시작한다면. 체험판에서 해 볼 장면에는 「체험판 미션」 표시.</p>
-      <span class="go">열기 →</span>
+      <span class="tag" data-i18n="w1t">가로 화면 · 약 45분</span>
+      <h2 data-i18n="w1h">소개 발표</h2>
+      <p data-i18n="w1p">핵심은 AI에게 말로 부탁하기 — 말하기 → 카드 → 누르기, AI가 하지 않는 다섯 가지, 매일 여는 화면과 수업, 지키는 원칙, 우리 학교에서 시작한다면. 체험판에서 해 볼 장면에는 「체험판 미션」 표시.</p>
+      <span class="go" data-i18n="open">열기 →</span>
     </a>
     <a class="way" href="visit.html">
-      <span class="tag">휴대폰 · QR 하나 · 11월 22일까지</span>
-      <h2>체험 안내와 미션</h2>
-      <p>체험판 열기, 발표 순서대로 미션 여덟 가지(짝꿍과 넵 주고받기·AI 교체안·교실 칠판·분실물 함…), 발표 다시 보기, 학교에 가져갈 「우리 학교에서 시작한다면」 한 장.</p>
-      <span class="go">열기 →</span>
+      <span class="tag" data-i18n="w2t">휴대폰 · QR 하나 · 11월 22일까지</span>
+      <h2 data-i18n="w2h">체험 안내와 미션</h2>
+      <p data-i18n="w2p">체험판 열기, 발표 순서대로 미션 여덟 가지(짝꿍과 넵 주고받기·AI 교체안·교실 칠판·분실물 함…), 발표 다시 보기, 학교에 가져갈 「우리 학교에서 시작한다면」 한 장.</p>
+      <span class="go" data-i18n="open">열기 →</span>
     </a>
     <a class="way" href="tour.html">
-      <span class="tag">휴대폰 세로로</span>
-      <h2>기능 둘러보기</h2>
-      <p>소개 발표를 휴대폰으로 읽기 좋게. 맨 위에 AI에게 하는 부탁 열 문장, 기능마다 실제 화면과 요점.</p>
-      <span class="go">열기 →</span>
+      <span class="tag" data-i18n="w3t">휴대폰 세로로</span>
+      <h2 data-i18n="w3h">기능 둘러보기</h2>
+      <p data-i18n="w3p">소개 발표를 휴대폰으로 읽기 좋게. 맨 위에 AI에게 하는 부탁 열 문장, 기능마다 실제 화면과 요점.</p>
+      <span class="go" data-i18n="open">열기 →</span>
     </a>
   </div>
   <section class="asks" aria-labelledby="asks-h">
-    <span class="tag">AI에게 부탁하기</span>
-    <h2 id="asks-h">체험판에서 해 볼 부탁 열 문장</h2>
-    <p>하나만 골라 AI에게 말해 보세요. 카드는 누르기 전까지 나만 보는 초안이고, 등록·보내기·요청은 선생님이 누릅니다. <a href="visit.html">체험 안내 →</a></p>
+    <span class="tag" data-i18n="askt">AI에게 부탁하기</span>
+    <h2 id="asks-h" data-i18n="askh">체험판에서 해 볼 부탁 열 문장</h2>
+    <p data-i18n="askp">하나만 골라 AI에게 말해 보세요. 카드는 누르기 전까지 나만 보는 초안이고, 등록·보내기·요청은 선생님이 누릅니다. <a href="visit.html">체험 안내 →</a></p>
     <ol id="asks-list"></ol>
     <p class="more" id="asks-more"></p>
   </section>
-  <p class="add" style="text-align:left">발표하시는 분께: <a href="host.html">연수 진행 꾸러미</a> — 진행 순서와 시각, 사전 점검, 질문에 바로 갈 장면.</p>
-  <p class="add">이 페이지를 홈 화면에 추가하면 앱처럼 열 수 있어요.</p>
-  <p class="by"><img src="img/yeol.png" alt="" width="50" height="56"><span>만든이 <b>명지중학교 이승열</b></span></p>
-  <p class="badges" aria-label="서울특별시교육청 디지털 배지"><img src="img/badge-lms.png" alt="디지털 교수학습 배지" title="디지털 교수학습 · 서울특별시교육청" width="56" height="56"><img src="img/badge-ai.png" alt="AI 융합교육 배지" title="AI 융합교육 · 서울특별시교육청" width="56" height="56"><img src="img/badge-content.png" alt="AI·디지털 교육자료 배지" title="AI·디지털 교육자료 · 서울특별시교육청" width="56" height="56"><small>서울특별시교육청 디지털 배지</small></p>
+  <p class="add" style="text-align:left" data-i18n="host">발표하시는 분께: <a href="host.html">연수 진행 꾸러미</a> — 진행 순서와 시각, 사전 점검, 질문에 바로 갈 장면.</p>
+  <p class="add" data-i18n="a2hs">이 페이지를 홈 화면에 추가하면 앱처럼 열 수 있어요.</p>
+  <p class="by"><img src="img/yeol.png" alt="" width="50" height="56"><span data-i18n="by">만든이 <b>명지중학교 이승열</b></span></p>
+  <p class="badges" aria-label="서울특별시교육청 디지털 배지" data-i18n-attr="aria-label:b-label"><img src="img/badge-lms.png" alt="디지털 교수학습 배지" title="디지털 교수학습 · 서울특별시교육청" width="56" height="56" data-i18n-attr="alt:b-lms;title:b-lms-t"><img src="img/badge-ai.png" alt="AI 융합교육 배지" title="AI 융합교육 · 서울특별시교육청" width="56" height="56" data-i18n-attr="alt:b-ai;title:b-ai-t"><img src="img/badge-content.png" alt="AI·디지털 교육자료 배지" title="AI·디지털 교육자료 · 서울특별시교육청" width="56" height="56" data-i18n-attr="alt:b-content;title:b-content-t"><small data-i18n="b-label">서울특별시교육청 디지털 배지</small></p>
 </main>
+<template id="i18n-en">
+  <div data-k="_title">AI Teachers' Office — Introduction</div>
+  <div data-k="_desc">AI Teachers' Office, for teachers at other schools: an introduction talk, a demo guide with missions, and a feature tour (schools, names and content on screen are examples)</div>
+  <div data-k="brand">AI Teachers' Office</div>
+  <div data-k="h1">Introducing<br><em>AI Teachers' Office</em></div>
+  <div data-k="lead">A school app that one middle school in Seoul builds and uses together with its staff. Watch the talk, then try it yourself in the demo. The screens use sample data, so every school, teacher and student name, and all content, is made up. <b>The app itself is in Korean</b> — this site explains it in English.</div>
+  <div data-k="w1t">Landscape screen · about 45 min</div>
+  <div data-k="w1h">Introduction talk</div>
+  <div data-k="w1p">The core is asking AI in plain words — say it → card → tap. Five things the AI won't do, the screens teachers open every day, teaching, the principles we keep, and how to start at your school. Scenes you can try yourself are marked “Demo mission”.</div>
+  <div data-k="w2t">Phone · one QR code · until Nov 22</div>
+  <div data-k="w2h">Try the demo: guide &amp; missions</div>
+  <div data-k="w2p">Open the demo and do eight missions in the order of the talk (send a Nep to your partner, an AI class-swap plan, the classroom board, the lost &amp; found box…). Replay the talk, and take home a one-page “Starting at your school”.</div>
+  <div data-k="w3t">Phone, portrait</div>
+  <div data-k="w3h">Feature tour</div>
+  <div data-k="w3p">The talk, made easy to read on a phone: ten things to ask the AI at the top, then real screens and key points for each feature.</div>
+  <div data-k="open">Open →</div>
+  <div data-k="askt">Asking the AI</div>
+  <div data-k="askh">Ten things to ask in the demo</div>
+  <div data-k="askp">Pick one and say it to the AI. A card stays a draft only you can see until you tap it — registering, sending and requesting are always done by the teacher. The app is in Korean: ask in English, or copy the Korean line under each one. <a href="visit.html">Demo guide →</a></div>
+  <div data-k="host">For presenters: <a href="host.html">Facilitator kit</a> — running order and times, checks before you start, and the scenes to jump to for common questions.</div>
+  <div data-k="a2hs">Add this page to your home screen to open it like an app.</div>
+</template>
+<script>LANGSW.apply()</script>
 <script src="asks.js"></script>
 <script>
   // 열 문장은 asks.js 하나에서(발표·둘러보기와 같은 목록)
   (function () {
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-    document.getElementById("asks-list").innerHTML = (window.ASKS || []).map(function (a) { return "<li><b>「" + esc(a.say) + "」</b><span>→ " + esc(a.got) + "</span></li>"; }).join("");
+    var EN = window.LANG === "en";
+    document.getElementById("asks-list").innerHTML = (window.ASKS || []).map(function (a) {
+      return "<li><b>" + (EN ? "“" + esc(a.say) + "”" : "「" + esc(a.say) + "」") + "</b><span>→ " + esc(a.got) + "</span>" + (EN && a.ko ? '<small lang="ko">「' + esc(a.ko) + "」</small>" : "") + "</li>";
+    }).join("");
     document.getElementById("asks-more").textContent = (window.ASKS_MORE || "") + ".";
   })();
 </script>

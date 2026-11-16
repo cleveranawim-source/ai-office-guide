@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="lang.js"></script>
 <meta name="author" content="명지중학교 이승열">
 <title>AI 교무실 소개</title>
 <meta name="description" content="명지중학교 AI 교무실 소개 발표 — 다른 학교 선생님께(화면 속 이름·내용은 예시)">
@@ -226,6 +227,7 @@ button:focus-visible { outline: 3px solid var(--glow); outline-offset: 2px; }
 #snav { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 75; display: flex; gap: 6px; align-items: center; padding: 6px; border-radius: 999px; background: rgba(8, 20, 38, .82); border: 1px solid #23426a; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 #snav button, #snav a { display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0 12px; border-radius: 999px; border: 0; background: transparent; color: #e8eef6; font: 700 24px/1 var(--body); text-decoration: none; cursor: pointer; }
 #snav .list { font: 600 14px var(--body); gap: 6px; display: flex; }
+#snav .lang { font: 700 14px var(--body); }
 #snav .list span { font-family: var(--mono); color: #9fb6d2; }
 #snav .home { font-size: 20px; }
 #snav { transition: opacity .4s; }
@@ -243,7 +245,7 @@ body.share #hud { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
 </style>
 </head>
 <body>
-<div id="viewport" aria-label="발표 화면. 누르거나 오른쪽 화살표로 넘깁니다">
+<div id="viewport" aria-label="발표 화면. 누르거나 오른쪽 화살표로 넘깁니다" data-i18n-attr="aria-label:vp">
   <div id="stage">
     <div id="scenes"></div>
     <div id="streaks"></div>
@@ -254,22 +256,23 @@ body.share #hud { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
   <div class="meta"><span id="hud-part"></span><span id="hud-label"></span><span id="hud-count"></span></div>
   <div id="hud-segs"></div>
   <div class="btns">
-    <button type="button" data-cmd="notes">노트 N</button>
-    <button type="button" data-cmd="overview">구성 G</button>
-    <button type="button" data-cmd="presenter">발표자 창 P</button>
+    <button type="button" data-cmd="notes" data-i18n="bNotes">노트 N</button>
+    <button type="button" data-cmd="overview" data-i18n="bOv">구성 G</button>
+    <button type="button" data-cmd="presenter" data-i18n="bPres">발표자 창 P</button>
     <button type="button" data-cmd="sound">소리 켬 M</button>
     <button type="button" data-cmd="bgm">배경음 켬 J</button>
-    <button type="button" data-cmd="vol-" aria-label="소리 작게">소리 − [</button>
-    <button type="button" data-cmd="vol+" aria-label="소리 크게">소리 + ]</button>
-    <button type="button" data-cmd="full">전체 화면 F</button>
-    <button type="button" data-cmd="help">도움말 ?</button>
+    <button type="button" data-cmd="vol-" aria-label="소리 작게" data-i18n-attr="aria-label:volDn" data-i18n="bVolDn">소리 − [</button>
+    <button type="button" data-cmd="vol+" aria-label="소리 크게" data-i18n-attr="aria-label:volUp" data-i18n="bVolUp">소리 + ]</button>
+    <button type="button" data-cmd="full" data-i18n="bFull">전체 화면 F</button>
+    <button type="button" data-cmd="lang" data-i18n="bLang">English L</button>
+    <button type="button" data-cmd="help" data-i18n="bHelp">도움말 ?</button>
   </div>
 </div>
 <div id="notes" hidden></div>
 <div id="overview" hidden></div>
 <div id="help" hidden>
-  <h3>발표 조작</h3>
-  <dl>
+  <h3 data-i18n="hH">발표 조작</h3>
+  <dl data-i18n="hDl">
     <dt>→ · 스페이스 · 클릭</dt><dd>다음 단계 (리모컨 PageDown도 됩니다)</dd>
     <dt>← · 오른쪽 클릭</dt><dd>이전 단계</dd>
     <dt>숫자 + Enter</dt><dd>그 장면으로 바로 (예: 21 Enter)</dd>
@@ -282,11 +285,44 @@ body.share #hud { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
     <dt>M</dt><dd>소리 전체 켜고 끄기 (처음 누르거나 클릭할 때 켜집니다)</dd>
     <dt>J</dt><dd>배경음 켜고 끄기 (표지·실습 타이머·마무리에서 잔잔하게)</dd>
     <dt>[ · ]</dt><dd>소리 작게 · 크게</dd>
+    <dt>L</dt><dd>English로 보기</dd>
   </dl>
 </div>
 <div id="black" hidden></div>
 <div id="toast" hidden></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="whipblur" x="-30%" y="-5%" width="160%" height="110%" color-interpolation-filters="sRGB"><feGaussianBlur id="whipg" stdDeviation="0 0"/></filter></svg>
+<template id="i18n-en">
+  <div data-k="_title">AI Teachers' Office — Introduction talk</div>
+  <div data-k="_desc">Myongji Middle School's AI Teachers' Office: an introduction talk for teachers at other schools (names and content on screen are examples)</div>
+  <div data-k="vp">The talk. Tap or press the right arrow to advance</div>
+  <div data-k="bNotes">Notes N</div>
+  <div data-k="bOv">Outline G</div>
+  <div data-k="bPres">Presenter P</div>
+  <div data-k="volDn">Volume down</div>
+  <div data-k="volUp">Volume up</div>
+  <div data-k="bVolDn">Vol − [</div>
+  <div data-k="bVolUp">Vol + ]</div>
+  <div data-k="bFull">Full screen F</div>
+  <div data-k="bLang">한국어 L</div>
+  <div data-k="bHelp">Help ?</div>
+  <div data-k="hH">Controls</div>
+  <div data-k="hDl">
+    <dt>→ · Space · click</dt><dd>Next step (a remote's PageDown works too)</dd>
+    <dt>← · right-click</dt><dd>Previous step</dd>
+    <dt>Number + Enter</dt><dd>Jump to that scene (e.g. 21 Enter)</dd>
+    <dt>T</dt><dd>Start or pause the practice timer (starts by itself at the first step)</dd>
+    <dt>N</dt><dd>Show presenter notes</dd>
+    <dt>P</dt><dd>Open a separate presenter window (notes, elapsed time, next scene)</dd>
+    <dt>G</dt><dd>See the whole outline</dd>
+    <dt>B</dt><dd>Blank the screen for a moment</dd>
+    <dt>F</dt><dd>Full screen</dd>
+    <dt>M</dt><dd>All sound on or off (turns on at your first key or click)</dd>
+    <dt>J</dt><dd>Background music on or off (softly on the cover, practice timer and closing)</dd>
+    <dt>[ · ]</dt><dd>Volume down · up</dd>
+    <dt>L</dt><dd>한국어로 보기 (Korean)</dd>
+  </div>
+</template>
+<script>LANGSW.apply()</script>
 <script>window.DECK_MODE = "share"; window.DECK_TARGET = 45; window.DECK_TOUR = "tour.html";</script>
 <script src="sound.js"></script>
 <script src="deck.js"></script>
@@ -294,6 +330,7 @@ body.share #hud { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
 <script src="asks.js"></script>
 <script src="board-btns.js"></script>
 <script src="missions.js"></script>
+<script>if (window.LANG === "en") document.write('<script src="intro-scenes.en.js"><\/script>');</script>
 <script src="intro-scenes.js"></script>
 <script>DECK.start();</script>
 </body>

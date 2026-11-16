@@ -89,3 +89,102 @@ window.MISSIONS_MORE = [
     ]
   }
 ];
+
+/* English — 체험판 화면은 한국어라 누를 단추는 한국어 그대로(lang="ko") 두고 뜻을 괄호에.
+ * 따라 말할 문장은 영어와 한국어 원문 둘 다(누르면 복사). {pairko}는 한국어 문장 속 짝꿍 이름(모르면 「짝꿍」). */
+if (window.LANG === "en") {
+  (function () {
+    function k(ko, en) { return '<span class="k" lang="ko">' + ko + "</span>" + (en ? " (" + en + ")" : ""); }
+    function q(ko, en) { return '<span class="q" lang="ko">' + ko + "</span>" + (en ? " (" + en + ")" : ""); }
+    function say(en, ko) { return '<span class="say">' + en + '</span> or <span class="say" lang="ko">' + ko + "</span>"; }
+    var AI = '<span class="k">AI</span>';
+    window.MISSIONS = [
+      {
+        n: 1, part: "Working with AI", title: "Ask the AI", min: 1, ai: 1, scenes: ["s-ai", "map"],
+        steps: [
+          "The center of the bottom tab bar: " + AI,
+          "In the text box at the bottom, type " + say("Tell me my classes today", "오늘 내 수업 알려 줘") + ' → the blue <span class="k">↑</span> (send) on the right'
+        ],
+        see: "It reads your timetable and answers with periods, classes and rooms. “What's on the school calendar this week?” and “What's for lunch today?” work the same way."
+      },
+      {
+        n: 2, part: "Everyday screens", title: "Look around Home and Peek", min: 2, ai: 0, scenes: ["s-home", "s-today"],
+        steps: [
+          k("홈", "Home") + ": at the top, " + q("빼꼼", "Peek") + " and the class and schedule tiles, then " + q("오늘 시간표", "today's timetable") + ", lunch and upcoming events",
+          k("빼꼼", "Peek") + " at the top of Home: tap a day this week for notices, special events and changed classes"
+        ],
+        see: "Changed classes in Peek show only the subject, never the teacher's name — the reason is shown only to that teacher."
+      },
+      {
+        n: 3, part: "Working together", title: "Send a Nep to your partner", min: 3, ai: 0, pair: true, scenes: ["s-nep"],
+        steps: [
+          k("넵", "Nep") + " → in " + q("조직도", "org chart") + " tap <b>{pair}</b> (or search with the magnifier) → your chat with them",
+          'Type a line or two → <span class="k">+</span> on the left → ' + q("넵 받기", "ask for a Nep") + " → " + k("보내기", "Send"),
+          "Receiver: " + k("넵", "Nep") + " → " + q("받은", "Inbox") + " → the sender's row → " + k("넵") + " on the card",
+          "Sender: in that chat, under your bubble, " + q("넵함 ✓", "Nep'd") + " (before they tap it says “안 읽음”, unread)"
+        ],
+        see: "The sender sees right away who read it and tapped. Dates in the message are picked up by the AI and added as “Nep events” to the sender's and receivers' schedules only. A bell-icon room called “띵동” (Ding-dong) in the inbox is the school's automatic notices (duty rosters, calls for cover teachers)."
+      },
+      {
+        n: 4, part: "Working with AI", title: "Let the AI draft a Nep", min: 2, ai: 1, pair: true, scenes: ["s-cards", "airules"],
+        steps: [
+          "Tell the " + AI + ": " + say("Send {pair} a Nep asking them to look over tomorrow's meeting materials", "{pairko} 선생님께 내일 회의 자료 미리 봐 달라고 넵 보내 줘"),
+          q("넵 초안", "Nep draft") + " card: check the type, title, text and recipients, fix anything, then " + k("넵 보내기", "Send Nep")
+        ],
+        see: "The AI only drafts — it never sends. Sending is always the teacher's tap."
+      },
+      {
+        n: 5, part: "Teaching", title: "Get a class-swap plan", min: 2, ai: 1, scenes: ["s-swap"],
+        steps: [
+          "Tell the " + AI + ": " + say("I'm away on a business trip next Thursday, periods 4–7 — swap my classes", "다음 주 목요일 4~7교시 출장, 교체해 줘") + " (change the day and periods as you like)",
+          q("수업 교체안", "class-swap plan") + " card: the school-calendar events it took into account, " + q("1안 · 추천", "option 1 · recommended") + ", the other teacher and the pay-back date",
+          k("계산하기에서 자세히", "details in the calculator") + " to compare the other options"
+        ],
+        see: "It calculates with the school calendar (events, days off) and swaps already booked. In the demo you can also tap “이 안으로 상대 선생님께 요청” (request this plan from the other teacher)."
+      },
+      {
+        n: 6, part: "Teaching", title: "Show it on a classroom board", min: 3, ai: 0, laptop: true, scenes: ["s-board", "s-tv"],
+        steps: [
+          "Laptop or tablet: in the demo's top strip, " + k("교실 칠판 띄우기", "open a classroom board") + " → tap a room to open a new window → " + k("시작", "Start") + " on the board",
+          "Phone: " + k("더보기", "More") + " → " + k("전자칠판 알림", "board notices") + " → type a line under " + q("안내", "notice"),
+          "Where: homeroom teachers get " + q("내 반", "my class") + "; otherwise " + k("직접 고르기", "choose") + " the room you opened → " + k("…에 띄우기", "show on …")
+        ],
+        see: "It appears on the board within seconds. You can also ask the AI: “Put a notice on my class board: meet in the auditorium in 5 minutes.” “긴급” (urgent) and “전교실” (all rooms) also appear on boards other people opened, so please try notices and memos only."
+      },
+      {
+        n: 7, part: "Teaching", title: "Log one line of progress", min: 1, ai: 0, scenes: ["s-progress"],
+        steps: [
+          k("홈", "Home") + " → " + k("진도", "Progress") + " at the right of the " + q("오늘 시간표", "today's timetable") + " header",
+          "One line in today's class box (e.g. Unit 3, lesson 2, discussion) → " + k("모두 저장", "Save all") + " at the bottom"
+        ],
+        see: "There is one box for each class you actually teach today — swapped classes included. “학급별 보기” (by class) at the bottom shows the record for each class."
+      },
+      {
+        n: 8, part: "School life", title: "Add an item to the lost & found box", min: 2, ai: 0, photo: true, scenes: ["s-lost"],
+        steps: [
+          k("더보기", "More") + " → " + k("분실물 함", "Lost &amp; found") + " → " + k("분실물 넣기", "Add item"),
+          "One photo of something nearby (a pencil case, a tumbler) → type, where found, where kept → " + k("함에 넣기", "Put in the box"),
+          "Tap a photo in the box for details; " + k("학생용 보기", "student view") + " in the note under the box shows what students see"
+        ],
+        see: "Shake the phone while looking at the box to sort by date, then by type (on iPhone, allow motion access the first time). Students see only photos and places — the description field is for checking the owner, so it's hidden. Please photograph only the object: no faces or names."
+      }
+    ];
+    window.MISSIONS_MORE = [
+      {
+        title: "Meeting sign-in sheet", pair: true, ai: 1, scenes: ["s-sign"],
+        steps: [
+          "Tell the " + AI + ": " + say("Make a sign-in sheet for a meeting next Wednesday at 15:30, and include {pair}", "다음 주 수요일 15:30 협의회 서명부 만들어 줘. {pairko} 선생님도 넣어 줘"),
+          "Enter the place on the card → " + k("서명부 만들고 알림 보내기", "create the sheet and notify"),
+          "Partner: " + k("더보기", "More") + " → " + k("전자서명", "e-signature") + " → " + q("서명할 것", "to sign") + " → " + k("서명하기", "Sign") + " with a finger"
+        ]
+      },
+      {
+        title: "Letter-home draft", ai: 1, scenes: [],
+        steps: [
+          "Tell the " + AI + ": " + say("Draft a letter home about next month's open classes for parents", "다음 달 학부모 공개수업 가정통신문 초안 써 줘"),
+          "Edit the text on the card → " + k("번호 받고 문서 만들기", "get a number and make the document") + " → a Hangul (HWP) file"
+        ]
+      }
+    ];
+  })();
+}
