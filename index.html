@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="lang.js"></script>
+<script src="demo.js"></script>
 <meta name="author" content="명지중학교 이승열">
 <title>AI 교무실 소개</title>
 <meta name="description" content="AI 교무실 소개 — 다른 학교 선생님께: 소개 발표, 체험판 체험 안내와 미션, 기능 둘러보기(화면 속 학교·이름·내용은 예시)">
@@ -73,6 +74,7 @@ main { max-width: 1040px; margin: -26px auto 0; padding: 0 16px 60px; position: 
 .new { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 20px 22px; display: grid; gap: 10px; }
 .new h2 { font: 800 19px var(--body); display: flex; gap: 8px; align-items: center; }
 .new ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; color: var(--ink); }
+.new .more { font-size: 14px; } .new .more a { color: var(--brand); font-weight: 700; }
 .nw { font: 800 11px var(--mono); letter-spacing: .06em; background: var(--new); color: var(--new-ink); border-radius: 4px; padding: 2px 6px; }
 .add { color: var(--muted); font-size: 14px; text-align: center; }
 .by { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--muted); font-size: 13px; margin: 0; } .by b { color: var(--ink); font-weight: 700; } .by img { width: auto; height: 56px; } .badges { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin: 0; } .badges img { width: 56px; height: 56px; } .badges small { flex-basis: 100%; text-align: center; color: var(--muted); font-size: 11px; }
@@ -121,7 +123,7 @@ main { max-width: 1040px; margin: -26px auto 0; padding: 0 16px 60px; position: 
       <span class="go" data-i18n="open">열기 →</span>
     </a>
     <a class="way" href="visit.html">
-      <span class="tag" data-i18n="w2t">휴대폰 · QR 하나 · 11월 22일까지</span>
+      <span class="tag" id="demo-tag" data-i18n="w2t">휴대폰 · QR 하나</span>
       <h2 data-i18n="w2h">체험 안내와 미션</h2>
       <p data-i18n="w2p">체험판 열기, 발표 순서대로 미션 여덟 가지(짝꿍과 넵 주고받기·AI 교체안·교실 칠판·분실물 함…), 발표 다시 보기, 학교에 가져갈 「우리 학교에서 시작한다면」 한 장.</p>
       <span class="go" data-i18n="open">열기 →</span>
@@ -135,10 +137,21 @@ main { max-width: 1040px; margin: -26px auto 0; padding: 0 16px 60px; position: 
   </div>
   <section class="asks" aria-labelledby="asks-h">
     <span class="tag" data-i18n="askt">AI에게 부탁하기</span>
-    <h2 id="asks-h" data-i18n="askh">체험판에서 해 볼 부탁 열 문장</h2>
-    <p data-i18n="askp">하나만 골라 AI에게 말해 보세요. 카드는 누르기 전까지 나만 보는 초안이고, 등록·보내기·요청은 선생님이 누릅니다. <a href="visit.html">체험 안내 →</a></p>
+    <h2 id="asks-h" data-i18n="askh">AI에게 하는 부탁 열 문장</h2>
+    <p data-i18n="askp">선생님들이 실제로 하는 부탁입니다 — 체험판에서 하나 골라 말해 보세요. 카드는 누르기 전까지 나만 보는 초안이고, 등록·보내기·요청은 선생님이 누릅니다. <a href="visit.html">체험 안내 →</a></p>
     <ol id="asks-list"></ol>
     <p class="more" id="asks-more"></p>
+  </section>
+  <section class="new" aria-labelledby="new-h">
+    <h2 id="new-h"><span class="nw">NEW</span><span data-i18n="newh">11~12월에 더해진 것</span></h2>
+    <ul data-i18n="newl">
+      <li><b>넵 「약속 정하기」</b> — 후보 날짜나 항목을 보내고, 되는 것을 모아 정하기. 「보내기 취소」(읽기 전에만), 첨부 10개·하나에 100MB, 큰 이모티콘</li>
+      <li><b>학생 지각·조퇴·외출</b> — 담임이 한 번 적으면 수위실 명단·확인증 QR·그 시간 교과 선생님 알림</li>
+      <li><b>시간표</b> — 다음 주로 넘겨 보기, 다른 선생님 시간표에도 확정된 교체(사유 없이)</li>
+      <li><b>수업교체 「내역」</b> — 교장·교감 선생님이 확정된 교체·보강을 간결하게</li>
+      <li><b>알림</b> — 넵을 읽으면 어느 기기에서든 숫자가 사라지고, 알림 창에서 바로 「읽음」·「답장」</li>
+    </ul>
+    <p class="more"><a href="tour.html#nep-new" data-i18n="newgo">기능 둘러보기에서 보기 →</a></p>
   </section>
   <p class="add" style="text-align:left" data-i18n="host">발표하시는 분께: <a href="host.html">연수 진행 꾸러미</a> — 진행 순서와 시각, 사전 점검, 질문에 바로 갈 장면.</p>
   <p class="add" data-i18n="a2hs">이 페이지를 홈 화면에 추가하면 앱처럼 열 수 있어요.</p>
@@ -154,7 +167,7 @@ main { max-width: 1040px; margin: -26px auto 0; padding: 0 16px 60px; position: 
   <div data-k="w1t">Landscape screen · about 45 min</div>
   <div data-k="w1h">Introduction talk</div>
   <div data-k="w1p">The core is asking AI in plain words — say it → card → tap. Five things the AI won't do, the screens teachers open every day, teaching, the principles we keep, and how to start at your school. Scenes you can try yourself are marked “Demo mission”.</div>
-  <div data-k="w2t">Phone · one QR code · until Nov 22</div>
+  <div data-k="w2t">Phone · one QR code</div>
   <div data-k="w2h">Try the demo: guide &amp; missions</div>
   <div data-k="w2p">Open the demo and do eight missions in the order of the talk (send a Nep to your partner, an AI class-swap plan, the classroom board, the lost &amp; found box…). Replay the talk, and take home a one-page “Starting at your school”.</div>
   <div data-k="w3t">Phone, portrait</div>
@@ -162,8 +175,17 @@ main { max-width: 1040px; margin: -26px auto 0; padding: 0 16px 60px; position: 
   <div data-k="w3p">The talk, made easy to read on a phone: ten things to ask the AI at the top, then real screens and key points for each feature.</div>
   <div data-k="open">Open →</div>
   <div data-k="askt">Asking the AI</div>
-  <div data-k="askh">Ten things to ask in the demo</div>
-  <div data-k="askp">Pick one and say it to the AI. A card stays a draft only you can see until you tap it — registering, sending and requesting are always done by the teacher. The app is in Korean: ask in English, or copy the Korean line under each one. <a href="visit.html">Demo guide →</a></div>
+  <div data-k="askh">Ten things to ask the AI</div>
+  <div data-k="askp">Things teachers actually ask — pick one and try it in the demo. A card stays a draft only you can see until you tap it — registering, sending and requesting are always done by the teacher. The app is in Korean: ask in English, or copy the Korean line under each one. <a href="visit.html">Demo guide →</a></div>
+  <div data-k="newh">Added in November–December</div>
+  <div data-k="newl">
+      <li><b>Nep “pick a time”</b> — send candidate dates or options and settle on what works for everyone. Unsend (only before it's read), 10 attachments of up to 100 MB each, and stickers</li>
+      <li><b>Late arrival, early leave and outing passes</b> — the homeroom teacher records it once; the gate list, a QR pass and that period's subject teacher all get it</li>
+      <li><b>Timetable</b> — step to next week, and confirmed swaps now show on other teachers' timetables (never the reason)</li>
+      <li><b>Class-swap log</b> — the principal and vice principal see confirmed swaps and cover classes at a glance</li>
+      <li><b>Alerts</b> — read a Nep on any device and the badge clears everywhere; “Read” and “Reply” right in the notification</li>
+  </div>
+  <div data-k="newgo">See them in the feature tour →</div>
   <div data-k="host">For presenters: <a href="host.html">Facilitator kit</a> — running order and times, checks before you start, and the scenes to jump to for common questions.</div>
   <div data-k="a2hs">Add this page to your home screen to open it like an app.</div>
 </template>
@@ -174,6 +196,9 @@ main { max-width: 1040px; margin: -26px auto 0; padding: 0 16px 60px; position: 
   (function () {
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
     var EN = window.LANG === "en";
+    // 체험판 기한은 demo.js 한 곳
+    var DS = window.DEMO_STATE || { isOpen: true, untilKo: "", untilEn: "" }, tag = document.getElementById("demo-tag");
+    if (tag) tag.textContent += DS.isOpen ? (DS.untilKo ? L(" · " + DS.untilKo + "까지", " · until " + DS.untilEn) : "") : L(" · 체험판은 지금 닫혀 있어요", " · demo closed right now");
     document.getElementById("asks-list").innerHTML = (window.ASKS || []).map(function (a) {
       return "<li><b>" + (EN ? "“" + esc(a.say) + "”" : "「" + esc(a.say) + "」") + "</b><span>→ " + esc(a.got) + "</span>" + (EN && a.ko ? '<small lang="ko">「' + esc(a.ko) + "」</small>" : "") + "</li>";
     }).join("");

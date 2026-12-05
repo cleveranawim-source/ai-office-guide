@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="lang.js"></script>
+<script src="demo.js"></script>
 <meta name="author" content="명지중학교 이승열">
 <title>AI 교무실 체험</title>
 <meta name="description" content="AI 교무실 체험 안내 — 다른 학교 선생님께: 체험판 시작, 체험 미션, 발표 다시 보기, 우리 학교에서 시작한다면">
@@ -63,6 +64,8 @@ button { font: inherit; color: inherit; }
 .hero .btn { background: #fff; color: #163d73; }
 .hero .btn.ghost { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, .35); }
 .facts { display: flex; flex-wrap: wrap; gap: 6px; }
+.hero .closed { padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(245, 165, 36, .6); background: rgba(245, 165, 36, .14); color: #ffe9c2; font-size: 15px; }
+.hero .closed b { color: #fff; } .hero .closed a { color: #fff; }
 .facts span { font: 600 13px var(--body); color: #dce9f7; padding: 4px 10px; border-radius: 999px; background: rgba(143, 208, 255, .12); border: 1px solid rgba(143, 208, 255, .22); }
 
 main { max-width: 1040px; margin: 0 auto; padding: 22px 16px 80px; display: grid; gap: 30px; }
@@ -190,11 +193,12 @@ html[lang="en"] .say:not([lang="ko"])::before { content: "“"; } html[lang="en"
     <div class="hrow"><small data-i18n="kick">AI 교무실 · 다른 학교 선생님께</small><div class="sig"><img src="img/yeol.png" alt="" width="45" height="50"><span data-i18n="sig">만든이<b>명지중학교 이승열</b></span></div></div>
     <h1 data-i18n="h1">직접 <em>써 보세요</em></h1>
     <p data-i18n="lead">발표에서 본 학교 앱을 <b>체험판</b>으로 써 볼 수 있습니다. 명지중학교 앱과 완전히 떨어진 따로 된 앱이고, <b>학교·선생님·학생 이름은 모두 지어낸 것</b>입니다. 아래 미션 여덟 개를 발표 순서대로 해 보세요.</p>
+    <p class="closed" id="demo-closed" hidden></p>
     <div class="acts">
       <a class="btn" id="open-demo" href="https://mjms-demo.vercel.app" target="_blank" rel="noopener" data-i18n="openDemo">체험판 열기 ↗</a>
       <a class="btn ghost" href="#missions" data-i18n="seeM">미션 보기</a>
     </div>
-    <div class="facts" data-i18n="facts"><span>11월 22일까지</span><span>매일 밤 3시에 처음 상태로</span><span>AI는 한 분에 하루 10번</span></div>
+    <div class="facts" data-i18n="facts"><span id="until-chip"></span><span>매일 밤 3시에 처음 상태로</span><span>AI는 한 분에 하루 10번</span></div>
   </div>
 </header>
 <main>
@@ -235,6 +239,7 @@ html[lang="en"] .say:not([lang="ko"])::before { content: "“"; } html[lang="en"
       <li><b>깊게 생각하기</b>(더 큰 AI 모델), 관리자 화면, 비밀번호 바꾸기.</li>
       <li><b>PC 설치본</b>과 교과협의록(다른 선생님이 만든 앱), <b>구기대회</b> 대진표, <b>보건실</b> 현황·입실 알림.</li>
       <li>넵은 체험판에서 <b>저녁·주말에도 바로</b> 갑니다(실제 앱은 근무 시간 밖에 보낸 넵을 다음 근무일 아침에 전합니다).</li>
+      <li><b>11월 뒤에 더해진 기능</b> — 넵 약속 정하기·보내기 취소·큰 이모티콘, 학생 지각·조퇴·외출, 시간표 다음 주로 넘기기, 수업교체 「내역」. 체험판은 10월 말 모습이라, 이것들은 <a href="tour.html#nep-new">기능 둘러보기</a>로 보세요.</li>
     </ul></div>
   </section>
 
@@ -253,7 +258,7 @@ html[lang="en"] .say:not([lang="ko"])::before { content: "“"; } html[lang="en"
     <p class="printonly" data-i18n="printonly">AI 교무실 소개 발표 6부 · 명지중학교 · ai-office-intro.vercel.app/visit.html</p>
   </section>
 
-  <p class="foot" data-i18n="foot">AI 교무실 · 명지중학교가 만들어 쓰는 학교 앱 · 2026년 10월 기준<br>체험판과 발표 화면 속 학교·이름·내용은 모두 지어낸 것입니다.</p>
+  <p class="foot" data-i18n="foot">AI 교무실 · 명지중학교가 만들어 쓰는 학교 앱 · 2026년 12월 기준<br>체험판과 발표 화면 속 학교·이름·내용은 모두 지어낸 것입니다.</p>
   <p class="by"><img src="img/yeol.png" alt="" width="50" height="56"><span data-i18n="by">만든이 <b>명지중학교 이승열</b></span></p>
   <p class="badges" aria-label="서울특별시교육청 디지털 배지" data-i18n-attr="aria-label:b-label"><img src="img/badge-lms.png" alt="디지털 교수학습 배지" title="디지털 교수학습 · 서울특별시교육청" width="56" height="56" data-i18n-attr="alt:b-lms;title:b-lms-t"><img src="img/badge-ai.png" alt="AI 융합교육 배지" title="AI 융합교육 · 서울특별시교육청" width="56" height="56" data-i18n-attr="alt:b-ai;title:b-ai-t"><img src="img/badge-content.png" alt="AI·디지털 교육자료 배지" title="AI·디지털 교육자료 · 서울특별시교육청" width="56" height="56" data-i18n-attr="alt:b-content;title:b-content-t"><small data-i18n="b-label">서울특별시교육청 디지털 배지</small></p>
 </main>
@@ -276,7 +281,7 @@ html[lang="en"] .say:not([lang="ko"])::before { content: "“"; } html[lang="en"
   <div data-k="lead">You can use the school app from the talk in a <b>demo</b>. It is a separate app, completely apart from Myongji Middle School's real one, and <b>every school, teacher and student name is made up</b>. The demo's screens are in Korean, so each step below gives the Korean button name with its meaning. Try the eight missions in the order of the talk.</div>
   <div data-k="openDemo">Open the demo ↗</div>
   <div data-k="seeM">See missions</div>
-  <div data-k="facts"><span>Open until Nov 22</span><span>Resets every night at 3 a.m.</span><span>AI: 10 questions a day per person</span></div>
+  <div data-k="facts"><span id="until-chip"></span><span>Resets every night at 3 a.m.</span><span>AI: 10 questions a day per person</span></div>
   <div data-k="startH">Three steps to get in</div>
   <div data-k="s1h">Log in to the demo</div>
   <div data-k="s1p"><b>[Open the demo]</b> above → type any teacher name in the name box (e.g. 김) → pick from the list → password <span id="pw-slot">(the presenter will tell you · same for every account)</span></div>
@@ -300,6 +305,7 @@ html[lang="en"] .say:not([lang="ko"])::before { content: "“"; } html[lang="en"
       <li><b>Think deeply</b> (a larger AI model), the admin screens, and changing passwords.</li>
       <li>The <b>PC app</b> and the subject meeting minutes (an app another teacher made), the <b>ball-games tournament</b> bracket, and the <b>nurse's office</b> status and visit alerts.</li>
       <li>In the demo, Neps arrive <b>right away, even evenings and weekends</b> (the real app holds Neps sent outside working hours until the next working morning).</li>
+      <li><b>Features added since November</b> — Nep “pick a time” polls, unsend and stickers, student late arrival / early leave / outing passes, next-week timetables, and the class-swap log. The demo shows the app as of late October, so see these in the <a href="tour.html#nep-new">feature tour</a>.</li>
   </div>
   <div data-k="againH">To watch the talk again</div>
   <div data-k="way1"><span class="tg">Phone, portrait</span><h3>Feature tour</h3><p>The talk, easy to read on a phone — ten things to ask the AI, and real screens with key points for each feature.</p><span class="go">Open →</span></div>
@@ -309,7 +315,7 @@ html[lang="en"] .say:not([lang="ko"])::before { content: "“"; } html[lang="en"
   <div data-k="adP">Part 6 of the talk on one page. You can print just this part to share back at your school.</div>
   <div data-k="print">Print this part only</div>
   <div data-k="printonly">AI Teachers' Office introduction talk, part 6 · Myongji Middle School · ai-office-intro.vercel.app/visit.html?lang=en</div>
-  <div data-k="foot">AI Teachers' Office · a school app built and used by Myongji Middle School · as of October 2026<br>All schools, names and content in the demo and the talk are made up.</div>
+  <div data-k="foot">AI Teachers' Office · a school app built and used by Myongji Middle School · as of December 2026<br>All schools, names and content in the demo and the talk are made up.</div>
 </template>
 <script>LANGSW.apply()</script>
 <script src="missions.js"></script>
@@ -328,6 +334,20 @@ html[lang="en"] .say:not([lang="ko"])::before { content: "“"; } html[lang="en"
   var PW = (qs.get("pw") || "").replace(/[^0-9A-Za-z_-]/g, "").slice(0, 24);
   if (PW) $("pw-slot").innerHTML = '<span class="pw">' + esc(PW) + "</span> " + L("(모든 계정이 같은 비밀번호)", "(same for every account)");
   var DEMO = "https://mjms-demo.vercel.app";
+  // 체험판이 열려 있는지·언제까지인지는 demo.js 한 곳
+  var DS = window.DEMO_STATE || { isOpen: true, untilKo: "", untilEn: "" };
+  var chip = $("until-chip");
+  if (chip) {
+    chip.textContent = DS.isOpen ? (DS.untilKo ? L(DS.untilKo + "까지", "Open until " + DS.untilEn) : "") : L("지금은 닫혀 있어요", "Closed right now");
+    if (!chip.textContent) chip.hidden = true;
+  }
+  if (!DS.isOpen) {
+    $("demo-closed").hidden = false;
+    $("demo-closed").innerHTML = L(
+      "<b>체험판은 지금 닫혀 있어요.</b> " + DS.untilKo + "까지 열었고, 다음 연수 때 다시 엽니다. 그동안은 <a href=\"tour.html\">기능 둘러보기</a>와 <a href=\"intro.html\">소개 발표</a>로 보세요. 아래 미션은 체험판이 열렸을 때 하는 순서입니다.",
+      "<b>The demo is closed right now.</b> It was open until " + DS.untilEn + " and will reopen for the next workshop. Until then, see the <a href=\"tour.html\">feature tour</a> and the <a href=\"intro.html\">introduction talk</a>. The missions below are what you do when the demo is open.");
+    $("open-demo").hidden = true;
+  }
 
   // 짝꿍 이름(이 휴대폰에만 기억) → 미션 문장의 {pair}
   var pairIn = $("pairname");

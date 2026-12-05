@@ -46,7 +46,7 @@
     [`시작 전부터 띄워 둡니다. “명지중학교 교직원이 매일 쓰는 학교 앱, AI 교무실을 소개합니다. 오늘 하나만 기억하신다면 — <b>메뉴를 몰라도 AI에게 말로 부탁하면 된다</b>는 것입니다.” 오늘 보여 드리는 화면은 모두 <b>실제 앱을 예시 데이터로 띄운 것</b>이라 이름·내용은 지어낸 것이라고 먼저 말씀드립니다.`,
      `Have this up before you start. “This is AI Teachers' Office, the school app Myongji Middle School staff use every day. If you remember one thing today, make it this: <b>you don't need to know the menus — just ask the AI in plain words</b>.” Say up front that every screen you'll see is <b>the real app running on sample data</b>, so the names and content are made up.`],
     [`<small>MYONGJI MIDDLE SCHOOL</small><b>AI 교무실</b>`, `<small>MYONGJI MIDDLE SCHOOL</small><b>AI Teachers' Office</b>`],
-    [`학교 앱 소개 · 2026년 10월`, `Introducing a school app · October 2026`],
+    [`학교 앱 소개 · 2026년 12월`, `Introducing a school app · December 2026`],
     [`<span class="ln">학교 일을,</span><span class="ln"><em>말로 부탁</em>하는 앱</span>`, `<span class="ln">A school app</span><span class="ln">you <em>just ask</em></span>`],
     [`메뉴를 몰라도, AI에게 말하면 카드로 초안까지<br>교직원 74명이 매일 여는 <b>AI 교무실</b>을 소개합니다`, `No menus to learn — tell the AI and it drafts a card<br>Meet <b>AI Teachers' Office</b>, opened every day by 74 staff`],
 
@@ -90,14 +90,12 @@
     [`명지중학교 교직원 74명 모두 계정이 있습니다 · 휴직 중인 선생님은 자료실만`, `All 74 Myongji Middle School staff have accounts · teachers on leave get the resource room only`],
 
     [`숫자로 보면`, `By the numbers`],
-    [`8주 동안, 매일 고친 학교 앱`, `A school app fixed every day for 8 weeks`],
-    [`<div class="t-grid"><div class="t-box"><span class="t-num">8<small>주</small></span><span>9월 4일 첫 줄부터, 지금도 쓰면서 고치는 중</span></div><div class="t-box"><span class="t-num">600<small>번</small></span><span>고쳐서 내보낸 횟수(10월 30일까지 약 600번) — 선생님 의견은 대개 그날 반영</span></div><div class="t-box"><span class="t-num">74<small>명</small></span><span>교직원 모두 계정(교사·행정실·교육공무직)</span></div><div class="t-box"><span class="t-num">16<small>가지</small></span><span>저절로 도는 일 — 아침·점심 알림, 칠판 쪽지, 넵 배달, 드라이브 요약…</span></div></div>`,
-     `<div class="t-grid"><div class="t-box"><span class="t-num">8<small> weeks</small></span><span>Since the first line on Sep 4 — still being fixed as we use it</span></div><div class="t-box"><span class="t-num">600<small>×</small></span><span>Fixes shipped (about 600 by Oct 30) — teachers' feedback usually lands the same day</span></div><div class="t-box"><span class="t-num">74<small> staff</small></span><span>Every staff member has an account (teachers, admin office, support staff)</span></div><div class="t-box"><span class="t-num">16<small> jobs</small></span><span>Jobs that run on their own — morning and lunch alerts, board memos, Nep delivery, drive summaries…</span></div></div>`],
-    [`2026년 9월 4일에 첫 줄을 썼고, 8주 동안(10월 30일까지) <b>약 600번 고쳐서 내보냈습니다</b> — 하루 열 번꼴입니다. 선생님 한 분의 말이 대개 그날 반영됩니다. 교직원 74명 모두 계정이 있고, 아침 알림·교실 칠판 쪽지·드라이브 요약 같은 <b>저절로 도는 일이 16가지</b>입니다. 숫자보다 중요한 것은 “쓰는 사람의 말로 매일 고친다”는 점입니다.`,
-     `The first line was written on September 4, 2026, and in 8 weeks (to October 30) we <b>shipped about 600 fixes</b> — roughly ten a day. One teacher's comment usually lands the same day. All 74 staff have accounts, and <b>16 jobs run on their own</b>, like morning alerts, classroom board memos and drive summaries. More important than the numbers: “we fix it every day, based on what users say.”`],
-    [`<span class="ln">8주 동안, <em>매일 고친</em> 학교 앱</span>`, `<span class="ln">8 weeks, <em>fixed every day</em></span>`],
+    [`석 달 동안, 쓰면서 고친 학교 앱`, `Three months of fixing it as we use it`],
+    [`<div class="t-grid"><div class="t-box"><span class="t-num">13<small>주</small></span><span>9월 4일 첫 줄부터, 지금도 쓰면서 고치는 중</span></div><div class="t-box"><span class="t-num">700<small>번</small></span><span>고쳐서 내보낸 횟수(12월 초까지 700번 넘게) — 선생님 의견은 대개 그날 반영</span></div><div class="t-box"><span class="t-num">74<small>명</small></span><span>교직원 모두 계정(교사·행정실·교육공무직)</span></div><div class="t-box"><span class="t-num">18<small>가지</small></span><span>저절로 도는 일 — 아침·점심 알림, 칠판 쪽지, 넵 배달, 드라이브 요약, 학년 프로그램 시트 지켜보기…</span></div></div>`, `<div class="t-grid"><div class="t-box"><span class="t-num">13<small> weeks</small></span><span>Since the first line on Sep 4 — still being fixed as we use it</span></div><div class="t-box"><span class="t-num">700<small>×</small></span><span>Fixes shipped (over 700 by early December) — teachers' feedback usually lands the same day</span></div><div class="t-box"><span class="t-num">74<small> staff</small></span><span>Every staff member has an account (teachers, admin office, support staff)</span></div><div class="t-box"><span class="t-num">18<small> jobs</small></span><span>Jobs that run on their own — morning and lunch alerts, board memos, Nep delivery, drive summaries, watching the grade-program sheet…</span></div></div>`],
+    [`2026년 9월 4일에 첫 줄을 썼고, 석 달 동안(12월 초까지) <b>700번 넘게 고쳐서 내보냈습니다</b> — 처음 두 달은 하루 열 번꼴이었고, 지금도 선생님 한 분의 말이 대개 그날 반영됩니다. 교직원 74명 모두 계정이 있고, 아침 알림·교실 칠판 쪽지·드라이브 요약 같은 <b>저절로 도는 일이 18가지</b>입니다. 숫자보다 중요한 것은 “쓰는 사람의 말로 계속 고친다”는 점입니다.`, `The first line was written on September 4, 2026, and in three months (to early December) we <b>shipped over 700 fixes</b> — about ten a day for the first two months, and even now one teacher's comment usually lands the same day. All 74 staff have accounts, and <b>18 jobs run on their own</b>, like morning alerts, classroom board memos and drive summaries. More important than the numbers: “we keep fixing it, based on what users say.”`],
+    [`<span class="ln">석 달 동안, <em>쓰면서 고친</em> 학교 앱</span>`, `<span class="ln">Three months, <em>fixed as we use it</em></span>`],
     [`<small>주</small></div><p class="k">9월 4일 첫 줄부터</p><p class="s">설계 9월 2일 · 지금도 쓰면서 고치는 중</p>`, `<small>weeks</small></div><p class="k">since the first line on Sep 4</p><p class="s">designed Sep 2 · still fixed as we use it</p>`],
-    [`<small>번</small></div><p class="k">고쳐서 내보낸 횟수</p><p class="s">10월 30일까지 · 의견은 대개 그날 반영</p>`, `<small>×</small></div><p class="k">fixes shipped</p><p class="s">to Oct 30 · feedback usually lands the same day</p>`],
+    [`<small>번</small></div><p class="k">고쳐서 내보낸 횟수</p><p class="s">12월 초까지 700번 넘게 · 대개 그날 반영</p>`, `<small>×</small></div><p class="k">fixes shipped</p><p class="s">over 700 by early Dec · usually the same day</p>`],
     [`<small>명</small></div><p class="k">교직원 모두 계정</p><p class="s">교사·행정실·교육공무직</p>`, `<small>staff</small></div><p class="k">every one has an account</p><p class="s">teachers, admin office, support staff</p>`],
     [`<small>가지</small></div><p class="k">저절로 도는 일</p><p class="s">아침·점심 알림, 칠판 쪽지, 넵 배달, 드라이브 요약…</p>`, `<small>jobs</small></div><p class="k">that run on their own</p><p class="s">morning and lunch alerts, board memos, Nep delivery, drive summaries…</p>`],
     [`학교 안에서 쓰는 사람이 말하면, 만드는 사람이 바로 고칩니다.<br><b>“좋은 앱”보다 “우리 학교에 맞는 앱”</b>을 목표로 합니다.`, `When someone at school speaks up, the builder fixes it right away.<br>The goal is <b>not “a good app” but “an app that fits our school.”</b>`]
@@ -256,16 +254,14 @@
     [`보건실 입실 알림: <b>이름 없이 반·성별만</b>, 1분 안에`, `Nurse's office visit alerts: <b>class and gender only, no name</b>, within a minute`],
     [`놓친 알림은 홈 종 → <b>알림함</b>, 확인하면 지워짐`, `Missed alerts: the bell on Home → <b>inbox</b>; they clear once checked`],
     [`평일 3:30 <b>공유 드라이브 새 문서</b> 요약, 금요일 3시 <b>다음 주 미리 보기</b>`, `Weekdays 3:30 a summary of <b>new shared-drive documents</b>; Fridays 3:00 the <b>next-week preview</b>`],
-    [`알림은 모두에게 같은 글을 보내지 않습니다. 아침·점심 알림 맨 위에는 <b>그 선생님에게만 해당하는 줄</b> — 내 당번, 바뀐 내 수업, 내 수업과 겹치는 행사, 오늘 마감인 요청 — 이 오고, 학교 일정은 AI가 누구 일인지 읽어 관련 있는 분께만 보냅니다. 오후에는 공유 드라이브에 새로 만든 문서를 한두 문장으로 요약해 보내고, 금요일에는 다음 주 미리 보기를 보냅니다.`,
-     `Alerts don't send everyone the same text. The morning and lunch alerts open with <b>the lines that apply only to that teacher</b> — my duties, my changed classes, events that clash with my classes, requests due today — and for school events, the AI works out whose job it is and alerts only the people involved. In the afternoon it sends one- or two-sentence summaries of new shared-drive documents, and on Fridays a preview of next week.`],
+    [`알림은 모두에게 같은 글을 보내지 않습니다. 아침·점심 알림 맨 위에는 <b>그 선생님에게만 해당하는 줄</b> — 내 당번, 바뀐 내 수업, 내 수업과 겹치는 행사, 오늘 마감인 요청 — 이 오고, 학교 일정은 AI가 누구 일인지 읽어 관련 있는 분께만 보냅니다. 오후에는 공유 드라이브에 새로 만든 문서를 한두 문장으로 요약해 보내고, 금요일에는 다음 주 미리 보기를 보냅니다. 12월부터는 넵 알림 창에서 바로 <b>「읽음」·「답장」</b>을 누를 수 있고, 넵을 어느 기기에서 읽든 종의 숫자가 함께 사라집니다(넵이 아닌 알림은 다음 날 「확인한 알림」으로 정리).`, `Alerts don't send everyone the same text. The morning and lunch alerts open with <b>the lines that apply only to that teacher</b> — my duties, my changed classes, events that clash with my classes, requests due today — and for school events, the AI works out whose job it is and alerts only the people involved. In the afternoon it sends one- or two-sentence summaries of new shared-drive documents, and on Fridays a preview of next week. Since December, a Nep notification has <b>“Read” and “Reply”</b> buttons right on it, and reading a Nep on any device clears the bell count everywhere (other alerts move to “checked alerts” the next day).`],
 
     [`PC에서도`, `On PC too`],
     [`PC에서도 같은 화면`, `The same screens on a PC`],
     [`<p>컴퓨터에서는 왼쪽 메뉴와 넓은 달력으로 보입니다. 휴대폰과 같은 주소, 같은 계정입니다. 교무실 PC에는 오른쪽에 좁은 창으로 두고 알림을 카드로 받는 <b>설치본</b>도 있습니다.</p>`, `<p>On a computer you get a left-hand menu and a wide calendar — same address, same account as on the phone. Staff-room PCs also have an <b>installed app</b> that sits in a narrow window on the right and shows alerts as cards.</p>`],
     [`alt="PC 홈 화면"`, `alt="Home on a PC"`],
     [`alt="PC 일정 화면"`, `alt="Schedule on a PC"`],
-    [`같은 주소를 컴퓨터에서 열면 왼쪽 메뉴가 있는 넓은 화면입니다. 일정 달력은 넓은 화면에서 일정 이름까지 보입니다. 휴대폰을 먼저 설계했고, 컴퓨터는 같은 화면을 넓게 씁니다. 교무실 PC에는 <b>설치본</b>도 있습니다 — 사이트를 창 하나에 띄우는 작은 프로그램이라, 화면 오른쪽에 메신저처럼 좁은 창으로 두고 넵·알림을 화면 오른쪽 아래 알림 카드(「잎사귀 편지」)로 받습니다. 사이트를 고치면 설치본은 다시 나눠 주지 않아도 됩니다.`,
-     `Open the same address on a computer and you get a wide screen with a menu on the left; on a wide screen the calendar shows event names too. We designed for the phone first, and the computer uses the same screens, wider. Staff-room PCs also have an <b>installed app</b> — a small program that shows the site in its own window, kept narrow on the right like a messenger, with Neps and alerts arriving as cards in the bottom-right corner (“leaf letters”). When the site changes, the installed app doesn't need to be redistributed.`],
+    [`같은 주소를 컴퓨터에서 열면 왼쪽 메뉴가 있는 넓은 화면입니다. 일정 달력은 넓은 화면에서 일정 이름까지 보입니다. 휴대폰을 먼저 설계했고, 컴퓨터는 같은 화면을 넓게 씁니다. 교무실 PC에는 <b>설치본</b>도 있습니다 — 사이트를 창 하나에 띄우는 작은 프로그램이라, 화면 오른쪽에 메신저처럼 좁은 창으로 두고 넵·알림을 화면 오른쪽 아래 알림 카드(「잎사귀 편지」)로 받습니다. 사이트를 고치면 설치본은 다시 나눠 주지 않아도 됩니다. 11월부터는 알림 카드가 8초 뒤 스스로 내려가고 안 읽은 넵은 아이콘의 빨간 점으로 남으며, 받은 첨부는 정해 둔 폴더에 저장돼 바로 열립니다.`, `Open the same address on a computer and you get a wide screen with a menu on the left; on a wide screen the calendar shows event names too. We designed for the phone first, and the computer uses the same screens, wider. Staff-room PCs also have an <b>installed app</b> — a small program that shows the site in its own window, kept narrow on the right like a messenger, with Neps and alerts arriving as cards in the bottom-right corner (“leaf letters”). When the site changes, the installed app doesn't need to be redistributed. Since November, alert cards slide away by themselves after 8 seconds, unread Neps stay as a red dot on the icon, and received attachments are saved to a folder you choose and opened right away.`],
     [`컴퓨터에서도 <em>같은 화면</em>, 넓게`, `<em>The same screens</em>, wider, on a computer`]
   ]);
 
@@ -284,8 +280,7 @@
     [`카드에서 <span class="k">완료</span> 한 번, <b>아래 칸이 곧 답장</b>`, `One tap on <span class="k">Done</span> on the card; <b>the box below is your reply</b>`],
     [`보낸 분: 「4/9 완료」·「아직 5명」 → <span class="k">다시 알림</span>`, `Sender: “4/9 done” · “5 to go” → <span class="k">Remind</span>`],
     [`<span class="aib">AI로도</span> 「상담 기록 넵 보내 줘」 → 초안, <b>보내기는 선생님</b>`, `<span class="aib">With AI too</span> “Send a Nep about counseling records” → a draft; <b>the teacher sends it</b>`],
-    [`넵은 교내 메시지입니다. 메신저처럼 생겼습니다 — 첫 화면은 <b>조직도</b>이고, 이름을 누르면 그 선생님과의 방, 칸을 체크하면 여러 분께 한 번에 씁니다. 종류는 <b>메시지 · 넵 받기 · 완료 받기 · 파일 받기</b> 네 가지라, 받는 분은 [넵]·[완료]·[제출] 버튼 하나로 답하고 보낸 분은 「4/9 완료」처럼 숫자로 봅니다. 받은 넵은 <b>보낸 선생님별 방</b>에 모이고, 방 아래 칸이 곧 그분께 가는 답장입니다. 일과 중에는 바로 도착하고, 근무 시간 밖에 보낸 것은 다음 근무일 아침에 도착하게 해서 <b>퇴근 뒤 시간을 지킵니다</b>(긴급만 예외). 글에 “23일까지”라고 쓰면 마감이 미리 채워지고, 그 마감은 받는 분의 일정에만 나타납니다. 학교가 보내는 자동 안내(등교지도·급식지도 당번, 보강 모집, 기기 수리 요청)는 사람 이름이 아니라 종 그림의 <b>「띵동」</b>이 보냅니다 — 누가 시킨 부탁이 아니라 공적인 알림이라는 것이 한눈에 보입니다. <b>AI에게 말로</b> 해도 받는 사람·마감까지 채운 초안이 뜨지만, <b>AI는 보내지 않습니다</b>.`,
-     `A Nep is an in-school message, and it looks like a messenger: the first screen is the <b>org chart</b>; tap a name for your room with that teacher, or tick boxes to write to several people at once. There are four kinds — <b>message · ask for a Nep · ask for Done · ask for a file</b> — so recipients answer with one button, [Nep], [Done] or [Submit], and the sender sees numbers like “4/9 done.” Received Neps gather in <b>one room per sender</b>, and the box at the bottom of the room is your reply to them. During the school day they arrive immediately; anything sent outside working hours arrives the next working morning, which <b>protects time after work</b> (urgent ones excepted). Write “by the 23rd” and the deadline is filled in, appearing only on recipients' schedules. Automatic school notices (gate and lunch duty, calls for cover teachers, device repair requests) come not from a person but from <b>“Ding-dong”</b> with a bell icon — so it's clear at a glance that it's an official notice, not a favor someone is asking. <b>Asking the AI</b> also gives a draft with recipients and deadline filled in, but <b>the AI doesn't send it</b>.`],
+    [`넵은 교내 메시지입니다. 메신저처럼 생겼습니다 — 첫 화면은 <b>조직도</b>이고, 이름을 누르면 그 선생님과의 방, 칸을 체크하면 여러 분께 한 번에 씁니다. 종류는 <b>메시지 · 넵 받기 · 완료 받기 · 파일 받기</b> 네 가지라, 받는 분은 [넵]·[완료]·[제출] 버튼 하나로 답하고 보낸 분은 「4/9 완료」처럼 숫자로 봅니다. 받은 넵은 <b>보낸 선생님별 방</b>에 모이고, 방 아래 칸이 곧 그분께 가는 답장입니다. 일과 중에는 바로 도착하고, 근무 시간 밖에 보낸 것은 다음 근무일 아침에 도착하게 해서 <b>퇴근 뒤 시간을 지킵니다</b>(긴급만 예외). 글에 “23일까지”라고 쓰면 마감이 미리 채워지고, 그 마감은 받는 분의 일정에만 나타납니다. 학교가 보내는 자동 안내(등교지도·급식지도 당번, 보강 모집, 기기 수리 요청)는 사람 이름이 아니라 종 그림의 <b>「띵동」</b>이 보냅니다 — 누가 시킨 부탁이 아니라 공적인 알림이라는 것이 한눈에 보입니다. <b>AI에게 말로</b> 해도 받는 사람·마감까지 채운 초안이 뜨지만, <b>AI는 보내지 않습니다</b>. 넵은 가장 많이 쓰는 만큼 가장 많이 고쳤습니다 — 11~12월에 더해진 것은 다음 장면에 모았습니다(화면 그림은 10월 것).`, `A Nep is an in-school message, and it looks like a messenger: the first screen is the <b>org chart</b>; tap a name for your room with that teacher, or tick boxes to write to several people at once. There are four kinds — <b>message · ask for a Nep · ask for Done · ask for a file</b> — so recipients answer with one button, [Nep], [Done] or [Submit], and the sender sees numbers like “4/9 done.” Received Neps gather in <b>one room per sender</b>, and the box at the bottom of the room is your reply to them. During the school day they arrive immediately; anything sent outside working hours arrives the next working morning, which <b>protects time after work</b> (urgent ones excepted). Write “by the 23rd” and the deadline is filled in, appearing only on recipients' schedules. Automatic school notices (gate and lunch duty, calls for cover teachers, device repair requests) come not from a person but from <b>“Ding-dong”</b> with a bell icon — so it's clear at a glance that it's an official notice, not a favor someone is asking. <b>Asking the AI</b> also gives a draft with recipients and deadline filled in, but <b>the AI doesn't send it</b>. Nep is the most-used feature, so it is also the most-revised — the next scene gathers what was added in November and December (the screenshots are from October).`],
 
     [`서명부 들고 <em>돌지 않아도</em>`, `<em>No more walking</em> a sign-in sheet around`],
     [`내 서명은 <b>한 번 등록</b> — 손 서명이나 도장 사진`, `<b>Register your signature once</b> — handwritten, or a photo of your seal`],
@@ -317,21 +312,19 @@
     [`시간표`, `Timetable`],
     [`시간표에 <em>그 주의 일</em>이 저절로`, `<em>That week's events</em> appear on the timetable`],
     [`그 주 <b>수업교체</b>가 칸에: 초록 「바뀜」, 흐린 「교체」, 「수락 대기」`, `That week's <b>class swaps</b> in the cells: green “Changed”, faded “Swapped”, “Awaiting OK”`],
-    [`수업과 겹치는 <b>학사일정·넵 일정</b>은 띠로, 누르면 전체 글`, `<b>Calendar and Nep events</b> that clash with classes show as bands; tap for the full text`],
+    [`수업과 겹치는 <b>학사일정·넵 일정</b>은 띠로, 표 머리 ‹ ›로 <b>다음 주</b>도`, `<b>Calendar and Nep events</b> that clash with classes show as bands; ‹ › steps to <b>next week</b>`],
     [`학급·교실 시간표에서도 바뀐 과목 — <b>선생님 이름은 빼고</b>`, `Class and room timetables show changed subjects too — <b>without teacher names</b>`],
     [`지금 <b>빈 교실</b>과 <b>공강인 선생님</b> — 이름을 누르면 그분께 넵`, `<b>Free rooms</b> and <b>free teachers</b> right now — tap a name to send a Nep`],
-    [`시간표는 학교 시간표 엑셀을 올려 만들고, 그 위에 <b>그 주의 일</b>이 저절로 얹힙니다: 확정된 수업교체, 수업 시간과 겹치는 학사일정, 넵 속 일정. 학급·교실 시간표에도 바뀐 과목은 보이지만 선생님 이름은 없고, <b>다른 선생님 개인 시간표에는 교체가 보이지 않습니다</b>. 지금 빈 교실과 공강인 선생님도 그날 실제 시간표로 셉니다.`,
-     `Timetables are built by uploading the school's timetable spreadsheet, and <b>that week's events</b> are layered on automatically: confirmed class swaps, calendar events that clash with lessons, and events from Neps. Class and room timetables also show changed subjects, but no teacher names, and <b>swaps don't appear on other teachers' personal timetables</b>. Free rooms and free teachers are counted from that day's actual timetable.`],
+    [`시간표는 학교 시간표 엑셀을 올려 만들고, 그 위에 <b>그 주의 일</b>이 저절로 얹힙니다: 확정된 수업교체, 수업 시간과 겹치는 학사일정, 넵 속 일정. 학급·교실 시간표에도 바뀐 과목은 보이지만 선생님 이름은 없고, <b>다른 선생님 개인 시간표에는 확정된 교체만</b> 보입니다(11월부터 — 수락 대기는 빼고, 사유는 어디에도 없이). 표 머리의 ‹ ›로 <b>다음 주로 넘기면</b> 다음 주에 잡힌 교체도 바로 보이고, 학사일정으로 빠진 칸은 흐리게 「수업 없음」으로 나옵니다. 지금 빈 교실과 공강인 선생님도 그날 실제 시간표로 셉니다.`, `Timetables are built by uploading the school's timetable spreadsheet, and <b>that week's events</b> are layered on automatically: confirmed class swaps, calendar events that clash with lessons, and events from Neps. Class and room timetables also show changed subjects, but no teacher names, and <b>other teachers' personal timetables show confirmed swaps only</b> (since November — pending requests are left out, and reasons appear nowhere). Use ‹ › at the top to <b>step to next week</b> and swaps booked for next week show right away; lessons dropped because of a calendar event appear faded as “No class.” Free rooms and free teachers are counted from that day's actual timetable.`],
 
     [`수업교체는 <em>계산</em>하고, <em>서명</em>으로`, `Class swaps: <em>calculated</em>, then <em>signed</em>`],
     [`선생님·날짜·교시를 고르면 <b>그날 학사일정</b>이 바로`, `Pick teacher, date and periods, and <b>that day's calendar</b> shows right away`],
     [`교체안: 반영한 학사일정·이미 잡힌 교체, 상대 부담`, `Swap plans: the calendar and existing swaps used, and the load on the other teacher`],
-    [`갚는 수업 날짜 고르기 — 막힌 날은 <b>까닭</b>이 붙음`, `Pick the pay-back date — blocked days show <b>why</b>`],
+    [`맞바꿀 수업 날짜 고르기 — 막힌 날은 <b>까닭</b>이 붙음`, `Pick the date of the lesson you trade — blocked days show <b>why</b>`],
     [`<span class="k">내 서명으로 이 안 요청</span> → 상대가 서명하고 수락`, `<span class="k">Request this plan with my signature</span> → the other teacher signs and accepts`],
-    [`교무부 <b>제출함</b>: 교실 정하기·고치기·신고서(한글)`, `The academic office's <b>submission box</b>: assign rooms, edit, report form (Hangul)`],
+    [`교무부 <b>제출함</b>: 교실·고치기·신고서(한글), 교장·교감은 <b>「내역」</b>`, `The academic office's <b>submission box</b>: rooms, edits, report form; principals get a <b>log</b>`],
     [`<span class="aib">AI로도</span> 「목요일 4~7교시 출장, 교체해 줘」 → <b>같은 계산기</b>로 교체안`, `<span class="aib">With AI too</span> “Away Thursday periods 4–7, swap my classes” → a plan from <b>the same calculator</b>`],
-    [`출장이 잡히면 수업교체 계산부터 합니다. 그날 학사일정(동아리·행사로 수업이 없는 교시 등)과 이미 잡힌 다른 교체를 얹어 경우의 수를 찾고, 상대 선생님 부담이 적은 안을 추천합니다. 갚는 수업 날짜는 그 주·한 주 뒤·두 주 뒤에서 고르는데, 막힌 날은 까닭이 붙습니다. 요청과 수락은 <b>등록해 둔 서명으로 한 번에</b>, 신고서 한글 파일도 서명이 채워져 나옵니다. 화면과 알림에는 ‘결강’ 대신 ‘수업 교체’라는 말을 씁니다. 메뉴를 거치지 않고 AI에게 한 문장으로 말해도 같은 계산기가 돌아 교체안 카드가 뜹니다.`,
-     `When a business trip comes up, the first step is the swap calculation. It layers that day's calendar (periods with no lessons because of clubs or events, for example) and other swaps already booked, searches the possibilities, and recommends the plan that's lightest for the other teacher. The pay-back lesson can be that week, one week later or two weeks later; blocked days show why. Requesting and accepting take <b>one tap with your registered signature</b>, and the Hangul report form comes out with signatures filled in. Screens and alerts say “class swap,” never “cancelled class.” Skip the menus and tell the AI in one sentence, and the same calculator runs and shows a swap-plan card.`],
+    [`출장이 잡히면 수업교체 계산부터 합니다. 그날 학사일정(동아리·행사로 수업이 없는 교시 등)과 이미 잡힌 다른 교체를 얹어 경우의 수를 찾고, 상대 선생님 부담이 적은 안을 추천합니다. 맞바꿀 수업 날짜는 그 주·한 주 뒤·두 주 뒤에서 고르는데, 막힌 날은 까닭이 붙습니다(화면 말은 11월부터 「갚는 수업」 대신 「맞바꾼 수업」). 요청과 수락은 <b>등록해 둔 서명으로 한 번에</b>, 신고서 한글 파일도 서명이 채워져 나옵니다. 화면과 알림에는 ‘결강’ 대신 ‘수업 교체’라는 말을 씁니다. 메뉴를 거치지 않고 AI에게 한 문장으로 말해도 같은 계산기가 돌아 교체안 카드가 뜹니다. 11월에 더한 것: 교체로 비운 시간에 다른 수업을 가져오는 안까지 계산하고, <b>교장·교감 선생님은 「내역」</b>에서 확정된 교체·보강을 사유와 함께 간결하게 봅니다 — 남의 교체 사유가 보이는 화면은 이것 하나입니다.`, `When a business trip comes up, the first step is the swap calculation. It layers that day's calendar (periods with no lessons because of clubs or events, for example) and other swaps already booked, searches the possibilities, and recommends the plan that's lightest for the other teacher. The lesson you trade can be that week, one week later or two weeks later; blocked days show why (since November the screens say “traded lesson” instead of “pay-back lesson”). Requesting and accepting take <b>one tap with your registered signature</b>, and the Hangul report form comes out with signatures filled in. Screens and alerts say “class swap,” never “cancelled class.” Skip the menus and tell the AI in one sentence, and the same calculator runs and shows a swap-plan card. Added in November: it also works out plans that bring another lesson into a period freed by a swap, and <b>the principal and vice principal get a “Log”</b> of confirmed swaps and cover classes, with reasons, at a glance — the only screen where someone else's swap reason is visible.`],
 
     [`진도표`, `Progress chart`],
     [`진도는 <em>한 줄</em>, 빠진 칸은 <em>도장판</em>`, `Progress in <em>one line,</em> gaps on a <em>stamp card</em>`],
@@ -376,8 +369,7 @@
     [`「띵」 뒤 두 번, [다시 듣기]`, `twice after a “ding”, [listen again]`],
     [`30초 뒤 숨고, 안내는 구석 포스트잇`, `hides after 30 s; notices go in a corner`],
     [`교실 칠판에는 이렇게 뜹니다. 평소엔 반 이름과 큰 시계. `, `Here's what appears on the classroom board. Normally, the class name and a big clock. `],
-    [` <b>점심시간</b>에는 그 아래 <b>분실물 띠</b>가 붙어 보관 중인 물건 사진이 옆으로 흘러가고, 찾으러 갈 교무실이 크게 보입니다(학생용 QR은 교실에 인쇄해 붙입니다). 안내는 사진이 위에 크게. 아침 8시 45분에는 <b>수업이 바뀐 반 칠판 귀퉁이에 「오늘 바뀐 수업」 쪽지가 저절로</b> 붙습니다(사유 없이 교시·과목·교실만). 긴급은 빨간 전체 화면, 음성 안내에는 [다시 듣기]. 칠판 창 프로그램이 깔린 교실은 수업이 시작하면 30초 뒤 칠판이 저절로 숨고, 수업 중에 온 안내는 구석 포스트잇으로만 뜹니다(마지막 그림은 합성). 교실 PC 화면보호기도 학교 보안 점검 기준을 지키며 칠판을 띄웁니다.`,
-     ` At <b>lunchtime</b> a <b>lost &amp; found strip</b> appears beneath it: photos of items being kept scroll sideways, with the staff room to collect them from shown large (a student QR code is printed and posted in classrooms). Notices put the photo large on top. At 8:45 a.m. <b>a “Today's changed classes” memo appears by itself in the corner of the board for classes whose lessons changed</b> (period, subject and room only — no reasons). Urgent alerts are a red full screen; voice notices have [listen again]. In rooms with the board program installed, the board hides itself 30 seconds after a lesson starts, and notices that arrive mid-lesson show only as a corner sticky note (the last picture is a composite). The classroom PC's screen saver also shows the board while meeting the school's security-audit rules.`],
+    [` <b>점심시간</b>에는 그 아래 <b>분실물 띠</b>가 붙어 보관 중인 물건 사진이 옆으로 흘러가고, 찾으러 갈 교무실이 크게 보입니다(학생용 QR은 교실에 인쇄해 붙입니다). 안내는 사진이 위에 크게. 아침 8시 45분에는 <b>수업이 바뀐 반 칠판 귀퉁이에 「오늘 바뀐 수업」 쪽지가 저절로</b> 붙습니다(사유 없이 교시·과목·교실만). 긴급은 빨간 전체 화면, 음성 안내에는 [다시 듣기]. 칠판 창 프로그램이 깔린 교실은 수업이 시작하면 30초 뒤 칠판이 저절로 숨고, 수업 중에 온 안내는 구석 포스트잇으로만 뜹니다(마지막 그림은 합성). 교실 PC 화면보호기도 학교 보안 점검 기준을 지키며 칠판을 띄웁니다. 11월에 더한 것: 선생님이 칠판 창을 자기 모니터로 옮겨 둔 교실에서도 <b>긴급은 모든 화면에</b> 뜨고(대피 훈련 뒤 고침), 시험 날에는 넣어 둔 시험 시간표대로 칠판이 <b>「고사 화면」</b>이 되어 담임이 적은 응시 현황이 바로 반영됩니다.`, ` At <b>lunchtime</b> a <b>lost &amp; found strip</b> appears beneath it: photos of items being kept scroll sideways, with the staff room to collect them from shown large (a student QR code is printed and posted in classrooms). Notices put the photo large on top. At 8:45 a.m. <b>a “Today's changed classes” memo appears by itself in the corner of the board for classes whose lessons changed</b> (period, subject and room only — no reasons). Urgent alerts are a red full screen; voice notices have [listen again]. In rooms with the board program installed, the board hides itself 30 seconds after a lesson starts, and notices that arrive mid-lesson show only as a corner sticky note (the last picture is a composite). The classroom PC's screen saver also shows the board while meeting the school's security-audit rules. Added in November: even in rooms where the teacher has moved the board window to their own monitor, <b>urgent alerts appear on every screen</b> (fixed after an evacuation drill), and on exam days the board becomes an <b>“exam screen”</b> following the exam timetable entered in advance, with the homeroom teacher's attendance notes showing immediately.`],
     [`교실 칠판에는 <em>이렇게</em> 뜹니다`, `On the <em>board</em>`],
     [`마지막 그림은 이해를 돕는 합성 그림 · 반·이름은 예시`, `The last picture is a composite for illustration · classes and names are examples`]
   ]);
@@ -420,9 +412,9 @@
      `From here on we answer “Could we do this at our school?” Three things, in order: <b>the principles we set first</b>, <b>the three things you need</b>, and <b>how we've kept fixing it</b>. Then a six-point summary.`],
 
     [`사생활`, `Privacy`],
-    [`자리를 비우는 까닭은 본인만`, `Why you're away is yours alone`],
-    [`출장·연수 사유는 <b>그 선생님 화면에만</b>`, `Reasons for trips or training show <b>only on that teacher's screen</b>`],
-    [`다른 선생님 화면엔 <b>이름 없이 과목만</b>`, `Other teachers see <b>the subject only, no name</b>`],
+    [`비우는 까닭은 꼭 필요한 분만`, `Why you're away: only who needs to know`],
+    [`출장·연수 <b>사유</b>는 본인 화면과 교장·교감의 「내역」에만`, `<b>Reasons</b> for trips or training: only your own screen and the principals' log`],
+    [`빼꼼·학급 시간표엔 <b>이름 없이 과목만</b>`, `Peek and class timetables show <b>the subject only, no name</b>`],
     [`보안`, `Security`],
     [`교직원만, 필요한 만큼만`, `Staff only, only as much as needed`],
     [`학교가 만든 계정, <b>활동 중인 교직원만</b> 읽기`, `School-issued accounts; <b>only active staff</b> can read`],
@@ -436,8 +428,7 @@
     [`흐린 글씨도 <b>또렷하게</b>(대비 4.8 : 1 이상)`, `Even faint text <b>stays legible</b> (contrast 4.8 : 1 or more)`],
     [`먼저 정한 네 가지`, `Four things decided first`],
     [`먼저 정한 네 가지 — 누가 무엇을 보는지부터`, `Four things decided first — starting with who sees what`],
-    [`기능보다 먼저 <b>누가 무엇을 보는지</b>를 정했습니다. <b>사생활</b> — 출장·연수 같은 사유는 그 선생님 본인의 일정·홈에만, 다른 선생님 화면에는 이름 없이 과목만. 넵 마감도 보낸 분·받는 분에게만, 조직표는 연락처를 읽지 않습니다. <b>보안</b> — 학교가 만든 계정만, 데이터베이스가 활동 중인 교직원만 읽게 막고, 로그인 틀린 횟수도 제한합니다. <b>AI</b> — 초안까지만, 누르는 건 사람. 붙인 파일 원문은 저장하지 않고 답에 바깥 링크를 그리지 않습니다. <b>읽기 쉬움</b> — 휴대폰 먼저, 글자 크기와 대비 기준을 정해 지킵니다. 중요한 점은 이 원칙을 <b>화면에서만이 아니라 데이터베이스 권한에서도</b> 함께 지킨다는 것입니다.`,
-     `Before any feature, we decided <b>who sees what</b>. <b>Privacy</b> — reasons like business trips or training appear only on that teacher's own schedule and Home; other teachers see the subject only, with no name. Nep deadlines are visible only to sender and recipients, and the org chart never reads contact details. <b>Security</b> — school-issued accounts only; the database lets only active staff read, and failed logins are rate-limited. <b>AI</b> — drafts only; a person does the tapping. Attached originals aren't stored, and answers never render outside links. <b>Readability</b> — phone first, with fixed rules for text size and contrast. The key point: these principles are enforced <b>not just on screen but in the database permissions too</b>.`],
+    [`기능보다 먼저 <b>누가 무엇을 보는지</b>를 정했습니다. <b>사생활</b> — 출장·연수 같은 사유는 그 선생님 본인의 일정·홈과, 교장·교감·관리자만 보는 수업교체 「내역」에만. 빼꼼과 학급·교실 시간표에는 이름 없이 과목만, 다른 선생님 시간표에는 확정된 교체만 사유 없이. 넵 마감도 보낸 분·받는 분에게만, 조직표는 연락처를 읽지 않고, 학생 지각·조퇴·외출의 수위실 명단·확인증에는 가린 이름만 나갑니다. <b>보안</b> — 학교가 만든 계정만, 데이터베이스가 활동 중인 교직원만 읽게 막고, 로그인 틀린 횟수도 제한합니다. <b>AI</b> — 초안까지만, 누르는 건 사람. 붙인 파일 원문은 저장하지 않고 답에 바깥 링크를 그리지 않습니다. <b>읽기 쉬움</b> — 휴대폰 먼저, 글자 크기와 대비 기준을 정해 지킵니다. 중요한 점은 이 원칙을 <b>화면에서만이 아니라 데이터베이스 권한에서도</b> 함께 지킨다는 것입니다.`, `Before any feature, we decided <b>who sees what</b>. <b>Privacy</b> — reasons like business trips or training appear only on that teacher's own schedule and Home, and in the class-swap log that only the principal, vice principal and admins can see. Peek and class or room timetables show the subject only, with no name; other teachers' timetables show confirmed swaps only, without reasons. Nep deadlines are visible only to sender and recipients, the org chart never reads contact details, and the gate list and passes for students leaving early show masked names only. <b>Security</b> — school-issued accounts only; the database lets only active staff read, and failed logins are rate-limited. <b>AI</b> — drafts only; a person does the tapping. Attached originals aren't stored, and answers never render outside links. <b>Readability</b> — phone first, with fixed rules for text size and contrast. The key point: these principles are enforced <b>not just on screen but in the database permissions too</b>.`],
     [`먼저 정한 <em>네 가지</em>`, `<em>Four things</em> decided first`],
     [`기능보다 먼저 <b>「누가 무엇을 보는지」</b>를 정했습니다 — 화면과 데이터베이스가 함께 지킵니다.`, `Before any feature, we decided <b>“who sees what”</b> — the screens and the database enforce it together.`],
 
@@ -450,6 +441,7 @@
     [`새로 적게 하지 않고 <b>이미 있는 자료를 읽어</b> 옵니다`, `Nobody types anything in again — it <b>reads the data you already have</b>`],
     [`구글 캘린더(학사일정)`, `Google Calendar (school calendar)`],
     [`공유 드라이브(읽기만)`, `Shared drives (read only)`],
+    [`구글 시트(학년 프로그램)`, `Google Sheets (grade programs)`],
     [`주간소식 PDF`, `Weekly-news PDFs`],
     [`NEIS 급식·날씨`, `NEIS lunch menus · weather`],
     [`매일 일은 가벼운 모델, 깊게 생각하기는 <b>하루 5번</b>으로 비용 관리`, `A lighter model for daily jobs, and “think deeply” <b>5 times a day</b>, to manage cost`],
@@ -467,26 +459,27 @@
     [`Supabase — 데이터베이스·로그인·행 단위 권한`, `Supabase — database, login, row-level security`],
     [`한글(HWPX) 서식 채우기`, `Hangul (HWPX) form filling`],
 
-    [`저녁에 쓴 나에게 메모가 다음 날 아침에야 와요`, `My evening note-to-self only arrived the next morning`],
-    [`나에게 보낸 메모는 바로 도착`, `Notes to yourself now arrive immediately`],
     [`10월 18일`, `Oct 18`],
-    [`다시 보려고 눌렀더니 알림이 사라졌어요`, `I tapped an alert to reread it and it vanished`],
-    [`요약 알림은 「확인」을 눌러야만 지워지게`, `Summary alerts now clear only when you tap “Got it”`],
-    [`10월 16일`, `Oct 16`],
-    [`6교시 수업교체가 공강에 반영이 안 돼요`, `A period-6 swap didn't show up in free periods`],
-    [`빈 교실·공강을 그날 실제 시간표로 계산`, `Free rooms and periods now use that day's actual timetable`],
     [`같은 분께 받은 넵은 대화방처럼 보고 싶어요`, `I want Neps from the same person in one chat`],
     [`받은 넵을 보낸 선생님별 방으로`, `Received Neps grouped into one room per sender`],
-    [`내일 출장인데 홈에 「수업 3시간」이래요`, `I'm away tomorrow but Home says “3 classes”`],
+    [`내일 출장인데 홈에 「수업 3시간」이래요`, `I'm away tomorrow but Home says ‘3 classes’`],
     [`내 출장·연수를 홈·일정 맨 앞에(나에게만)`, `My trips and training now lead Home and my schedule (just for me)`],
     [`10월 12일`, `Oct 12`],
     [`AI한테 조건을 일일이 주고 있어요`, `I keep spelling out every detail for the AI`],
     [`묻기 전에 알아서 채우고, 초안부터`, `It fills in details before asking, and starts with a draft`],
+    [`수업을 교체했는데 왜 바로 반영이 안 돼요?`, `I swapped a class — why isn't it showing yet?`],
+    [`시간표를 다음 주로 넘겨, 다음 주 교체도 바로`, `Step the timetable to next week — next week's swaps show right away`],
+    [`11월 23일`, `Nov 23`],
+    [`쿨메신저는 첨부 용량 제한이 없는데 왜 20메가예요?`, `Our old messenger had no attachment limit — why 20 MB here?`],
+    [`넵 첨부 하나에 100MB, 한 통에 10개`, `Nep attachments: 100 MB each, 10 per message`],
+    [`12월 1일`, `Dec 1`],
+    [`확인했는데도 숫자가 남아 있어요`, `I've read it, but the badge number is still there`],
+    [`넵을 읽으면 어느 기기에서든 숫자가 사라지게`, `Read a Nep on any device and the number clears everywhere`],
+    [`12월 4일`, `Dec 4`],
     [`10월 14일`, `Oct 14`],
     [`만드는 방식 · 말 한마디가 그날`, `How we build · same-day fixes`],
     [`만드는 방식 — 쓰면서 나온 말 한마디가 그날 바뀝니다`, `How we build — one comment from a user, changed the same day`],
-    [`세 번째는 <b>만드는 방식</b>입니다. 쓰면서 실제로 나온 말과, 그래서 바뀐 것입니다. 날짜를 보시면 대개 <b>그날이나 다음 날</b> 바뀌었습니다. 처음부터 완성된 앱을 만들기보다, <b>작게 내놓고 쓰는 사람의 불편을 바로 고치는 것</b>이 쓰는 사람을 늘렸습니다.`,
-     `Third, <b>how we build</b>. These are things users actually said, and what changed because of them. Look at the dates: most changed <b>the same day or the next</b>. Rather than building a finished app up front, <b>shipping small and fixing users' pain points right away</b> is what grew the number of users.`],
+    [`세 번째는 <b>만드는 방식</b>입니다. 10월부터 12월까지 쓰면서 실제로 나온 말과, 그래서 바뀐 것입니다. 날짜는 바뀐 날인데, 대개 말이 나온 <b>그날이나 다음 날</b>입니다. 처음부터 완성된 앱을 만들기보다, <b>작게 내놓고 쓰는 사람의 불편을 바로 고치는 것</b>이 쓰는 사람을 늘렸습니다.`, `Third, <b>how we build</b>. These are things users actually said from October to December, and what changed because of them. The dates are when the change shipped — usually <b>the same day or the day after</b> the comment. Rather than building a finished app up front, <b>shipping small and fixing users' pain points right away</b> is what grew the number of users.`],
     [`쓰면서 나온 말 한마디가 <em>그날</em> 바뀝니다`, `One comment from a user, changed <em>the same day</em>`],
     [`처음부터 다 만들기보다 <b>작게 내놓고, 불편을 바로 고치기</b> — 그것이 쓰는 사람을 늘렸습니다.`, `Rather than building everything up front, <b>ship small and fix pain points right away</b> — that's what grew the user base.`],
 
@@ -524,8 +517,7 @@
     [`<b>누르기 전까지는 초안</b> — 등록·보내기·요청은 선생님이`, `<b>It's a draft until you tap</b> — registering, sending and requesting are the teacher's`],
 
     [`직접 써 보세요(체험판)`, `Try it yourself (demo)`],
-    [`오늘 보신 앱을 직접 써 보실 수 있게 <b>체험판</b>을 열어 두었습니다. 우리 학교와 완전히 떨어진 따로 된 앱이고, 학교·선생님·학생 이름은 모두 지어낸 것입니다. QR을 찍으면 <b>체험 안내</b>가 열립니다 — 맨 위 [체험판 열기], 그 아래 발표 순서대로 미션 여덟 가지. 명단에서 아무 선생님이나 고르시되 옆 분과 겹치지 않게 — 옆 분이 짝꿍이 되어 서로 넵을 주고받습니다. 짝꿍 이름을 체험 안내에 적어 두면 미션 문장에 들어갑니다. 체험판의 넵은 저녁·주말에도 바로 갑니다(실제 앱은 근무 밖에 보낸 넵을 다음 근무일 아침에 전합니다). 예시가 가장 많은 홍길동(2학년 3반 담임)은 발표자가 시연에 쓰니 고르지 말아 달라고 말씀해 주세요. 노트북이 있으면 맨 위 띠의 [교실 칠판 띄우기]로 칠판을 띄우고 휴대폰에서 보내 보세요. AI는 한 분에 하루 10번, 매일 밤 3시에 처음 상태로 돌아가며 11월 22일까지 열어 둡니다.`,
-     `We've opened a <b>demo</b> so you can try the app you saw today. It's a separate app, completely apart from our school's, and all school, teacher and student names are made up. Scanning the QR code opens the <b>demo guide</b> — [Open the demo] at the top, then eight missions in the order of the talk. Pick any teacher from the list, just not the same as your neighbor's — your neighbor becomes your partner and you send each other Neps. Enter your partner's name in the guide and it goes into the mission sentences. In the demo, Neps arrive right away even in the evening and at weekends (the real app delivers Neps sent outside working hours the next working morning). Ask people not to pick 홍길동 (Hong Gildong, homeroom 2-3), who has the most sample data — the presenter uses that account for demos. With a laptop, use [교실 칠판 띄우기] (open a classroom board) in the top strip to open a board, then send to it from your phone. The demo screens are in Korean; the guide gives the Korean button names with their meanings. The AI allows 10 questions a day per person; the demo resets every night at 3 a.m. and stays open until November 22.`],
+    [`오늘 보신 앱을 직접 써 보실 수 있게 <b>체험판</b>을 열어 두었습니다. 우리 학교와 완전히 떨어진 따로 된 앱이고, 학교·선생님·학생 이름은 모두 지어낸 것입니다. QR을 찍으면 <b>체험 안내</b>가 열립니다 — 맨 위 [체험판 열기], 그 아래 발표 순서대로 미션 여덟 가지. 명단에서 아무 선생님이나 고르시되 옆 분과 겹치지 않게 — 옆 분이 짝꿍이 되어 서로 넵을 주고받습니다. 짝꿍 이름을 체험 안내에 적어 두면 미션 문장에 들어갑니다. 체험판의 넵은 저녁·주말에도 바로 갑니다(실제 앱은 근무 밖에 보낸 넵을 다음 근무일 아침에 전합니다). 예시가 가장 많은 홍길동(2학년 3반 담임)은 발표자가 시연에 쓰니 고르지 말아 달라고 말씀해 주세요. 노트북이 있으면 맨 위 띠의 [교실 칠판 띄우기]로 칠판을 띄우고 휴대폰에서 보내 보세요. AI는 한 분에 하루 10번이고, 매일 밤 3시에 처음 상태로 돌아갑니다. 체험판은 10월 말 모습이라 11월 뒤에 더해진 기능(넵 약속 정하기·보내기 취소, 지각·조퇴·외출 등)은 아직 없습니다.`, `We've opened a <b>demo</b> so you can try the app you saw today. It's a separate app, completely apart from our school's, and all school, teacher and student names are made up. Scanning the QR code opens the <b>demo guide</b> — [Open the demo] at the top, then eight missions in the order of the talk. Pick any teacher from the list, just not the same as your neighbor's — your neighbor becomes your partner and you send each other Neps. Enter your partner's name in the guide and it goes into the mission sentences. In the demo, Neps arrive right away even in the evening and at weekends (the real app delivers Neps sent outside working hours the next working morning). Ask people not to pick 홍길동 (Hong Gildong, homeroom 2-3), who has the most sample data — the presenter uses that account for demos. With a laptop, use [교실 칠판 띄우기] (open a classroom board) in the top strip to open a board, then send to it from your phone. The demo screens are in Korean; the guide gives the Korean button names with their meanings. The AI allows 10 questions a day per person, and the demo resets every night at 3 a.m. The demo shows the app as of late October, so features added since November (Nep “pick a time” and unsend, late and early-leave passes and so on) aren't in it yet.`],
     [`직접 <em>써 보세요</em> — 체험판`, `Try it <em>yourself</em> — the demo`],
     [`<h3>휴대폰으로 QR → 체험 안내</h3><p>맨 위 <b>[체험판 열기]</b> · 체험판 주소는 <b>mjms-demo.vercel.app</b></p>`, `<h3>Scan the QR → demo guide</h3><p><b>[Open the demo]</b> at the top · the demo is at <b>mjms-demo.vercel.app</b></p>`],
     [`<h3>명단에서 아무 선생님이나</h3><p>옆 분과 겹치지 않게 — 옆 분이 짝꿍, 서로 넵을 주고받습니다 · <b>홍길동</b>은 발표자가 씁니다</p>`, `<h3>Pick any teacher from the list</h3><p>Not your neighbor's pick — your neighbor is your partner for Neps · <b>홍길동</b> (Hong Gildong) is the presenter's</p>`],
@@ -534,7 +526,7 @@
     [`모든 계정이 같은 비밀번호입니다`, `Every account uses the same password`],
     [`<h3>미션 여덟 가지, 발표 순서대로</h3><p>AI에게 묻기 · 짝꿍과 넵 · 교체안 · 교실 칠판(노트북에 <b>[교실 칠판 띄우기]</b>) · 분실물 함</p>`, `<h3>Eight missions, in the order of the talk</h3><p>Ask the AI · Neps with your partner · a swap plan · the classroom board (<b>[교실 칠판 띄우기]</b> on a laptop) · lost &amp; found</p>`],
     [`<p class="lbl">체험 안내 · 미션</p><small>체험판 열기 · 미션 여덟 가지 · 발표 다시 보기</small>`, `<p class="lbl">Demo guide · missions</p><small>Open the demo · eight missions · replay the talk</small>`],
-    [`<span>11월 22일까지</span><span>매일 밤 3시에 처음 상태로</span><span>학교·선생님·학생 이름은 모두 지어낸 것</span><span>AI는 한 분에 하루 10번</span><span>우리 학교 앱과 완전히 떨어진 따로 된 앱</span>`, `<span>Open until Nov 22</span><span>Resets every night at 3 a.m.</span><span>All school, teacher and student names are made up</span><span>AI: 10 a day per person</span><span>Completely separate from our school's real app</span>`],
+    [`<span>매일 밤 3시에 처음 상태로</span><span>학교·선생님·학생 이름은 모두 지어낸 것</span><span>AI는 한 분에 하루 10번</span><span>우리 학교 앱과 완전히 떨어진 따로 된 앱</span>`, `<span>Resets every night at 3 a.m.</span><span>All school, teacher and student names are made up</span><span>AI: 10 a day per person</span><span>Completely separate from our school's real app</span>`],
 
     [`고맙습니다 · 질문`, `Thank you · questions`],
     [`한 문장으로 마무리합니다 — <b>메뉴를 몰라도, AI에게 말하면 카드로. 누르는 건 선생님.</b> QR 하나에 체험판·미션·발표 다시 보기, 그리고 학교에 가져가실 「우리 학교에서 시작한다면」 한 장이 모두 있습니다. 질문을 받겠습니다.`,
@@ -542,6 +534,55 @@
     [`<span class="ln">고맙습니다.</span><span class="ln"><em>질문</em> 받겠습니다</span>`, `<span class="ln">Thank you.</span><span class="ln"><em>Questions?</em></span>`],
     [`메뉴를 몰라도, <b>말하면 카드로 — 누르는 건 선생님.</b><br>체험판·미션·발표 다시 보기는 QR 하나로.<br>화면 속 학교·이름·내용은 모두 예시입니다.`, `No menus needed: <b>say it, get a card — the teacher taps.</b><br>The demo, missions and replay are all behind one QR code.<br>All schools, names and content on screen are examples.`],
     [`<p>체험 · 다시 보기</p><small>체험판 · 미션 · 우리 학교에서 시작한다면</small>`, `<p>Try it · replay</p><small>Demo · missions · starting at your school</small>`]
+  ]);
+
+  // ── 11~12월에 더해진 장면(넵에 더해진 것 · 지각·조퇴·외출) ──
+  add([
+    [`NEW · 11~12월`, `NEW · Nov–Dec`],
+    [`넵에 더해진 것`, `New in Nep`],
+    [`11~12월에 더해진 것`, `Added in Nov–Dec`],
+    [`넵, 쓰면서 더해진 것`, `Nep: what's been added`],
+    [`넵, 쓰면서 <em>더해진 것</em>`, `Nep: <em>what's been added</em>`],
+    [`약속 정하기`, `Pick a time`],
+    [`후보 날짜·항목을 보내면 되는 것을 모두 고르고, 보낸 분이 정하면 각자 일정에.`, `Send candidate dates or options; everyone ticks what works, the sender settles it, and it lands on each calendar.`],
+    [`보내기 취소`, `Unsend`],
+    [`읽기 전에만 — 여러 분께 보낸 넵은 안 읽은 분에게서만 거둡니다.`, `Only before it's read — a Nep to many is pulled back only from those who haven't read it.`],
+    [`누구에게 온 것인지`, `Who it was sent to`],
+    [`단체로 온 카드에 「교무부에게」·「8분께」 표지 — 일대일과 구별.`, `Group messages are tagged “To academic office” or “To 8 people” — easy to tell from one-to-one.`],
+    [`첨부 10개 · 하나에 100MB`, `10 attachments · 100 MB each`],
+    [`글 없이 파일만 보내도 되고, 사진·gif는 미리보기로.`, `Send files with no text at all; photos and GIFs show as previews.`],
+    [`알림 창에서 「읽음」·「답장」`, `“Read” and “Reply” on the alert`],
+    [`앱을 열지 않고 읽음 — 읽으면 어느 기기에서든 숫자가 사라집니다.`, `Mark it read without opening the app — and the badge clears on every device.`],
+    [`큰 이모티콘 · 내 넵 내려받기`, `Stickers · download my Neps`],
+    [`「잎새」 16개. 내 넵은 파일 하나로, 옛 쿨메신저 백업은 그 기기에서만 읽기.`, `16 “leaf” stickers. Download your Neps as one file; old messenger backups are read on your device only.`],
+    [`넵은 11~12월에 선생님들 말로 가장 많이 바뀌었습니다. <b>약속 정하기</b> — 협의회 날짜처럼 후보 2~6개(날짜나 직접 적은 항목)를 붙여 보내면, 받는 분은 되는 것을 모두 고르고 보낸 분이 「이 날로 정하기」를 누르면 모두에게 알리고 각자 일정에 올립니다. <b>보내기 취소</b> — 받는 분이 읽기 전에만 되고, 흔적 없이 지우지 않고 「취소한 메시지」 한 줄을 남깁니다(알림을 이미 본 분이 빈 방을 보고 어리둥절하지 않게). 단체로 온 넵에는 누구에게 온 것인지 표지가 붙고, 첨부는 한 통에 10개·하나에 100MB, 넵 알림 창에서 바로 「읽음」·「답장」. 큰 이모티콘 「잎새」, 내 넵 내려받기(넵은 학년도가 끝나면 지워지므로), 옛 쿨메신저 백업 찾아보기(파일도 글도 서버로 보내지 않음)도 이때 들어왔습니다.`,
+     `Nep changed the most in November and December, driven by what teachers said. <b>Pick a time</b> — attach 2–6 candidates (dates, or options you type), as for a meeting date; recipients tick everything that works, and when the sender taps “Settle on this date” everyone is notified and it goes on each person's calendar. <b>Unsend</b> — only before the recipient reads it, and instead of vanishing it leaves one line, “Message cancelled” (so someone who already saw the notification isn't puzzled by an empty chat). Group Neps are tagged with who they were sent to, attachments go up to 10 per message at 100 MB each, and a Nep notification has “Read” and “Reply” right on it. Large “leaf” stickers, downloading your own Neps (they are deleted when the school year ends) and browsing old messenger backups (neither the file nor the text goes to the server) also arrived then.`],
+
+    [`지각·조퇴·외출`, `Late · early leave · outing`],
+    [`11월에 새로`, `New in November`],
+    [`지각·조퇴·외출 — 담임이 한 번 적으면 함께 봅니다`, `Late arrival, early leave, outing — recorded once, seen by all who need it`],
+    [`<p>담임 선생님이 허락한 지각·조퇴·외출을 한 번 적으면 수위실·학생과 부모·그 시간 교과 선생님이 같은 사실을 봅니다. 나이스 출결을 대신하지 않습니다(공식 기록은 나이스).</p>`, `<p>When the homeroom teacher records an approved late arrival, early leave or outing once, the gate office, the student and parents, and that period's subject teacher all see the same fact. It doesn't replace attendance in NEIS, the national school records system (that stays the official record).</p>`],
+    [`지키는 것: `, `We keep: `],
+    [`수위실 명단`, `Gate list`],
+    [`로그인 없이 여는 <b>오늘 명단</b>. 조퇴·외출을 나가는 시각 순으로, 큰 단추 「나감」·「돌아옴」.`, `<b>Today's list</b>, opened without logging in. Early leaves and outings in time order, with big “Left” and “Back” buttons.`],
+    [`열쇠가 든 주소`, `Secret-key link`],
+    [`60초마다 새로`, `Refreshes every 60 s`],
+    [`확인증`, `Pass`],
+    [`기록 한 건마다 주소 하나. 담임이 <b>QR</b>로 띄우면 학생이 자기 폰으로 찍어 갑니다.`, `One link per record. The homeroom teacher shows a <b>QR code</b> and the student scans it with their own phone.`],
+    [`확인증 QR`, `QR pass`],
+    [`주소 복사`, `Copy link`],
+    [`교과 선생님 알림`, `Subject teacher alert`],
+    [`그 시간 수업 선생님께 <b>사유 없이</b> 알림 — 그날 실제 시간표(확정된 교체 반영)로 찾습니다.`, `That period's teacher is alerted, <b>without the reason</b> — found from that day's actual timetable (confirmed swaps included).`],
+    [`사유 없음`, `No reason shown`],
+    [`그날 실제 시간표`, `That day's real timetable`],
+    [`공개 화면엔 가린 이름 「홍*동」`, `Public screens show masked names (e.g. 홍*동)`],
+    [`사유는 담임과 관리자만`, `Reasons: homeroom teacher and admins only`],
+    [`45일 뒤 지움`, `Deleted after 45 days`],
+    [`결석은 다루지 않음`, `Absences not covered`],
+    [`지각·조퇴·외출, <em>한 번 적으면</em> 함께 봅니다`, `Late, early leave, outing: <em>record it once</em>`],
+    [`담임 선생님이 허락한 지각·조퇴·외출을 <b>한 번</b> 적으면 세 곳이 같은 사실을 봅니다 — <b>나이스 출결을 대신하지 않습니다.</b>`, `The homeroom teacher records an approved late arrival, early leave or outing <b>once</b>, and three places see the same fact — <b>it doesn't replace official attendance records.</b>`],
+    [`11월 말에 새로 넣은 기능입니다. 그 전에는 종이 외출증·조퇴증과 전화뿐이었습니다. 담임 선생님이 반·번호·이름·종류·시각을 한 번 적으면 세 곳이 같은 사실을 봅니다 — <b>수위실</b>은 로그인 없이 여는 오늘 명단에서 「나감」·「돌아옴」을 누르고, <b>학생과 부모</b>는 확인증(QR이나 주소)을 받고, <b>그 시간 교과 선생님</b>은 알림을 받습니다. 로그인 없이 열리는 화면에는 이름을 「홍*동」처럼 가리고 사유는 싣지 않습니다. 나이스 출결을 대신하지 않고(공식 기록은 나이스) 45일 뒤 지웁니다. 같은 때에 카카오톡 봇으로 받던 결석 접수·체험학습 신청은 걷어냈습니다 — 담임 선생님들이 쓰지 않았고, 학교에서 실제로 필요한 것은 이쪽이었습니다. <b>넣는 것만큼 빼는 것도 합니다.</b> 급식실 태블릿이 읽는 선배식 명단도 같은 달에 넣었습니다.`,
+     `New at the end of November. Before, there were only paper slips and phone calls. The homeroom teacher enters class, number, name, type and time once, and three places see the same fact — <b>the gate office</b> taps “Left” and “Back” on today's list, opened without logging in; <b>the student and parents</b> get a pass (QR code or link); and <b>that period's subject teacher</b> gets an alert. Screens that open without a login mask names like 홍*동 and never show the reason. It doesn't replace attendance in NEIS (the official record), and records are deleted after 45 days. At the same time we removed the absence and field-trip intake that used to come in through a KakaoTalk bot — homeroom teachers weren't using it, and this is what the school actually needed. <b>We remove things as readily as we add them.</b> The early-lunch list read by the cafeteria's tablet was added the same month.`]
   ]);
 
   // 부분 시작 장면의 큰 두 줄 — 같은 한국어 낱말(「한눈에」, 「우리 학교에서도」)이 칩과 겹쳐 부분마다 따로 둔다
@@ -589,6 +630,12 @@
   var css = document.createElement("style");
   css.textContent = `
   html[lang="en"] .hb .sat q{quotes:"“" "”"}
+  html[lang="en"] .stt h3{font-size:32px}
+  html[lang="en"] .stt p{font-size:23px;line-height:1.42}
+  html[lang="en"] .need h3{font-size:36px}
+  html[lang="en"] .need p{font-size:23px}
+  html[lang="en"] .pr h3{font-size:36px}
+  html[lang="en"] .pr li{font-size:23px}
   html[lang="en"] .op-title{font-size:112px}
   html[lang="en"] .wh .c{min-height:0}
   html[lang="en"] .wh h3{font-size:40px}
