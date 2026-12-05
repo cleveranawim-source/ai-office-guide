@@ -161,14 +161,15 @@ html[lang="en"] .say:not([lang="ko"])::before { content: "“"; } html[lang="en"
   body.only-adopt .hero, body.only-adopt main > section:not(#adopt), body.only-adopt .foot { display: none; }
   /* 「우리 학교에서」만 찍을 때는 A4 한 장에 */
   @page { size: A4; margin: 10mm; }
-  body.only-adopt { font-size: 10.5px; line-height: 1.5; }
+  body.only-adopt { font-size: 10.5px; line-height: 1.42; }
   body.only-adopt main { gap: 8px; padding: 0; }
   body.only-adopt .sh h2 { font-size: 18px; } body.only-adopt .sh p { font-size: 10.5px; }
-  body.only-adopt .adopt { gap: 6px; }
-  body.only-adopt .adopt .card { padding: 8px 10px; border-radius: 10px; }
+  body.only-adopt .adopt { gap: 5px; }
+  body.only-adopt .adopt .card { padding: 6px 10px; border-radius: 10px; gap: 4px; }
+  body.only-adopt .adopt .card p { margin: 0; font-size: 10px; }
   body.only-adopt .adopt h3 { font-size: 13px; }
   body.only-adopt .t-grid { grid-template-columns: repeat(4, 1fr); gap: 5px; }
-  body.only-adopt .t-box { padding: 6px 8px; gap: 2px; border-left-width: 3px; border-radius: 8px; }
+  body.only-adopt .t-box { padding: 4px 8px; gap: 1px; border-left-width: 3px; border-radius: 8px; }
   body.only-adopt .t-box b, body.only-adopt .t-q { font-size: 11.5px; }
   body.only-adopt .t-box span, body.only-adopt .t-box li, body.only-adopt .t-note { font-size: 10px; }
   body.only-adopt .t-box ul { padding-left: 13px; gap: 1px; }
@@ -239,7 +240,6 @@ html[lang="en"] .say:not([lang="ko"])::before { content: "“"; } html[lang="en"
       <li><b>깊게 생각하기</b>(더 큰 AI 모델), 관리자 화면, 비밀번호 바꾸기.</li>
       <li><b>PC 설치본</b>과 교과협의록(다른 선생님이 만든 앱), <b>구기대회</b> 대진표, <b>보건실</b> 현황·입실 알림.</li>
       <li>넵은 체험판에서 <b>저녁·주말에도 바로</b> 갑니다(실제 앱은 근무 시간 밖에 보낸 넵을 다음 근무일 아침에 전합니다).</li>
-      <li><b>11월 뒤에 더해진 기능</b> — 넵 약속 정하기·보내기 취소·큰 이모티콘, 학생 지각·조퇴·외출, 시간표 다음 주로 넘기기, 수업교체 「내역」. 체험판은 10월 말 모습이라, 이것들은 <a href="tour.html#nep-new">기능 둘러보기</a>로 보세요.</li>
     </ul></div>
   </section>
 
@@ -305,7 +305,6 @@ html[lang="en"] .say:not([lang="ko"])::before { content: "“"; } html[lang="en"
       <li><b>Think deeply</b> (a larger AI model), the admin screens, and changing passwords.</li>
       <li>The <b>PC app</b> and the subject meeting minutes (an app another teacher made), the <b>ball-games tournament</b> bracket, and the <b>nurse's office</b> status and visit alerts.</li>
       <li>In the demo, Neps arrive <b>right away, even evenings and weekends</b> (the real app holds Neps sent outside working hours until the next working morning).</li>
-      <li><b>Features added since November</b> — Nep “pick a time” polls, unsend and stickers, student late arrival / early leave / outing passes, next-week timetables, and the class-swap log. The demo shows the app as of late October, so see these in the <a href="tour.html#nep-new">feature tour</a>.</li>
   </div>
   <div data-k="againH">To watch the talk again</div>
   <div data-k="way1"><span class="tg">Phone, portrait</span><h3>Feature tour</h3><p>The talk, easy to read on a phone — ten things to ask the AI, and real screens with key points for each feature.</p><span class="go">Open →</span></div>
@@ -414,11 +413,11 @@ html[lang="en"] .say:not([lang="ko"])::before { content: "“"; } html[lang="en"
   });
 
   // 우리 학교에서 시작한다면: 소개 발표 6부 글(intro-scenes.js의 tour)을 그대로
-  var ADOPT = ["principles", "stack", "lessons", "start"];
+  var ADOPT = ["principles", "stack", "lessons", "start", "template"];
   $("adopt-body").innerHTML = ADOPT.map(function (id) {
     var d = (window.DECK.list || []).filter(function (x) { return x.id === id; })[0];
     if (!d || !d.tour) return "";
-    return '<article class="card"><h3>' + d.tour.title + "</h3>" + d.tour.html + "</article>";
+    return '<article class="card"><h3>' + d.tour.title + "</h3>" + (d.tour.brief || d.tour.html) + "</article>";
   }).join("");
   $("print-adopt").addEventListener("click", function () {
     document.body.classList.add("only-adopt");

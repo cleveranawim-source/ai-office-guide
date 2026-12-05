@@ -219,7 +219,7 @@ section { display: grid; gap: 12px; min-width: 0; }
   var DS = window.DEMO_STATE || { isOpen: true, untilKo: "", untilEn: "" };
   function renderChecks() {
     var C = L([
-      ["demo", "체험판이 열리는지", DS.isOpen ? "mjms-demo.vercel.app — " + DS.untilKo + "까지 열어 둡니다. 매일 밤 3시에 처음 상태로 돌아가 있습니다. 체험판은 10월 말 모습입니다(11월 뒤에 더해진 기능은 발표로)." : "지금은 닫혀 있습니다(" + DS.untilKo + "까지 열었습니다). 연수 전에 다시 열어야 합니다."],
+      ["demo", "체험판이 열리는지", DS.isOpen ? "mjms-demo.vercel.app — " + DS.untilKo + "까지 열어 둡니다. 매일 밤 3시에 처음 상태로 돌아가 있습니다. 11~12월에 더해진 기능(약속 정하기, 지각·조퇴·외출)도 들어 있습니다(2026-12-05에 맞춤)." : "지금은 닫혀 있습니다(" + DS.untilKo + "까지 열었습니다). 연수 전에 다시 열어야 합니다."],
       ["intro", "발표 노트북에 소개 발표", pw() ? "위 [소개 발표 열기]로 열면 체험판 장면에 비밀번호가 크게 뜹니다. F 전체 화면, P 발표자 창." : "위 칸에 비밀번호를 넣고 [소개 발표 열기]로 열어야 체험판 장면에 비밀번호가 뜹니다. F 전체 화면, P 발표자 창."],
       ["sound", "소리", "발표에 배경음·효과음이 있습니다. 강의실 스피커를 연결하거나, 필요 없으면 M으로 끕니다."],
       ["wifi", "참석자 휴대폰 인터넷", "학교 와이파이 이름·비밀번호를 칠판이나 화면 구석에 적어 둡니다."],
@@ -227,7 +227,7 @@ section { display: grid; gap: 12px; min-width: 0; }
       ["board", "칠판 미션용 화면", "발표 노트북이나 TV에서 체험판 맨 위 띠 [교실 칠판 띄우기] → 한 교실 → 칠판의 [시작]. 체험 시간에 이 화면으로 보여 주면 모두 함께 봅니다."],
       ["me", "발표자 휴대폰", "홍길동(2-3 담임)으로 로그인해 두면 시연·대답에 바로 씁니다."]
     ], [
-      ["demo", "The demo opens", DS.isOpen ? "mjms-demo.vercel.app — open until " + DS.untilEn + ". It resets to its starting state every night at 3 a.m. The demo shows the app as of late October (features added since November are in the talk only)." : "It is closed right now (it was open until " + DS.untilEn + "). Reopen it before the session."],
+      ["demo", "The demo opens", DS.isOpen ? "mjms-demo.vercel.app — open until " + DS.untilEn + ". It resets to its starting state every night at 3 a.m. It includes the features added in November and December (pick a time, late and early-leave passes), synced on 5 Dec 2026." : "It is closed right now (it was open until " + DS.untilEn + "). Reopen it before the session."],
       ["intro", "The talk on the presenting laptop", pw() ? "Open it with [Open the talk] above and the password shows large on the demo scene. F full screen, P presenter window." : "Type the password in the box above and open the talk with [Open the talk] so the password shows on the demo scene. F full screen, P presenter window."],
       ["sound", "Sound", "The talk has background music and sound effects. Connect the room speakers, or press M to turn them off."],
       ["wifi", "Internet for participants' phones", "Write the school Wi-Fi name and password on the board or in a corner of the screen."],
@@ -255,6 +255,7 @@ section { display: grid; gap: 12px; min-width: 0; }
     ["얼마나 걸려 만들었나요?", "석 달, 700번 넘게 고쳐 내보냄(12월 초까지)", "numbers"],
     ["메신저랑 뭐가 다른가요?", "넵: 답은 버튼 하나", "s-nep"],
     ["우리 학교도 하려면?", "필요한 것은 세 가지 · 시작은 여섯 가지", "start"],
+    ["그 코드를 받을 수 있나요?", "다른 학교용 템플릿 — 요청한 학교를 초대", "template"],
     ["선생님들이 정말 쓰나요?", "말 한마디가 그날 바뀝니다", "lessons"],
     ["수업교체는 어떻게 계산해요?", "학사일정·이미 잡힌 교체 반영", "s-swap"]
   ], [
@@ -264,6 +265,7 @@ section { display: grid; gap: 12px; min-width: 0; }
     ["How long did it take to build?", "Three months, over 700 releases (to early Dec)", "numbers"],
     ["How is it different from a messenger?", "Nep: the answer is one button", "s-nep"],
     ["What would our school need?", "Three things needed · six ways to start", "start"],
+    ["Can we get the code?", "A template for other schools — by invitation on request", "template"],
     ["Do teachers really use it?", "One comment, changed the same day", "lessons"],
     ["How are class swaps calculated?", "Using the school calendar and swaps already booked", "s-swap"]
   ]);

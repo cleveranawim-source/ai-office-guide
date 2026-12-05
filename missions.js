@@ -87,6 +87,24 @@ window.MISSIONS_MORE = [
       '<span class="k">AI</span>에 <span class="say">다음 달 학부모 공개수업 가정통신문 초안 써 줘</span>',
       '카드에서 본문을 고친 뒤 <span class="k">번호 받고 문서 만들기</span> → 한글 파일'
     ]
+  },
+  {
+    title: "약속 정하기", pair: true, ai: 0, scenes: ["nep-new"],
+    steps: [
+      '<span class="k">넵</span> → 조직도에서 {pair} 선생님 → 글 칸 왼쪽 <span class="k">+</span> → <span class="k">약속 정하기</span>',
+      '후보 날짜 두세 개 → <span class="k">넣기</span> → 제목 한 줄 쓰고 보내기',
+      '짝꿍: 되는 날을 모두 고르고 <span class="k">보내기</span> → 보낸 분: <span class="k">보낸</span> 탭의 그 넵에서 <span class="k">이 날로 정하기</span>'
+    ],
+    see: "정하면 받은 분 모두에게 알리고 각자 일정에 올라갑니다. 11월에 더해진 기능입니다."
+  },
+  {
+    title: "지각·조퇴·외출", ai: 0, scenes: ["s-pass"],
+    steps: [
+      '담임 선생님으로 들어왔다면 <span class="k">더보기</span> → <span class="k">지각·조퇴·외출</span>',
+      '번호·이름(지어낸 이름으로)·<b>조퇴</b>나 <b>외출</b>·시각 → <span class="k">적기</span> → <span class="k">확인증 QR</span>',
+      '맨 위 띠 <span class="k">교실 칠판 띄우기</span> → <span class="k">수위실 명단 열기</span> → <span class="k">나감</span>'
+    ],
+    see: "로그인 없이 열리는 수위실 명단·확인증에는 이름이 「홍*동」처럼 가려지고 사유는 없습니다. 실제 학생 이름은 적지 마세요."
   }
 ];
 
@@ -184,6 +202,24 @@ if (window.LANG === "en") {
           "Tell the " + AI + ": " + say("Draft a letter home about next month's open classes for parents", "다음 달 학부모 공개수업 가정통신문 초안 써 줘"),
           "Edit the text on the card → " + k("번호 받고 문서 만들기", "get a number and make the document") + " → a Hangul (HWP) file"
         ]
+      },
+      {
+        title: "Pick a time", pair: true, ai: 0, scenes: ["nep-new"],
+        steps: [
+          k("넵", "Nep") + " → {pair} in the org chart → the " + k("+") + " left of the text box → " + k("약속 정하기", "pick a time"),
+          "Add two or three candidate dates → " + k("넣기", "insert") + " → write a one-line title and send",
+          "Partner: tick every date that works → " + k("보내기", "send") + ". Sender: open that Nep in the " + k("보낸", "Sent") + " tab → " + k("이 날로 정하기", "settle on this date")
+        ],
+        see: "Settling it notifies everyone and puts it on each person's calendar. Added in November."
+      },
+      {
+        title: "Late · early leave · outing", ai: 0, scenes: ["s-pass"],
+        steps: [
+          "If you logged in as a homeroom teacher: " + k("더보기", "More") + " → " + k("지각·조퇴·외출", "late · early leave · outing"),
+          "Number, a made-up name, " + k("조퇴", "early leave") + " or " + k("외출", "outing") + ", time → " + k("적기", "record") + " → " + k("확인증 QR", "QR pass"),
+          "Top strip " + k("교실 칠판 띄우기", "open a classroom board") + " → " + k("수위실 명단 열기", "open the gate list") + " → " + k("나감", "Left")
+        ],
+        see: "On the gate list and the pass, which open without a login, names are masked (like 홍*동) and the reason never appears. Please don't enter real student names."
       }
     ];
   })();
