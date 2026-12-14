@@ -175,10 +175,15 @@ html[lang="en"] .say:not([lang="ko"])::before { content: "“"; } html[lang="en"
   body.only-adopt .t-box ul { padding-left: 13px; gap: 1px; }
   .printonly { display: block; color: #555; font-size: 9.5px; text-align: right; }
   /* 영어는 글이 길어 한 장에 들어가게 조금 더 작게 */
-  html[lang="en"] body.only-adopt { line-height: 1.38; }
+  html[lang="en"] body.only-adopt { line-height: 1.33; }
+  html[lang="en"] body.only-adopt .t-box { padding: 3px 8px; }
   html[lang="en"] body.only-adopt .t-box b, html[lang="en"] body.only-adopt .t-q { font-size: 10.5px; }
   html[lang="en"] body.only-adopt .t-box span, html[lang="en"] body.only-adopt .t-box li, html[lang="en"] body.only-adopt .t-note { font-size: 9px; }
   html[lang="en"] body.only-adopt .sh p { font-size: 9.5px; }
+  html[lang="en"] body.only-adopt .adopt { gap: 4px; }
+  html[lang="en"] body.only-adopt .adopt .card { padding: 5px 10px; gap: 3px; }
+  html[lang="en"] body.only-adopt .adopt .card p { font-size: 9px; }
+  html[lang="en"] body.only-adopt .adopt h3 { font-size: 12px; }
 }
 </style>
 </head>
@@ -413,7 +418,7 @@ html[lang="en"] .say:not([lang="ko"])::before { content: "“"; } html[lang="en"
   });
 
   // 우리 학교에서 시작한다면: 소개 발표 6부 글(intro-scenes.js의 tour)을 그대로
-  var ADOPT = ["principles", "stack", "lessons", "start", "template"];
+  var ADOPT = ["principles", "stack", "cost", "lessons", "start", "template"];
   $("adopt-body").innerHTML = ADOPT.map(function (id) {
     var d = (window.DECK.list || []).filter(function (x) { return x.id === id; })[0];
     if (!d || !d.tour) return "";
