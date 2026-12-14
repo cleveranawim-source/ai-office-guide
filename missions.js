@@ -105,6 +105,15 @@ window.MISSIONS_MORE = [
       '맨 위 띠 <span class="k">교실 칠판 띄우기</span> → <span class="k">수위실 명단 열기</span> → <span class="k">나감</span>'
     ],
     see: "로그인 없이 열리는 수위실 명단·확인증에는 이름이 「홍*동」처럼 가려지고 사유는 없습니다. 실제 학생 이름은 적지 마세요."
+  },
+  {
+    title: "생기부 점검", ai: 0, scenes: ["s-check"],
+    steps: [
+      '<span class="k">더보기</span> → <span class="k">생기부 점검</span> → <span class="k">적기</span>',
+      '<b>2차</b> · 학년·반·번호 · 영역 · 원래 글과 고칠 내용 → <span class="k">요청 저장</span> → <span class="k">맞아요, 저장</span>',
+      '<span class="q">내가 적은 요청</span>에서 확인 → <span class="k">점검표</span> → <span class="k">한글 파일 받기</span>'
+    ],
+    see: "학생 이름을 적는 칸이 없습니다 — 학년·반·번호로만. 글도 지어낸 것으로 적어 주세요. 12월에 더해진 기능입니다."
   }
 ];
 
@@ -220,6 +229,15 @@ if (window.LANG === "en") {
           "Top strip " + k("교실 칠판 띄우기", "open a classroom board") + " → " + k("수위실 명단 열기", "open the gate list") + " → " + k("나감", "Left")
         ],
         see: "On the gate list and the pass, which open without a login, names are masked (like 홍*동) and the reason never appears. Please don't enter real student names."
+      },
+      {
+        title: "Record check", ai: 0, scenes: ["s-check"],
+        steps: [
+          k("더보기", "More") + " → " + k("생기부 점검", "Record check") + " → " + k("적기", "write"),
+          "<b>Round 2</b> · grade, class, number · area · the original text and the fix → " + k("요청 저장", "save request") + " → " + k("맞아요, 저장", "yes, save"),
+          "Check it under " + q("내가 적은 요청", "requests I wrote") + " → " + k("점검표", "check sheets") + " → " + k("한글 파일 받기", "download Hangul file")
+        ],
+        see: "There is no field for a student's name — grade, class and number only. Please make up the text too. Added in December."
       }
     ];
   })();
