@@ -94,6 +94,8 @@ main { max-width: 1040px; margin: 0 auto; padding: 22px 16px 80px; display: grid
   .g-group { grid-template-columns: auto minmax(0, 1fr); justify-items: start; align-items: start; gap: 24px; }
   .g-card { padding: 26px 28px; }
 }
+.g-group.text { grid-template-columns: minmax(0, 1fr); justify-items: stretch; }
+.g-group.text .g-steps { max-width: none; }
 .g-ph { width: calc(440px * var(--ps)); height: calc(892px * var(--ps)); position: relative; flex: none; }
 .g-ph .phone { transform: scale(var(--ps)); transform-origin: 0 0; position: absolute; left: 0; top: 0; box-shadow: 0 20px 50px rgba(10, 25, 45, .22), 0 0 0 2px #2b3a50 inset, 0 0 0 1px #0b1420; }
 .g-mk { position: absolute; border: 5px solid var(--mk, #295c9e); border-radius: 14px; z-index: 12; pointer-events: none; box-shadow: 0 0 0 6px rgba(41, 92, 158, .16); }
@@ -131,7 +133,7 @@ footer .badges small { flex-basis: 100%; text-align: center; color: var(--muted)
 <main>
   <header class="g-head">
     <h1>AI 교무실, 하나씩 따라 해 보기</h1>
-    <p>교직원 연수에서 함께 해 본 실습을 화면과 단계로 정리했습니다. 핵심은 <b>AI에게 말로 부탁하기</b> — 2부에서 첫 부탁을 해 보고, 부마다 끝에 <b>「AI로 하면」</b>으로 같은 일을 AI 한 문장으로 봅니다. 화면 위 <b>번호 원</b>이 아래 단계 번호와 같습니다. 화면은 실제 앱을 <b>예시 데이터</b>로 띄워 찍은 것이라 이름·내용은 지어낸 것입니다(10월 17일 화면 기준).</p>
+    <p>교직원 연수에서 함께 해 본 실습을 화면과 단계로 정리했습니다. 핵심은 <b>AI에게 말로 부탁하기</b> — 2부에서 첫 부탁을 해 보고, 부마다 끝에 <b>「AI로 하면」</b>으로 같은 일을 AI 한 문장으로 봅니다. 화면 위 <b>번호 원</b>이 아래 단계 번호와 같습니다. 화면은 실제 앱을 <b>예시 데이터</b>로 띄워 찍은 것이라 이름·내용은 지어낸 것입니다. 화면 사진은 10월에 찍은 것이라, <b>11~12월에 생긴 기능</b>은 대부분 우선 화면 없이 글로만 실었습니다(생기부 점검은 체험판 화면으로 · 12월 14일 기준).</p>
     <div class="acts">
       <a class="btn" href="https://mjms-office.vercel.app" target="_blank" rel="noopener">AI 교무실 열기</a>
       <a class="btn ghost" href="deck.html">연수 발표 다시 보기</a>
@@ -156,18 +158,27 @@ footer .badges small { flex-basis: 100%; text-align: center; color: var(--muted)
     <details><summary>“알림 권한이 거부되어 있습니다”</summary><p>휴대폰 설정 → 알림 → AI 교무실을 허용합니다. 다시 열어 [켜기]를 누르고 시험 발송으로 확인합니다.</p></details>
     <details><summary>PC 설치본을 열 때 “Windows의 PC 보호”가 떠요</summary><p>학교에서 만든 프로그램이라 아직 서명 전이라 그렇습니다. <b>「추가 정보」</b>를 누르면 나오는 <b>[실행]</b>을 누르면 됩니다.</p></details>
     <details><summary>PC 설치본 창이 검게만 보여요</summary><p>설치 직후라면 <b>PC를 한 번 다시 시작</b>해 주세요. 그래도 같으면 교목실로 알려 주세요.</p></details>
+    <details><summary>PC 설치본으로 받은 파일이 어디 있나요?</summary><p>따로 정하지 않았으면 <b>「문서 › AI office」</b> 폴더에 묻지 않고 저장됩니다. 넵 머리의 <b>「받는 폴더 열기」</b>로 바로 열고, 폴더를 바꾸려면 트레이 아이콘 오른쪽 클릭 → <b>「받는 폴더 정하기…」</b>. 문서·그림·소리·영상·zip은 받자마자 열리고, 그 밖의 파일은 폴더만 열립니다.</p></details>
+    <details><summary>PC 설치본 알림 카드가 금방 사라져요</summary><p>11월 27일(0.3.15)부터 카드는 <b>8초 뒤 스스로 내려갑니다</b>(마우스를 올려 두면 멈춰요). 놓친 것은 트레이 아이콘의 <b>빨간 점</b>(안 읽은 넵이 있다는 뜻)과 넵 받은 탭·종에서 봅니다.</p></details>
     <details><summary>PC 설치본 창을 닫았는데 알림이 계속 와요</summary><p>창의 ✕는 숨기기입니다(알림을 받으려고 트레이에 남아요). 완전히 끄려면 화면 오른쪽 아래 트레이 아이콘을 오른쪽 클릭해 <b>「끝내기」</b>, 윈도우를 켤 때 저절로 켜지지 않게 하려면 같은 메뉴의 <b>「윈도우 시작 때 자동 실행」</b>을 끕니다.</p></details>
     <details><summary>앱 설치 메뉴가 안 보여요(안드로이드)</summary><p>삼성 인터넷이나 다른 앱 안에서 열렸다면 주소(mjms-office.vercel.app)를 <b>크롬</b>에 붙여 넣어 다시 엽니다.</p></details>
     <details><summary>「현황판」·「공지」 메뉴가 없어졌어요</summary><p>현황판은 이름이 <b>「빼꼼」</b>으로 바뀌었습니다(더보기 맨 위). 공지는 빼꼼 맨 위 「알림판」에 걸리고, 홈 위쪽 빼꼼 판의 알약에 공지 수가 보입니다(10월 28일에 홈의 「오늘 알림」 카드는 없어졌습니다).</p></details>
     <details><summary>분실물 함을 흔들어도 정리되지 않아요</summary><p>아이폰은 분실물 함에서 처음 한 번 <b>「기울여서 움직이기」</b>를 누르고 허용해야 흔들기가 됩니다. 「허용 안 함」을 눌렀거나, 폰 설정의 <b>동작 줄이기</b>가 켜져 있거나, 브라우저에서 동작 센서를 막아 두었으면 흔들어도 정리되지 않을 수 있어요. 컴퓨터에서는 함의 빈 곳을 두 번 클릭하면 정리됩니다.</p></details>
     <details><summary>저녁에 홈을 열면 내일 시간표가 보여요</summary><p>10월 28일부터 <b>저녁 7시가 지나면</b> 홈이 「내일」 화면으로 바뀝니다. 빼꼼 판·「내일 내 수업」·「내일 내 일정」·시간표·급식이 모두 내일 것이고, 오늘 것은 빼꼼·달력에서 그대로 볼 수 있습니다. 주말·쉬는 날에는 다음 등교일 것이 보입니다.</p></details>
-    <details><summary>「결석 접수」·「체험학습 신청」 메뉴가 안 보여요</summary><p>운영 방식을 협의하는 동안 관리자만 봅니다. 정해지면 다시 열립니다.</p></details>
-    <details><summary>내 출장·수업교체가 다른 선생님께 보이나요?</summary><p>사유(출장·연수 등)는 <b>내 일정과 내 홈에만</b> 보입니다. 빼꼼·아침 알림·다른 선생님 개인 시간표에는 나오지 않고, 학급·교실 시간표에는 바뀐 과목만 선생님 이름 없이 보입니다. 학부모용 알림장의 학급 시간표도 마찬가지로 바뀐 과목만, 선생님 이름·사유 없이 나옵니다.</p></details>
+    <details><summary>「결석 접수」·「체험학습 신청」 메뉴가 안 보여요</summary><p>11월 29일에 두 메뉴와 카카오톡 접수를 <b>걷어냈습니다</b>. 대신 담임 선생님이 직접 적는 <b>「지각·조퇴·외출」</b>이 생겼고(더보기 「학생」 묶음 첫째, 담임·관리자만), 교외체험학습 <b>서식 채우기</b>는 그대로 있습니다. 결석은 지금처럼 나이스에서 처리합니다.</p></details>
+    <details><summary>「새 기기에서 로그인됐어요」 알림이 왔어요</summary><p><b>학교 밖에서, 처음 보는 기기로</b> 내 계정에 로그인됐을 때만 본인에게 옵니다(12월 9일). 내가 한 것이면 그대로 두면 됩니다. 아니라면 더보기 → <b>「내 로그인 기기」</b>에서 그 줄의 <b>「내가 아니에요」</b>를 누르고 새 비밀번호를 정하세요 — 모든 기기에서 로그아웃되고, 누른 기기만 새 비밀번호로 다시 들어옵니다.</p></details>
+    <details><summary>시험 날인데 급식지도 당번이 안 떠요</summary><p>12월 7일부터, 그날 학사일정에 시험이 있고 나이스에 <b>그날 중식만 없으면</b> 급식지도를 비웁니다(빼꼼 「지도」·점심 알림·아침 당번 넵 모두). 급식이 있는 시험 날은 그대로 뜹니다.</p></details>
+    <details><summary>자료실 글을 잘못 지웠어요</summary><p>11월 2일부터 지운 글은 바로 없어지지 않고 <b>보관함에 30일</b> 남습니다. 보관함은 <b>관리자와 그 칸 부서의 부장</b>이 열 수 있으니, 되살리려면 부장님이나 관리자께 말씀해 주세요(「되살리기」 한 번이면 돌아옵니다).</p></details>
+    <details><summary>내 출장·수업교체가 다른 선생님께 보이나요?</summary><p>사유(출장·연수 등)는 <b>내 일정과 내 홈에만</b> 보입니다(교장·교감·관리자만 보는 수업교체 「내역」은 예외). 빼꼼·아침 알림에는 나오지 않고, 다른 선생님 개인 시간표에는 11월 10일부터 <b>확정된 교체만 사유 없이</b> 보이며, 학급·교실 시간표에는 바뀐 과목만 선생님 이름 없이 보입니다. 학부모용 알림장의 학급 시간표도 마찬가지로 바뀐 과목만, 선생님 이름·사유 없이 나옵니다.</p></details>
     <details><summary>넵 마감이 내 일정에 떴어요</summary><p>나에게 온 넵(처리 전)과 내가 보낸 넵의 마감, 넵 속 일정은 <b>나에게만</b> 일정·빼꼼에 보입니다. 처리하면 마감은 사라지고, 학교 학사일정에는 들어가지 않습니다.</p></details>
     <details><summary>넵 보내기 화면·「확인요청」 같은 이름이 안 보여요</summary><p>10월 18일에 넵이 <b>메신저처럼</b> 바뀌었습니다. 이름도 바뀌어 알림 = <b>메시지</b>, 확인요청 = <b>넵 받기</b>, 업무요청 = <b>완료 받기</b>, 제출요청 = <b>파일 받기</b>입니다. 여러 분께는 조직도에서 체크 → 「N명에게 쓰기」, 한 분께는 <b>이름을 눌러 방</b>에서 바로 씁니다. 제목 칸은 없고 첫 줄이 제목입니다.</p></details>
     <details><summary>「회신」 단추가 없어요</summary><p>「회신」은 <b>「답장」</b>이 되었고 단추 대신 <b>방 아래 칸</b>에 쓰면 됩니다. 원래 보낸 선생님 한 분께만 가고, 전체 공지에 답장해도 모두에게 가지 않습니다.</p></details>
-    <details><summary>받은 탭 숫자가 안 줄어요</summary><p>받은 탭을 본다고 읽음이 되지 않고, <b>그 선생님 방을 열어야</b> 방 전체가 읽음이 됩니다. 넵 받기·완료 받기·파일 받기는 카드의 <b>[넵]·[완료]·[제출]</b>을 눌러야 처리됩니다.</p></details>
-    <details><summary>아래 탭에 「시간표」가 없어졌어요</summary><p>둘째 칸이 <b>「넵」</b>으로 바뀌었습니다(처리할 넵 수가 탭에 바로 붙어요). 시간표·진도표는 홈 「오늘 시간표」 카드 머리의 <b>전체</b>·<b>진도</b>에서 엽니다(10월 31일부터 두 글자)(일정·주간소식·급식도 홈 카드에서 — 10월 20일부터 더보기 메뉴에서 빠졌어요).</p></details>
+    <details><summary>받은 탭 숫자가 안 줄어요</summary><p>받은 탭을 본다고 읽음이 되지 않고, <b>그 선생님 방을 열어야</b> 방 전체가 읽음이 됩니다. 넵 받기·완료 받기·파일 받기는 카드의 <b>[넵]·[완료]·[제출]</b>을 눌러야 처리됩니다. 12월 3일부터는 안드로이드 폰·윈도우 PC 알림 창의 <b>「읽음」</b>을 눌러도 읽음이 되고, 넵을 읽거나 처리하면 다른 기기의 종 숫자도 함께 줄어듭니다.</p></details>
+    <details><summary>「보내기 취소」가 안 보여요</summary><p>한 분께 보낸 넵은 <b>그분이 읽기 전에만</b> 내 말풍선 아래에 「보내기 취소」가 보입니다(읽으시면 사라져요). 여러 분께 보낸 넵은 보낸 탭에서 그 넵을 열어 현황판 아래 <b>「보내기 취소 · 안 읽은 N분에게서 거두기」</b>. 어느 쪽이든 이미 울린 알림은 거둘 수 없습니다.</p></details>
+    <details><summary>넵 알림에 「읽음」·「답장」 단추가 안 보여요</summary><p><b>안드로이드 폰</b>과 <b>윈도우 PC의 크롬·엣지</b> 알림에만 나옵니다(아이폰·사파리에는 없어요). 답을 받는 넵(넵 받기·완료 받기·파일 받기)이 아니라 <b>메시지</b> 알림에만 붙습니다.</p></details>
+    <details><summary>조직도 사진 옆 초록 점은 무엇인가요?</summary><p>그분 <b>윈도우 PC 설치본이 켜져 있어 넵 카드가 뜬다</b>는 뜻입니다. “지금 자리에 계신다”는 뜻은 아니고, 맥·휴대폰만 쓰는 분은 켜지지 않습니다.</p></details>
+    <details><summary>관리자가 내 넵을 읽을 수 있나요?</summary><p>아니요. 12월 10일부터 넵은 <b>보낸 분과 받은 분만</b> 읽습니다. 관리자도 남의 넵은 열 수 없고, 지우기(「이 넵 삭제」)도 보낸 분만 합니다.</p></details>
+    <details><summary>아래 탭에 「시간표」가 없어졌어요</summary><p>둘째 칸이 <b>「넵」</b>으로 바뀌었습니다(처리할 넵 수가 탭에 바로 붙어요). 시간표·진도표는 홈 「오늘 시간표」 카드 머리의 <b>전체</b>·<b>진도</b>에서 엽니다(10월 31일부터 두 글자)(일정·주간소식·급식도 홈 카드에서 — 10월 20일부터 더보기 메뉴에서 빠졌어요). 시간표는 11월 29일부터 더보기 <b>「도구」 맨 위</b>(PC는 왼쪽 메뉴)에도 다시 있습니다.</p></details>
     <details><summary>글자와 글꼴이 바뀌었어요</summary><p>10월 17일 화면 정리로 글꼴이 <b>프리텐다드</b>로 바뀌고 글자가 한 단계 커졌습니다. 흐린 글씨도 더 진하게 보이도록 맞췄습니다.</p></details>
     <details><summary>「깊게 생각하기」는 몇 번 쓸 수 있나요?</summary><p>선생님마다 <b>하루 5번</b>입니다. 켜고 보낸 그 질문 하나에만 쓰이고, 다 쓰면 막지 않고 보통으로 답합니다. 질문은 모두 합쳐 하루 60개까지입니다.</p></details>
     <details><summary>손 서명을 그려도 선이 안 보여요</summary><p>10월 15~16일에 생긴 문제로, <b>10월 17일에 고쳤습니다</b>. 앱을 한 번 닫았다 다시 열거나 새로 고침한 뒤 「서명 그리기」를 다시 눌러 주세요. 그래도 안 되면 교목실로 알려 주세요.</p></details>
@@ -236,7 +247,8 @@ footer .badges small { flex-basis: 100%; text-align: center; color: var(--muted)
     var html = '<article class="g-card" id="' + d.id + '"><header><div class="eyebrow">' + eyebrow + "</div><h3>" + String(o.title).replace(/<br>/g, " ") + "</h3></header>";
     groups.forEach(function (g, gi) {
       var scr = String(o.screens[g.s] || "").replace(/<img /g, '<img loading="lazy" decoding="async" ');
-      html += '<div class="g-group" data-g="' + gi + '"><div class="g-ph"><div class="phone"><div class="screen">' + scr + "</div></div></div>" +
+      // 화면 그림이 없는 묶음(새 화면 사진을 아직 못 찍은 카드)은 휴대폰 틀 없이 단계만 그린다
+      html += '<div class="g-group' + (scr ? "" : " text") + '" data-g="' + gi + '">' + (scr ? '<div class="g-ph"><div class="phone"><div class="screen">' + scr + "</div></div></div>" : "") +
         '<ol class="g-steps">' + g.steps.map(function (x) {
           return '<li class="' + (x.st.warn ? "warn" : "") + '"><i>' + x.n + "</i><span>" + (x.st.g || x.st.t) + "</span></li>";
         }).join("") + "</ol></div>";
