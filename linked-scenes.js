@@ -1,4 +1,4 @@
-/* 저절로 이어지는 것들 — 연수 발표용 일곱 장면(여는 그림 · 장면 다섯 · 한눈 표).
+/* 저절로 이어지는 것들 — 연수 발표용 여덟 장면(여는 그림 · 장면 여섯 · 한눈 표).
  * 따라하기 쪽 페이지 linked.html과 같은 내용·같은 색(노랑 = 선생님이 하는 일, 하늘빛 = 저절로 닿는 곳, 점선 = 오가지 않는 것).
  * 누를 때마다(박자) 빛이 선 하나를 타고 가서 닿는 곳이 켜진다. 선은 장면 안 카드 자리를 재서 긋는다.
  * 사실의 정본: mjms-office docs/features.md 「보건실」·「학생 지각·조퇴·외출」·「알림장」·「전자칠판」, docs/contracts/wee-office-v1.md.
@@ -65,10 +65,10 @@
   .lk-sky{position:absolute;left:1010px;top:150px;width:800px;height:744px;overflow:visible}
   .lk-sky .link{stroke:#2c5486;stroke-width:1.5;fill:none}
   .lk-sky .run{stroke:#c5e6ff;stroke-width:3;stroke-linecap:round;fill:none;stroke-dasharray:9 100;stroke-dashoffset:9;filter:drop-shadow(0 0 5px rgba(143,208,255,.9));animation:lk-orbit 4.6s linear infinite}
-  .lk-sky .r2{animation-delay:-.9s}.lk-sky .r3{animation-delay:-1.9s}.lk-sky .r4{animation-delay:-2.8s}.lk-sky .r5{animation-delay:-3.7s}
+  .lk-sky .r2{animation-delay:-.9s}.lk-sky .r3{animation-delay:-1.9s}.lk-sky .r4{animation-delay:-2.8s}.lk-sky .r5{animation-delay:-3.7s}.lk-sky .r6{animation-delay:-4.6s}
   @keyframes lk-orbit{0%{stroke-dashoffset:9}45%,100%{stroke-dashoffset:-101}}
   .lk-sky .halo{fill:rgba(143,208,255,.12)} .lk-sky .core{fill:#10243e;stroke:var(--glow);stroke-width:1.5} .lk-sky use,.lk-sky .gl{color:#c5e6ff}
-  .lk-sky text{fill:#fff;font:800 15px var(--display);text-anchor:middle} .lk-sky text.sub{fill:#a3b8d1;font:500 11.5px var(--body)}
+  .lk-sky text{fill:#fff;font:800 15px var(--display);text-anchor:middle;paint-order:stroke;stroke:#06121f;stroke-width:6px;stroke-linejoin:round} .lk-sky text.sub{fill:#a3b8d1;font:500 11.5px var(--body)}
   .lk-sky .lk-hub rect{fill:#fff} .lk-sky .lk-hub circle{fill:none;stroke:rgba(143,208,255,.35)} .lk-sky .lk-hub text{font:900 17px var(--display);paint-order:stroke;stroke:#06121f;stroke-width:6px;stroke-linejoin:round}
   .lk-big{position:absolute;left:120px;top:250px;width:900px;font:900 124px/1.1 var(--display);letter-spacing:-.035em;color:#fff}
   .lk-big em{font-style:normal;color:var(--glow)} .lk-big b{color:var(--new);font-weight:900}
@@ -76,8 +76,8 @@
   .lk-leg{position:absolute;left:124px;top:780px;display:flex;gap:34px;font:600 25px var(--body);color:#a3b8d1}
   .lk-leg span{display:inline-flex;align-items:center;gap:12px} .lk-leg i{width:18px;height:18px;border-radius:50%}
   .lk-leg .a i{background:var(--new)} .lk-leg .g i{background:var(--glow)} .lk-leg .l i{border:2px dashed #7d94b0;border-radius:5px}
-  .lk-table{position:absolute;left:120px;top:262px;width:1680px;display:grid;gap:20px}
-  .lk-row{display:grid;grid-template-columns:330px minmax(0,1fr) minmax(0,.8fr);gap:26px;align-items:center;background:#0c1c31;border:2px solid #1f3757;border-radius:22px;padding:26px 30px}
+  .lk-table{position:absolute;left:120px;top:246px;width:1680px;display:grid;gap:14px}
+  .lk-row{display:grid;grid-template-columns:330px minmax(0,1fr) minmax(0,.8fr);gap:26px;align-items:center;background:#0c1c31;border:2px solid #1f3757;border-radius:22px;padding:18px 28px}
   .lk-row h4{margin:0;display:flex;align-items:center;gap:14px;font:800 31px var(--display);color:#fff} .lk-row h4 .lk-ic{color:var(--glow)}
   .lk-row p{margin:0;font:500 23px/1.4 var(--body);color:#cddbec} .lk-row p.no{color:#a3b8d1}
   .lk-row p::before{display:block;font:700 17px var(--body);margin-bottom:2px} .lk-row p.go::before{content:"오가는 것";color:var(--glow)} .lk-row p.no::before{content:"오가지 않는 것";color:#7d94b0}
@@ -92,6 +92,7 @@
     board: '<rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17v3.5"/>',
     lock: '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2"/>',
     pen: '<path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8 18.5z"/><path d="M14.5 6l3 3"/>',
+    clip: '<rect x="5" y="4.5" width="14" height="16.5" rx="2.5"/><path d="M9 4.5V3h6v1.5M8.5 13l2.5 2.5 4.5-5"/>',
     check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
     cal: '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
     box: '<path d="M3.5 8.5l8.5-4.5 8.5 4.5v8L12 21l-8.5-4.5z"/><path d="M3.5 8.5L12 13l8.5-4.5M12 13v8"/>',
@@ -120,7 +121,7 @@
     return '<svg class="qr" viewBox="0 0 21 21">' + out + eye(0, 0) + eye(14, 0) + eye(0, 14) + "</svg>";
   }
 
-  // 장면 다섯: left·right는 카드 HTML, steps는 박자마다 흐를 선(from → to, back이면 노란 빛으로 되돌아옴)과 켤 것
+  // 장면 여섯: left·right는 카드 HTML, steps는 박자마다 흐를 선(from → to, back이면 노란 빛으로 되돌아옴)과 켤 것
   var FLOWS = [
     {
       id: "lkNurse", label: "이어짐 · 보건일지", min: 0.8,
@@ -194,14 +195,28 @@
       ],
       stays: stays(["선생님 이름", "교체 사유"], "학생이 보는 화면이라 쪽지에는 과목과 교실만"),
       notes: "다섯째는 교실 <b>전자칠판</b>. ① 수업 교체가 확정되면 아침 8시 45분 그 반 칠판 귀퉁이에 「오늘 바뀐 수업」 쪽지 ② 고사 시간표와 담임 카드를 저장하면 고사 시간에 「고사 화면」 ③ 분실물 함에 넣으면 점심시간 모든 교실 칠판에 분실물 띠. 교실에 가서 켜거나 붙일 것이 없습니다. 비 오는 날 체육 장소를 고르면 그 반 칠판 쪽지와 담임 넵이 함께 가는 것도 같은 식입니다. 학생이 보는 화면이라 <b>선생님 이름·교체 사유는 싣지 않습니다</b>."
+    },
+    {
+      id: "lkRecord", label: "이어짐 · 생기부 점검", min: 0.8,
+      title: "<b>수정 요청</b>을 적으면, <em>알림도 점검표도 따라옵니다</em>",
+      sub: "메뉴 「생기부 점검」의 <b>「적기」에 한 번</b>. 고칠 선생님께 알림이 가고, 내 2·3차 점검표에 저절로 들어갑니다.",
+      left: src("lk-r-src", "clip", "점검하는 선생님 · 「적기」", "2차 · 3학년 2반 15번 · 교과세특(국어)", "학생은 학년·반·번호로만 적습니다", state("lk-r-st", "고침을 기다리는 중", "「생기부 고침 1건」 도착 · 다시 보고 [확인]")),
+      right: push("lk-r-1", "고칠 선생님", "넵 알림 · 건수만", "생기부 수정 요청 1건", "고쳐 주실 생기부 수정 요청이 1건 있어요.", '<span class="lk-btn" id="lk-r-b"><span class="n">고침</span><span class="y">고침 누름</span></span>') +
+        '<div class="lk-d paper" id="lk-r-2"><div><p class="lk-to" style="margin:0"><span>내 2차 점검표</span><small>볼 때마다 지금 것으로</small></p><b>15번 교과세특(국어): 문장 끝 마침표 빠짐</b><span>내 2차 수정 요청 1건 · 자동으로 들어가요 · 한글 파일로</span></div></div>',
+      steps: [
+        { from: "lk-r-src", to: "lk-r-1", shift: -12, on: ["lk-r-1"] }, { from: "lk-r-src", to: "lk-r-2", on: ["lk-r-2"] },
+        { from: "lk-r-1", to: "lk-r-src", shift: 12, back: true, press: "lk-r-b", on: ["lk-r-st"] }
+      ],
+      stays: stays(["학생 이름", "요청 글", "적은 분 이름"], "알림에는 건수만"),
+      notes: "여섯째는 <b>생기부 점검</b>. 점검하다 고칠 곳을 보면 「적기」에 한 번 적습니다. ① 고칠 선생님께 넵으로 「생기부 수정 요청 1건」이 가고 메뉴 옆에 빨간 숫자가 뜹니다 ② 내가 낼 2·3차 점검표에는 그 요청이 저절로 들어가, 학교 양식 한글 파일로 받아 내면 됩니다 ③ 고칠 선생님이 NEIS에서 고치고 [고침]을 누르면 적은 분께 「생기부 고침 1건」이 돌아오고(노란 빛), 다시 보고 [확인]을 누르면 끝납니다. <b>알림에는 건수만</b> 실리고, 요청 글은 적은 분과 고칠 분만 메뉴 안에서 봅니다. 학생 이름은 어디에도 저장하지 않습니다 — 학년·반·번호로만."
     }
   ];
 
   var SKY = '<svg class="lk-sky abs" viewBox="0 0 400 372">' +
-    '<path class="link" d="M200 182 L72 74"/><path class="link" d="M200 182 L330 66"/><path class="link" d="M200 182 L344 244"/><path class="link" d="M200 182 L200 312"/><path class="link" d="M200 182 L56 240"/>' +
-    '<path class="run r1" pathLength="100" d="M72 74 L200 182"/><path class="run r2" pathLength="100" d="M330 66 L200 182"/><path class="run r3" pathLength="100" d="M200 182 L344 244"/><path class="run r4" pathLength="100" d="M200 182 L200 312"/><path class="run r5" pathLength="100" d="M200 182 L56 240"/>' +
+    '<path class="link" d="M200 182 L72 74"/><path class="link" d="M200 182 L330 66"/><path class="link" d="M200 182 L344 244"/><path class="link" d="M200 182 L200 312"/><path class="link" d="M200 182 L56 240"/><path class="link" d="M200 182 L200 40"/>' +
+    '<path class="run r1" pathLength="100" d="M72 74 L200 182"/><path class="run r2" pathLength="100" d="M330 66 L200 182"/><path class="run r3" pathLength="100" d="M200 182 L344 244"/><path class="run r4" pathLength="100" d="M200 182 L200 312"/><path class="run r5" pathLength="100" d="M200 182 L56 240"/><path class="run r6" pathLength="100" d="M200 40 L200 182"/>' +
     '<g class="lk-hub"><circle cx="200" cy="182" r="52"/><rect x="170" y="152" width="60" height="60" rx="16"/><image href="img/symbol-128.png" x="179" y="161" width="42" height="42"/><text x="200" y="232">AI 교무실</text></g>' +
-    [["health", 72, 74, "보건일지", "보건실"], ["talk", 330, 66, "위노트", "상담실"], ["gate", 344, 244, "수위실", "지각·조퇴·외출"], ["news", 200, 312, "알림장", "학부모·학생"], ["board", 56, 240, "전자칠판", "교실"]].map(function (s) {
+    [["health", 72, 74, "보건일지", "보건실"], ["talk", 330, 66, "위노트", "상담실"], ["gate", 344, 244, "수위실", "지각·조퇴·외출"], ["news", 200, 312, "알림장", "학부모·학생"], ["board", 56, 240, "전자칠판", "교실"], ["clip", 200, 40, "생기부 점검", "수정 요청 · 점검표"]].map(function (s) {
       return '<g class="star"><circle class="halo" cx="' + s[1] + '" cy="' + s[2] + '" r="28"/><circle class="core" cx="' + s[1] + '" cy="' + s[2] + '" r="19"/><svg class="gl" x="' + (s[1] - 11) + '" y="' + (s[2] - 11) + '" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + PATHS[s[0]] + '</svg><text x="' + s[1] + '" y="' + (s[2] + 42) + '">' + s[3] + '</text><text class="sub" x="' + s[1] + '" y="' + (s[2] + 58) + '">' + s[4] + "</text></g>";
     }).join("") + "</svg>";
 
@@ -210,7 +225,8 @@
     ["talk", "위노트", "날짜, 교시, 학번, 교과 선생님의 동의 여부", "학생 이름, 상담 내용, 사유, 위기 정보"],
     ["gate", "수위실 · 확인증", "학년-반-번호, 가린 이름, 종류, 나가고 돌아온 시각", "사유, 온전한 이름"],
     ["news", "알림장", "올린 가정통신문, 공개 체크한 일정, 급식, 분실물, 바뀐 과목", "초안, 선생님 이름, 교체 사유, 분실물 특징 칸"],
-    ["board", "전자칠판", "바뀐 교시의 과목과 교실, 고사 시간표, 분실물 사진", "선생님 이름, 교체 사유"]
+    ["board", "전자칠판", "바뀐 교시의 과목과 교실, 고사 시간표, 분실물 사진", "선생님 이름, 교체 사유"],
+    ["clip", "생기부 점검", "알림에는 건수, 점검표에는 내가 적은 요청(학년·반·번호)", "학생 이름, 알림 속 요청 글과 적은 분 이름"]
   ];
 
   window.LINKED_SCENES = function (D, o) {
@@ -218,7 +234,7 @@
 
     D.add({
       id: "lkIntro", part: o.part, label: "저절로 이어지는 것들", kind: "dark", min: 0.7, isNew: true, trans: "zoom",
-      notes: "AI 교무실의 가장 큰 강점은 기능 하나하나가 아니라 <b>서로 이어져 있다</b>는 점입니다. 보건실의 보건일지, 상담실의 위노트, 수위실, 학부모 알림장, 교실 전자칠판이 AI 교무실 하나로 이어져 있어서, 선생님은 평소 하던 일 한 가지만 하면 됩니다. 알아야 할 분께 <b>필요한 만큼만</b> 전해집니다. 다음 다섯 장면에서 노랑은 선생님이 하는 일, 하늘빛은 저절로 닿는 곳, 점선은 오가지 않는 것입니다. 같은 내용을 따라하기 안내의 「저절로 이어지는 것들」에서 직접 눌러 볼 수 있습니다.",
+      notes: "AI 교무실의 가장 큰 강점은 기능 하나하나가 아니라 <b>서로 이어져 있다</b>는 점입니다. 보건실의 보건일지, 상담실의 위노트, 수위실, 학부모 알림장, 교실 전자칠판, 그리고 생기부 점검이 AI 교무실 하나로 이어져 있어서, 선생님은 평소 하던 일 한 가지만 하면 됩니다. 알아야 할 분께 <b>필요한 만큼만</b> 전해집니다. 다음 여섯 장면에서 노랑은 선생님이 하는 일, 하늘빛은 저절로 닿는 곳, 점선은 오가지 않는 것입니다. 같은 내용을 따라하기 안내의 「저절로 이어지는 것들」에서 직접 눌러 볼 수 있습니다.",
       html: '<h2 class="lk-big"><b>한 번</b> 적으면,<br><em>나머지는 저절로</em></h2>' +
         '<p class="lk-lede" style="margin:0">보건실·상담실·수위실·교실 칠판·학부모 알림장이 <b>AI 교무실 하나로 이어져</b> 있습니다. 알아야 할 분께, <b>필요한 만큼만</b>.</p>' +
         '<p class="lk-leg" style="margin:0"><span class="a"><i></i>선생님이 하는 일</span><span class="g"><i></i>저절로 닿는 곳</span><span class="l"><i></i>오가지 않는 것</span></p>' + SKY,
@@ -307,7 +323,7 @@
 
     D.add({
       id: "lkSum", part: o.part, label: "이어지되, 넘어가지 않습니다", kind: "dark", min: 0.6, isNew: true, trans: "zoom",
-      notes: "정리입니다. 이어 놓을수록 조심할 것은 <b>어디까지 보내느냐</b>입니다. 다섯 길 모두 받는 분이 움직이는 데 필요한 것만 지나가고, 나머지는 적은 자리에 남습니다. 보건일지와 위노트는 보건실·상담실 PC에서 쓰는 별도 프로그램이고, AI 교무실과는 미리 정해 둔 항목만 주고받습니다 — 정하지 않은 항목이 실려 오면 받지 않습니다. 같은 내용을 안내 첫 화면의 <b>「한 번 적으면, 나머지는 저절로」</b>에서 직접 눌러 볼 수 있습니다.",
+      notes: "정리입니다. 이어 놓을수록 조심할 것은 <b>어디까지 보내느냐</b>입니다. 여섯 길 모두 받는 분이 움직이는 데 필요한 것만 지나가고, 나머지는 적은 자리에 남습니다. 보건일지와 위노트는 보건실·상담실 PC에서 쓰는 별도 프로그램이고, AI 교무실과는 미리 정해 둔 항목만 주고받습니다 — 정하지 않은 항목이 실려 오면 받지 않습니다. 같은 내용을 안내 첫 화면의 <b>「한 번 적으면, 나머지는 저절로」</b>에서 직접 눌러 볼 수 있습니다.",
       html: '<h2 class="lk-title">이어지되, <em>넘어가지 않습니다</em></h2><p class="lk-sub" style="margin:0">받는 분이 움직이는 데 필요한 것만 지나가고, 나머지는 적은 자리에 남습니다.</p>' +
         '<div class="lk-table">' + ROWS.map(function (r) { return '<div class="lk-row"><h4>' + ic(r[0]) + r[1] + '</h4><p class="go">' + r[2] + '</p><p class="no">' + r[3] + "</p></div>"; }).join("") + "</div>",
       build: function (el, A) {
