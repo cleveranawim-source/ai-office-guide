@@ -8,6 +8,7 @@
 > (이 저장소의 `intro` 갈래, 베르셀 `ai-office-intro`). 여기 남은 `intro.html`·`tour.html`·`visit.html`·`host.html`은 예전 QR·링크를 새 주소로 넘기는 안내뿐이다.
 
 - 첫 화면: `index.html`
+- 저절로 이어지는 것들 `linked.html`(2026-12-17): 보건일지·위노트·지각·조퇴·외출(수위실)·알림장·전자칠판이 AI 교무실로 이어지는 장면 다섯 — 「선생님이 하는 일 한 가지(노랑) → 저절로 닿는 곳(하늘빛)」을 선으로 잇고 장면마다 「오가지 않는 것」을 적는다. 선은 스크립트가 화면 크기에 맞춰 긋고(`data-wire`), 장면이 보이면 `data-on`(ms) 순서로 한 번 흐른다. `?still=1`은 움직임 없이 다 켠 모습(화면 찍기용). 화면 그림은 HTML로 그린 예시(이름·번호는 지어낸 것), 칠판 둘만 `img/board/exam.jpg`·`lunch.jpg`. 사실은 운영 앱 `docs/features.md`·`docs/contracts/wee-office-v1.md`·`office-share-v1.md`에서. 첫 화면 맨 위 띠(`.linked`)와 따라하기 머리 단추에서 들어간다
 - 교직원: 따라하기 `guide.html` · 연수 발표 `deck.html`(장면 데이터 `scenes.js`)
 - 교직원 짧은 연수(약 35분, 전자칠판·시험 날 담임·분실물 함·넵·PC 설치본·AI 버튼): `mini.html`(장면 데이터 `mini-scenes.js` — 연수 발표와 같은 화면 그림·엔진, 칠판 쪽지 그림 `img/board/tmemo.jpg`, 더보기 메뉴 `img/more-tools.jpg`, 넵 대화 비우기 `img/nep-swipe.jpg`·`img/nep-room-menu.jpg`)
 - 교실 칠판 왼쪽 아래 단추 줄 확대(`board-btns.js` + `img/board/buttons.png`)는 세 발표의 칠판 장면이 함께 쓴다. 칠판 그림(`img/board/*.jpg`)은 칠판 창 프로그램 모드(?app=1)로 찍어 [숨기기]까지 보인다
