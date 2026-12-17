@@ -273,6 +273,30 @@
   .tv .in img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
   .tv-note{left:960px;top:850px;width:860px;text-align:center;font:500 20px var(--body);color:var(--muted)}
 
+  /* 선배식 명단: 엑셀 표(.xl)·설명(.xn)·급식실 태블릿(.mtab) */
+  .xl{left:120px;top:320px;width:940px;border-radius:18px;overflow:hidden;background:#fff;border:1px solid #b9c6d6;box-shadow:0 30px 70px rgba(14,28,48,.16)}
+  .xl .bar{padding:14px 24px;background:#1d7044;color:#fff;font:700 24px var(--body)}
+  .xl table{width:100%;border-collapse:collapse;table-layout:fixed;font:500 28px var(--body);color:var(--ink)}
+  .xl td,.xl th{border:1px solid #d5dde8;padding:12px 18px;text-align:left;font-weight:500;transition:background .4s,box-shadow .4s}
+  .xl th{background:#eef2f7;color:#8796ab;font:500 20px var(--mono);text-align:center;padding:6px}
+  .xl .rn{width:64px;background:#eef2f7;color:#8796ab;font:500 20px var(--mono);text-align:center;padding:6px}
+  .xl .hd td:not(.rn){font-weight:800}
+  .xl.f1 .hd td:not(.rn){background:#fff1cf}
+  .xl.f2 .club{background:#e3edf8}
+  .xl.f3 .chk{background:#fde9e2}
+  .xl .tabs{display:flex;gap:6px;padding:10px 18px;background:#eef2f7;font:600 20px var(--body);color:var(--muted)}
+  .xl .tabs span{padding:5px 18px;border-radius:8px}
+  .xl .tabs .on{background:#fff;color:#1d7044}
+  .xn{left:1110px;top:320px;width:690px;display:grid;gap:16px}
+  .xn li{padding:22px 28px;border-radius:20px;background:var(--surface);border:1.5px solid var(--line);transition:border-color .4s,box-shadow .4s,opacity .4s}
+  .xn li.on{border-color:var(--brand);box-shadow:0 14px 34px rgba(14,28,48,.12)}
+  .xn h4{font:800 31px/1.3 var(--display);letter-spacing:-.02em;color:var(--ink)}
+  .xn p{font:500 25px/1.5 var(--body);color:var(--muted);margin-top:6px}
+  .xn p b{color:var(--ink)}
+  .mtab{left:960px;top:270px;width:860px;height:550px;border-radius:34px;background:#1c2431;padding:16px;box-shadow:0 40px 90px rgba(14,28,48,.35)}
+  .mtab .in{position:relative;width:100%;height:100%;border-radius:20px;overflow:hidden;background:#fff}
+  .mtab .in img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+
   .hk-flowh{left:0;right:0;top:150px;text-align:center;font:900 84px/1.15 var(--display);letter-spacing:-.035em;color:#fff}
   .hk-flowh em{color:var(--glow)}
   .hk-flow{left:150px;top:380px;width:1620px;display:grid;grid-template-columns:1fr 80px 1fr 80px 1fr;align-items:start}
@@ -1928,20 +1952,77 @@
     notes: "따라하기 안내에만 싣는 카드입니다(11~12월에 생긴 기능 — 새 화면 사진을 찍기 전이라 글로만)."
   });
 
+  // ── 선배식 명단: 엑셀 적기 → 올리기(따라하기 카드와 함께) → 급식실 태블릿(앱 seonbaesik-checkin, 화면은 예시 학생) ──
+  var MEAL_ROWS = [["합창부", 2, 1, "김하늘"], ["합창부", 2, 3, "이서연"], ["합창부", 2, 5, "박도윤"], ["합창부", 3, 2, "최가온"], ["합창부", 3, 4, "정다온"]];
+  D.add({
+    id: "mealSheet", part: 8, label: "선배식 명단 · 엑셀 적기", kind: "light", min: 0.8, isNew: true, trans: "whip",
+    notes: "11월 28일부터 선배식 명단은 <b>엑셀을 한 번 올리면 급식실 태블릿까지</b> 갑니다. 더보기 「학생」 묶음의 선배식 명단에서 「양식 내려받기」를 누르면 이 엑셀이 나옵니다. ① <b>첫 줄은 그대로</b> 두세요. 학년·반·이름 제목이 없으면 읽지 않습니다. ② 그 아래에 학생을 한 줄씩. <b>동아리는 비워도 됩니다</b>. ③ <b>반은 꼭 확인</b>해 주세요. 반을 틀리게 적었는데 그 반에 같은 이름의 학생이 있으면 그 학생이 대상이 됩니다. ④ 같은 반에 이름이 같은 학생이 있을 때만 첫 줄에 <b>「번호」</b> 칸을 더합니다. 제목은 꼭 「번호」 두 글자로 적습니다. 화면의 동아리·이름은 예시입니다.",
+    html: '<div class="chiprow"><span class="chip new">NEW</span><span class="chip">선배식 명단</span><span class="chip ghost">선배식 담당 선생님</span></div>' +
+      '<h2 class="title">선배식 명단, <em>엑셀에 한 줄씩</em></h2>' +
+      '<div class="abs xl"><div class="bar">선배식 명단 양식.xlsx</div><table><tr><th class="rn"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr>' +
+      '<tr class="hd"><td class="rn">1</td><td class="club">동아리</td><td>학년</td><td class="chk">반</td><td class="chk">이름</td></tr>' +
+      MEAL_ROWS.map(function (r, i) { return '<tr><td class="rn">' + (i + 2) + '</td><td class="club">' + r[0] + "</td><td>" + r[1] + '</td><td class="chk">' + r[2] + '</td><td class="chk">' + r[3] + "</td></tr>"; }).join("") +
+      '</table><div class="tabs"><span class="on">선배식 명단</span><span>쓰는 법</span></div></div>' +
+      '<ul class="abs xn"><li><h4>첫 줄은 지우지 마세요</h4><p>「학년 · 반 · 이름」 제목이 있어야 읽습니다</p></li>' +
+      "<li><h4>동아리는 비워도 됩니다</h4><p>적으면 태블릿이 동아리 이름도 말해 줍니다</p></li>" +
+      "<li><h4>반과 이름은 한 번 더 확인</h4><p>반이 틀리면 <b>그 반의 같은 이름 학생</b>이 대상이 될 수 있습니다</p></li>" +
+      "<li><h4>같은 반에 이름이 같다면</h4><p>첫 줄에 <b>「번호」</b> 칸을 더하고 번호를 적습니다</p></li></ul>",
+    build: function (el, A) {
+      var x = A.$(".xl"), lis = A.$$(".xn li");
+      function at(i) { return function (A) { [1, 2, 3].forEach(function (k) { x.classList.toggle("f" + k, k === i + 1); }); lis.forEach(function (l, k) { l.classList.toggle("on", k === i); }); A.rise(lis[i], { y: 24 }); }; }
+      return [function (A) {
+        A.wipe(".chiprow > *"); A.kinetic(".title", { delay: 100, each: 26 });
+        A.hide(".xn li");
+        A.go(".xl", [{ opacity: 0, transform: "translateY(50px)" }, { opacity: 1, transform: "none" }], { d: 900, delay: 350, e: E.out });
+      }, at(0), at(1), at(2), at(3)];
+    }
+  });
+
   practice({
-    id: "earlyMeal", deck: false, part: 8, num: null, label: "선배식 명단", min: 0.8, isNew: true,
-    chips: [{ t: "NEW", c: "new" }, { t: "11월 28일부터" }, { t: "선배식 담당 선생님" }], title: "선배식 명단, <em>엑셀 한 번</em>이면 급식실까지",
+    id: "earlyMeal", part: 8, num: null, label: "선배식 명단", min: 0.8, isNew: true,
+    chips: [{ t: "NEW", c: "new" }, { t: "11월 28일부터" }, { t: "선배식 담당 선생님" }], title: "선배식 명단, <br><em>엑셀 한 번</em>이면 급식실까지",
     steps: [
-      { t: '더보기 「학생」 묶음 <span class="k">선배식 명단</span> — 맨 위에 <b>오늘 대상</b>이 동아리별로 몇 명인지 보입니다', s: 0, r: R("meal-list", "today") },
-      { t: '<span class="k">양식 내려받기</span> → 첫 줄(동아리 · 학년 · 반 · 이름)은 그대로 두고 <b>그 아래에 학생을 한 줄씩</b>. 동아리는 비워도 됩니다', s: 0, r: R("meal-list", "tpl") },
-      { t: '<span class="k">엑셀 파일 올리기</span> → <span class="q">「읽은 학생 5명」</span> 미리보기에서 <b>반과 이름을 꼭 확인</b>', s: 1, r: R("meal-preview", "table") },
-      { t: '<b>시작일 · 끝일</b>을 고르면 주말과 쉬는 날은 저절로 빠집니다 — <span class="q">「적용되는 날: 12/21(월)~12/28(월) · 수업일 5일」</span>', s: 2, r: R("meal-period", "dates") },
-      { t: '<span class="k">이 기간에 넣기</span> — 급식실 태블릿이 <b>그날 명단을 저절로</b> 받아 갑니다', s: 2, r: R("meal-period", "save") },
-      { t: '잘못 올렸거나 기간을 바꾸려면 <b>올린 명단</b>에서 <span class="k">지우기</span>(한 번 더 묻고, 그 명단만 기간 전체에서 빠져요) → 다시 올리기', s: 3, r: R("meal-del", "ask") }
+      { t: '더보기 「학생」 묶음 <span class="k">선배식 명단</span> — 맨 위에 <b>오늘 대상</b>', g: '더보기 「학생」 묶음 <span class="k">선배식 명단</span> — 맨 위에 <b>오늘 대상</b>이 동아리별로 몇 명인지 보입니다', s: 0, r: R("meal-list", "today") },
+      { t: '<span class="k">양식 내려받기</span> → 앞 장면처럼 한 줄씩', g: '<span class="k">양식 내려받기</span> → 첫 줄(동아리 · 학년 · 반 · 이름)은 그대로 두고 <b>그 아래에 학생을 한 줄씩</b>. 동아리는 비워도 됩니다', s: 0, r: R("meal-list", "tpl") },
+      { t: '<span class="k">엑셀 파일 올리기</span> → 미리보기에서 <b>반과 이름 확인</b>', g: '<span class="k">엑셀 파일 올리기</span> → <span class="q">「읽은 학생 5명」</span> 미리보기에서 <b>반과 이름을 꼭 확인</b>', s: 1, r: R("meal-preview", "table") },
+      { t: '<b>시작일 · 끝일</b> 고르기 — 주말과 쉬는 날은 저절로 빠져요', g: '<b>시작일 · 끝일</b>을 고르면 주말과 쉬는 날은 저절로 빠집니다 — <span class="q">「적용되는 날: 12/21(월)~12/28(월) · 수업일 5일」</span>', s: 2, r: R("meal-period", "dates") },
+      { t: '<span class="k">이 기간에 넣기</span> → 급식실 태블릿이 <b>그날 명단을 저절로</b>', g: '<span class="k">이 기간에 넣기</span> — 급식실 태블릿이 <b>그날 명단을 저절로</b> 받아 갑니다', s: 2, r: R("meal-period", "save") },
+      { t: '고칠 때는 <span class="k">지우기</span> → 다시 올리기(엑셀은 보관)', g: '잘못 올렸거나 기간을 바꾸려면 <b>올린 명단</b>에서 <span class="k">지우기</span>(한 번 더 묻고, 그 명단만 기간 전체에서 빠져요) → 다시 올리기', s: 3, r: R("meal-del", "ask") }
     ],
-    gnote: { html: "<span><a href=\"meal.html\"><b>발표로 보기(약 6분, 가로 화면) →</b></a><br><b>반을 틀리게 적지 않았는지 꼭 봐 주세요</b> — 그 반에 같은 이름의 학생이 있으면 그 학생이 대상이 됩니다. 그 반에 없는 이름은 급식실 태블릿에 「확인 필요」로 나옵니다. <b>같은 반에 이름이 같은 학생</b>이 있을 때만 첫 줄에 「번호」 칸을 더해 번호를 적습니다. 「고칠 줄」이 나오면 엑셀에서 고쳐 다시 올려야 넣을 수 있어요. 여러 동아리의 기간이 겹쳐도 됩니다 — 명단마다 따로 올리면 그날 것이 합쳐지고(하루 500명까지), 날짜는 7일 전부터 60일 뒤까지 고릅니다. <b>학생 이름은 저장하지 않습니다</b> — 미리보기에서만 보이고, 그래서 기간만 늘릴 수는 없고 지운 뒤 다시 올립니다. 지난 명단은 30일이 지나면 저절로 지워집니다. 동아리를 적으면 태블릿이 학생증을 읽을 때 동아리 이름도 말해 줍니다. 화면의 동아리·이름은 예시입니다.</span>" },
+    note: { html: "<span>학생 이름은 <b>저장하지 않습니다</b>. 그래서 기간만 늘릴 수는 없고, 지운 뒤 다시 올립니다.</span>" },
+    figs: [["img/meal-tab-home.jpg", "급식실 태블릿 · 배식 전: 올린 명단이 「대상 5명」으로 저절로 들어와 있습니다"], ["img/meal-tab-ok.jpg", "입장(초록): 오늘 대상 학생"], ["img/meal-tab-again.jpg", "이미 입장(노랑): 같은 학생증이 다시 찍혔을 때"], ["img/meal-tab-no.jpg", "대상 아님(빨강): 오늘 명단에 없는 학생"]],
+    gnote: { html: "<span><b>반을 틀리게 적지 않았는지 꼭 봐 주세요</b> — 그 반에 같은 이름의 학생이 있으면 그 학생이 대상이 됩니다. 그 반에 없는 이름은 급식실 태블릿에 「확인 필요」로 나옵니다. <b>같은 반에 이름이 같은 학생</b>이 있을 때만 첫 줄에 「번호」 칸을 더해 번호를 적습니다. 「고칠 줄」이 나오면 엑셀에서 고쳐 다시 올려야 넣을 수 있어요. 여러 동아리의 기간이 겹쳐도 됩니다 — 명단마다 따로 올리면 그날 것이 합쳐지고(하루 500명까지), 날짜는 7일 전부터 60일 뒤까지 고릅니다. <b>학생 이름은 저장하지 않습니다</b> — 미리보기에서만 보이고, 그래서 기간만 늘릴 수는 없고 지운 뒤 다시 올립니다. 지난 명단은 30일이 지나면 저절로 지워집니다. 동아리를 적으면 태블릿이 학생증을 읽을 때 동아리 이름도 말해 줍니다. 화면의 동아리·이름은 예시입니다.</span>" },
     screens: [shot("meal-list"), shot("meal-preview"), shot("meal-period"), shot("meal-del")],
-    notes: "따라하기 안내에만 싣는 카드입니다(11월 27~28일에 생긴 기능 — 화면은 2026-12-17 실제 앱 화면을 예시 데이터로 찍음)."
+    notes: "더보기의 「학생」 묶음에서 <b>선배식 명단</b>을 엽니다. 엑셀 파일을 올리면 먼저 <b>미리보기</b>가 나오는데, 이때는 아직 등록 전이니 반과 이름을 확인합니다. 「고칠 줄」이 나오면 엑셀에서 고쳐 다시 올립니다. 시작일과 끝일을 고르면 주말과 쉬는 날은 저절로 빠집니다 — 예시는 12월 21일부터 28일까지인데 주말 이틀과 성탄절이 빠져 <b>수업일 5일</b>입니다. <b>이 기간에 넣기</b>를 누르면 끝이고, 급식실에 따로 보내지 않아도 됩니다. 이름을 저장하지 않기 때문에 바꿀 때는 지우고 다시 올립니다. 그래서 엑셀은 선배식이 끝날 때까지 갖고 계시라고 말씀드립니다. 화면의 동아리·이름은 예시입니다."
+  });
+
+  var MEAL_TAB = [["배식 전", "올린 명단이 <b>저절로</b> 들어와 있어요", "home"], ["입장", "초록 — 오늘 대상. 동아리와 이름을 <b>소리로도</b>", "ok"], ["이미 입장", "노랑 — 같은 학생증이 다시 찍혔을 때", "again"], ["대상 아님", "빨강 — 오늘 명단에 없는 학생", "no"]];
+  D.add({
+    id: "mealTablet", part: 8, label: "선배식 명단 · 급식실 태블릿", kind: "light", min: 0.7, isNew: true, trans: "push",
+    notes: "올린 명단은 급식실 입구 태블릿에서 이렇게 쓰입니다. 태블릿이 <b>그날 명단만</b> 저절로 받아 와서 「대상 5명」으로 보입니다. 배식을 시작하고 학생이 <b>학생증 바코드</b>를 비추면, 오늘 대상이면 <b>초록 「입장」</b>, 같은 학생증이 또 찍히면 <b>노랑 「이미 입장」</b>과 처음 들어온 시각, 명단에 없으면 <b>빨강 「대상 아님」</b>이 뜹니다. 엑셀에 동아리를 적었으면 동아리 이름도 함께 보이고, 음성 안내를 켜 두면 소리로도 말해 줍니다. 반이나 이름이 틀려 그 반에서 찾지 못한 학생은 태블릿에 「확인 필요」로 나오니, 엑셀을 고쳐 다시 올리시면 됩니다. 화면의 학생과 학생증은 모두 예시입니다.",
+    html: '<div class="chiprow"><span class="chip">선배식 명단</span><span class="chip ghost">급식실 입구</span></div><h2 class="title" style="width:860px">급식실 태블릿에는 <em>이렇게</em></h2>' +
+      '<ol class="steps bt">' + MEAL_TAB.map(function (x) { return "<li><span><b>" + x[0] + "</b> · " + x[1] + "</span></li>"; }).join("") + "</ol>" +
+      '<div class="abs mtab"><div class="in">' + MEAL_TAB.map(function (x) { return '<img src="img/meal-tab-' + x[2] + '.jpg" alt="">'; }).join("") + "</div></div>" +
+      '<p class="abs tv-note">화면의 학생·학생증은 예시</p>',
+    build: function (el, A) {
+      var imgs = A.$$(".mtab img"), lis = A.$$(".steps.bt li"), cur = -1;
+      function show(i) {
+        lis.forEach(function (li, k) { li.classList.toggle("on", k === i); li.classList.toggle("done", k < i); });
+        if (cur >= 0) A.go(imgs[cur], [{ opacity: 1 }, { opacity: 0 }], { d: 500, e: E.in });
+        A.go(imgs[i], [{ opacity: 0, transform: "scale(1.04)" }, { opacity: 1, transform: "none" }], { d: 700, e: E.out });
+        A.sfx("pop");
+        cur = i;
+      }
+      var beats = [function (A) {
+        A.wipe(".chiprow > *"); A.kinetic(".title", { delay: 100, each: 26 });
+        A.rise(".steps.bt li", { delay: 400, each: 70, y: 20 });
+        A.go(".mtab", [{ opacity: 0, transform: "translateY(60px) scale(.95)" }, { opacity: 1, transform: "none" }], { d: 1000, delay: 300, e: E.out });
+        A.rise(".tv-note", { delay: 900 });
+        A.later(function () { show(0); }, 700);
+      }];
+      for (var i = 1; i < imgs.length; i++) (function (i) { beats.push(function () { show(i); }); })(i);
+      return beats;
+    }
   });
 
   practice({
