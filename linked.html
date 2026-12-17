@@ -70,6 +70,7 @@ a { color: var(--glow); text-underline-offset: 3px; }
 .sky .star text { fill: #fff; font: 800 15px var(--body); text-anchor: middle; }
 .sky .star text.sub { fill: var(--muted); font: 500 11.5px var(--body); }
 .sky a:hover .halo, .sky a:focus-visible .halo { r: 34px; fill: rgba(143, 208, 255, .24); }
+.sky .link { transition: stroke .3s, stroke-width .3s; } .sky .link.hot { stroke: var(--glow); stroke-width: 2.5; }
 .sky .hub rect { fill: #fff; }
 .sky .hub circle { fill: none; stroke: rgba(143, 208, 255, .35); stroke-width: 1; }
 .sky .hub text { fill: #fff; font: 900 17px var(--body); text-anchor: middle; paint-order: stroke; stroke: var(--night); stroke-width: 6px; stroke-linejoin: round; }
@@ -150,6 +151,16 @@ html.still .again { display: none; }
 .push span { font-size: 14.5px; color: #cddbec; line-height: 1.45; }
 .push .btn { grid-column: 2; justify-self: start; margin-top: 8px; font: 700 14px var(--body); padding: 7px 16px; border-radius: 10px; border: 0; background: var(--glow); color: var(--deep); transition: background .3s, transform .2s; }
 .push .btn span { color: inherit; font-size: inherit; }
+button.btn, button.tap, button.do, .stays button { font-family: var(--body); cursor: pointer; }
+button.do { text-align: left; color: inherit; width: 100%; }
+button.do.small:hover { background: var(--panel-2); }
+button.do.small:active, button.btn:active, button.tap:active { transform: scale(.97); }
+.tapme { position: relative; }
+.tapme:not(.on)::after { content: ""; position: absolute; inset: -5px; border-radius: inherit; border: 2px solid currentColor; opacity: 0; animation: tapme 1.8s var(--out) infinite; pointer-events: none; }
+.push .tapme:not(.on)::after { border-color: var(--glow); border-radius: 14px; } .gate .tapme:not(.on)::after { border-color: #163d73; border-radius: 16px; }
+@keyframes tapme { 0% { opacity: .9; transform: scale(.92); } 100% { opacity: 0; transform: scale(1.18); } }
+.hint { display: block; margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--act); }
+.hint.gone { visibility: hidden; }
 .push .btn .y { display: none; }
 .push .btn.on { background: var(--ok); transform: scale(.97); } .push .btn.on .n { display: none; } .push .btn.on .y { display: inline; }
 
@@ -167,8 +178,15 @@ html.still .again { display: none; }
 
 /* 알림장(학부모 휴대폰) */
 .phone { margin: 10px auto 0; width: min(100%, 300px); background: var(--paper); color: var(--paper-ink); border-radius: 26px; border: 6px solid #1b2c44; padding: 14px 12px 12px; box-shadow: 0 24px 50px rgba(0, 0, 0, .45); }
+.phone.shots { padding: 0; overflow: hidden; display: grid; width: min(100%, 290px); background: #f2f5f9; }
+.phone.shots img { grid-area: 1 / 1; width: 100%; height: auto; display: block; opacity: 0; transition: opacity .45s; }
+.phone.shots img.on { opacity: 1; }
+.tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 12px; }
+.tabs button { font: 600 13.5px var(--body); color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.tabs button.on { color: var(--deep); background: var(--glow); border-color: var(--glow); }
+.dest .tabs + .note { text-align: center; }
 .phone .bar { display: flex; align-items: baseline; justify-content: space-between; padding: 0 4px 8px; border-bottom: 1px solid #dbe3ec; }
-.phone .bar b { font-weight: 800; font-size: 17px; } .phone .bar small { font-size: 12px; color: var(--paper-muted); }
+.phone .bar b { font-weight: 800; font-size: 17px; } .open { display: inline-flex; margin-top: 14px; font-weight: 700; font-size: 14.5px; } .phone .bar small { font-size: 12px; color: var(--paper-muted); }
 .phone li { padding: 9px 4px; border-bottom: 1px solid #e6ecf3; display: grid; gap: 1px; transition: opacity .5s, background .6s; border-radius: 8px; }
 .phone li:last-child { border-bottom: 0; }
 .phone li small { font-size: 12px; font-weight: 700; color: #295c9e; } .phone li span { font-size: 14.5px; font-weight: 600; line-height: 1.4; }
@@ -188,7 +206,12 @@ html.still .again { display: none; }
 .stays { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 14px 16px; border: 1.5px dashed #33506f; border-radius: 16px; color: var(--muted); font-size: 14.5px; }
 .stays .ic { color: var(--dim); }
 .stays b { color: var(--ink); font-weight: 700; margin-right: 4px; }
-.stays span { border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px; color: var(--ink); background: var(--deep); font-weight: 600; }
+.stays button { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px 4px 9px; color: var(--ink); background: var(--deep); font-weight: 600; font-size: 14.5px; }
+.stays button .ic { width: 15px; height: 15px; }
+.stays button:hover { border-color: var(--dim); }
+.stays button.no { animation: nope .5s; border-color: #d98a6a; }
+@keyframes nope { 0%, 100% { transform: none; } 20% { transform: translateX(-7px); } 45% { transform: translateX(6px); } 70% { transform: translateX(-4px); } 88% { transform: translateX(2px); } }
+.stays em.said { color: #f0b39b; font-weight: 600; }
 .stays em { font-style: normal; flex-basis: 100%; }
 @media (min-width: 720px) { .stays em { flex-basis: auto; margin-left: auto; } }
 .more { margin-top: 14px; color: var(--dim); font-size: 14.5px; max-width: 46em; }
@@ -257,11 +280,11 @@ html.still *, html.still *::before { animation: none !important; transition: non
       <path class="link" id="k1" pathLength="100" d="M200 182 L72 74"/><path class="link" id="k2" pathLength="100" d="M200 182 L330 66"/><path class="link" id="k3" pathLength="100" d="M200 182 L344 244"/><path class="link" id="k4" pathLength="100" d="M200 182 L200 312"/><path class="link" id="k5" pathLength="100" d="M200 182 L56 240"/>
       <path class="run r1" pathLength="100" d="M72 74 L200 182"/><path class="run r2" pathLength="100" d="M330 66 L200 182"/><path class="run r3" pathLength="100" d="M200 182 L344 244"/><path class="run r4" pathLength="100" d="M200 182 L200 312"/><path class="run r5" pathLength="100" d="M200 182 L56 240"/>
       <g class="hub"><circle cx="200" cy="182" r="52"/><rect x="170" y="152" width="60" height="60" rx="16"/><image href="img/symbol-128.png" x="179" y="161" width="42" height="42"/><text x="200" y="232">AI 교무실</text></g>
-      <a href="#nurse" class="star"><circle class="halo" cx="72" cy="74" r="28"/><circle class="core" cx="72" cy="74" r="19"/><use href="#i-health" class="ic" x="61" y="63" width="22" height="22"/><text x="72" y="116">보건일지</text><text class="sub" x="72" y="132">보건실</text></a>
-      <a href="#wee" class="star"><circle class="halo" cx="330" cy="66" r="28"/><circle class="core" cx="330" cy="66" r="19"/><use href="#i-talk" class="ic" x="319" y="55" width="22" height="22"/><text x="330" y="108">위노트</text><text class="sub" x="330" y="124">상담실</text></a>
-      <a href="#pass" class="star"><circle class="halo" cx="344" cy="244" r="28"/><circle class="core" cx="344" cy="244" r="19"/><use href="#i-gate" class="ic" x="333" y="233" width="22" height="22"/><text x="344" y="286">수위실</text><text class="sub" x="344" y="302">지각·조퇴·외출</text></a>
-      <a href="#news" class="star"><circle class="halo" cx="200" cy="312" r="28"/><circle class="core" cx="200" cy="312" r="19"/><use href="#i-news" class="ic" x="189" y="301" width="22" height="22"/><text x="200" y="354">알림장</text><text class="sub" x="200" y="370">학부모·학생</text></a>
-      <a href="#screen" class="star"><circle class="halo" cx="56" cy="240" r="28"/><circle class="core" cx="56" cy="240" r="19"/><use href="#i-board" class="ic" x="45" y="229" width="22" height="22"/><text x="56" y="282">전자칠판</text><text class="sub" x="56" y="298">교실</text></a>
+      <a href="#nurse" class="star" data-k="k1"><circle class="halo" cx="72" cy="74" r="28"/><circle class="core" cx="72" cy="74" r="19"/><use href="#i-health" class="ic" x="61" y="63" width="22" height="22"/><text x="72" y="116">보건일지</text><text class="sub" x="72" y="132">보건실</text></a>
+      <a href="#wee" class="star" data-k="k2"><circle class="halo" cx="330" cy="66" r="28"/><circle class="core" cx="330" cy="66" r="19"/><use href="#i-talk" class="ic" x="319" y="55" width="22" height="22"/><text x="330" y="108">위노트</text><text class="sub" x="330" y="124">상담실</text></a>
+      <a href="#pass" class="star" data-k="k3"><circle class="halo" cx="344" cy="244" r="28"/><circle class="core" cx="344" cy="244" r="19"/><use href="#i-gate" class="ic" x="333" y="233" width="22" height="22"/><text x="344" y="286">수위실</text><text class="sub" x="344" y="302">지각·조퇴·외출</text></a>
+      <a href="#news" class="star" data-k="k4"><circle class="halo" cx="200" cy="312" r="28"/><circle class="core" cx="200" cy="312" r="19"/><use href="#i-news" class="ic" x="189" y="301" width="22" height="22"/><text x="200" y="354">알림장</text><text class="sub" x="200" y="370">학부모·학생</text></a>
+      <a href="#screen" class="star" data-k="k5"><circle class="halo" cx="56" cy="240" r="28"/><circle class="core" cx="56" cy="240" r="19"/><use href="#i-board" class="ic" x="45" y="229" width="22" height="22"/><text x="56" y="282">전자칠판</text><text class="sub" x="56" y="298">교실</text></a>
     </svg>
   </div>
 </section>
@@ -279,6 +302,7 @@ html.still *, html.still *::before { animation: none !important; transition: non
       <p class="who"><svg class="ic"><use href="#i-health"/></svg>보건실 · 보건일지</p>
       <p class="entry">2-3-12 입실 <small>10:12 · 2교시 수업 중</small></p>
       <p class="said">보건 선생님이 하는 일은 <b>방문 기록 하나</b>입니다.</p>
+      <div class="state" id="n-state" data-lit><p class="wait"><span class="dots"><i></i><i></i><i></i></span>침상안정 · 선생님 확인 전</p><p class="ok"><svg class="ic"><use href="#i-check"/></svg>침상안정 · 선생님이 확인함</p></div>
     </div>
     <div class="leafs">
       <article class="dest" id="n-d1" data-on="1050">
@@ -292,17 +316,17 @@ html.still *, html.still *::before { animation: none !important; transition: non
       </article>
       <article class="dest" id="n-d3" data-on="1450">
         <h3><svg class="ic"><use href="#i-bell"/></svg>누워서 쉬게 되면<small>담임 · 그 시간 선생님</small></h3>
-        <div class="push"><img src="img/symbol-128.png" alt=""><p class="app"><span>AI 교무실</span><span>지금</span></p><b>[침상안정 확인] 2-3-12</b><span>10:20부터 보건실에서 쉬고 있어요. 눌러서 확인해 주세요.</span><span class="btn on"><span class="y">확인</span></span></div>
-        <p class="note">선생님이 <b>[확인]</b>을 누르면 보건일지에 「확인함」이 돌아갑니다.</p>
+        <div class="push"><img src="img/symbol-128.png" alt=""><p class="app"><span>AI 교무실</span><span>지금</span></p><b>[침상안정 확인] 2-3-12</b><span>10:20부터 보건실에서 쉬고 있어요. 눌러서 확인해 주세요.</span><button type="button" class="btn tapme" data-act data-wires="n-back" data-lights="n-state"><span class="n">확인</span><span class="y">확인함</span></button></div>
+        <p class="note">선생님이 <b>[확인]</b>을 누르면 보건일지에 「확인함」이 돌아갑니다.<span class="hint">위 [확인]을 직접 눌러 보세요</span></p>
       </article>
       <article class="dest" id="n-d4" data-on="1650">
         <h3><svg class="ic"><use href="#i-bell"/></svg>하루가 끝나면<small>담임 · 오후 4시 뒤 한 번</small></h3>
         <div class="push"><img src="img/symbol-128.png" alt=""><p class="app"><span>AI 교무실</span><span>16:05</span></p><b>[보건실 오늘] 2-3 3번 다녀갔어요</b><span>우리 반이 오늘 보건실을 몇 번 찾았는지 한 줄로.</span></div>
       </article>
     </div>
-    <i hidden data-wire data-from="n-src" data-to="n-d1" data-on="250"></i><i hidden data-wire data-from="n-src" data-to="n-d2" data-on="450"></i><i hidden data-wire data-from="n-src" data-to="n-d3" data-on="650"></i><i hidden data-wire data-from="n-src" data-to="n-d4" data-on="850"></i>
+    <i hidden data-wire data-from="n-src" data-to="n-d1" data-on="250"></i><i hidden data-wire data-from="n-src" data-to="n-d2" data-on="450"></i><i hidden data-wire data-from="n-src" data-to="n-d3" data-on="650"></i><i hidden data-wire data-from="n-src" data-to="n-d4" data-on="850"></i><i hidden data-wire id="n-back" data-from="n-d3" data-to="n-src" data-shift="9" data-back data-manual></i>
   </div>
-  <p class="stays"><svg class="ic"><use href="#i-lock"/></svg><b>오가지 않는 것</b><span>학생 이름</span><span>증상</span><span>처치 내용</span><em>보건일지 안에만 남습니다. 알림에는 학년-반-번호뿐입니다.</em></p>
+  <p class="stays"><svg class="ic"><use href="#i-lock"/></svg><b>오가지 않는 것</b><button type="button" data-stay><svg class="ic"><use href="#i-lock"/></svg>학생 이름</button><button type="button" data-stay><svg class="ic"><use href="#i-lock"/></svg>증상</button><button type="button" data-stay><svg class="ic"><use href="#i-lock"/></svg>처치 내용</button><em>보건일지 안에만 남습니다. 알림에는 학년-반-번호뿐입니다.</em></p>
   <p class="more">거꾸로도 이어집니다. 보건일지가 「이 반 담임이 누구인지, 지금 무슨 수업인지」를 AI 교무실에 물어 화면에 보여 줍니다.</p>
 </section>
 
@@ -316,7 +340,7 @@ html.still *, html.still *::before { animation: none !important; transition: non
     <div class="do hub" id="w-src" data-hub data-on="0">
       <p class="who"><svg class="ic"><use href="#i-talk"/></svg>상담실 · 위노트</p>
       <p class="entry">3월 8일(월) 3교시 · 20307 <small>날짜 · 교시 · 학번만 고릅니다</small></p>
-      <div class="state" data-on="3500">
+      <div class="state" id="w-state" data-lit>
         <p class="wait"><span class="dots"><i></i><i></i><i></i></span>동의를 기다리는 중</p>
         <p class="ok"><svg class="ic"><use href="#i-check"/></svg>박수학 선생님 동의 · 상담 진행</p>
       </div>
@@ -324,8 +348,8 @@ html.still *, html.still *::before { animation: none !important; transition: non
     <div class="leafs">
       <article class="dest" id="w-d1" data-on="1050">
         <h3><svg class="ic"><use href="#i-bell"/></svg>그 교시 교과 선생님<small>먼저 · 동의 요청</small></h3>
-        <div class="push"><img src="img/symbol-128.png" alt=""><p class="app"><span>AI 교무실</span><span>지금</span></p><b>상담 동의 요청</b><span>3월 8일(월) 3교시 20307 학생 상담에 동의해 주세요</span><span class="btn" data-on="2300"><span class="n">동의</span><span class="y">동의함</span></span></div>
-        <p class="note">단추는 <b>[동의]</b> 하나입니다. 누르면 상담 선생님께 바로 돌아갑니다.</p>
+        <div class="push"><img src="img/symbol-128.png" alt=""><p class="app"><span>AI 교무실</span><span>지금</span></p><b>상담 동의 요청</b><span>3월 8일(월) 3교시 20307 학생 상담에 동의해 주세요</span><button type="button" class="btn tapme" data-act data-wires="w-back" data-lights="w-state"><span class="n">동의</span><span class="y">동의함</span></button></div>
+        <p class="note">단추는 <b>[동의]</b> 하나입니다. 누르면 상담 선생님께 바로 돌아갑니다.<span class="hint">교과 선생님이 되어 [동의]를 눌러 보세요</span></p>
       </article>
       <article class="dest" id="w-d2" data-on="1250">
         <h3><svg class="ic"><use href="#i-bell"/></svg>담임 선생님<small>안내</small></h3>
@@ -333,9 +357,9 @@ html.still *, html.still *::before { animation: none !important; transition: non
       </article>
     </div>
     <i hidden data-wire data-from="w-src" data-to="w-d1" data-on="250" data-shift="-9"></i><i hidden data-wire data-from="w-src" data-to="w-d2" data-on="450"></i>
-    <i hidden data-wire data-from="w-d1" data-to="w-src" data-on="2700" data-shift="9" data-back></i>
+    <i hidden data-wire id="w-back" data-from="w-d1" data-to="w-src" data-shift="9" data-back data-manual></i>
   </div>
-  <p class="stays"><svg class="ic"><use href="#i-lock"/></svg><b>오가지 않는 것</b><span>학생 이름</span><span>상담 내용</span><span>사유</span><span>위기 정보</span><em>상담실 PC 안에만 남습니다. 알림에는 날짜·교시·학번뿐입니다.</em></p>
+  <p class="stays"><svg class="ic"><use href="#i-lock"/></svg><b>오가지 않는 것</b><button type="button" data-stay><svg class="ic"><use href="#i-lock"/></svg>학생 이름</button><button type="button" data-stay><svg class="ic"><use href="#i-lock"/></svg>상담 내용</button><button type="button" data-stay><svg class="ic"><use href="#i-lock"/></svg>사유</button><button type="button" data-stay><svg class="ic"><use href="#i-lock"/></svg>위기 정보</button><em>상담실 PC 안에만 남습니다. 알림에는 날짜·교시·학번뿐입니다.</em></p>
   <p class="more">그 사이 수업 교체가 생겨 다른 선생님이 그 시간을 맡게 되면, 그날 아침 새로 맡은 선생님께 동의 요청이 다시 갑니다. 상담이 취소되면 받았던 분 모두에게 「상담 취소」가 갑니다.</p>
 </section>
 
@@ -350,6 +374,7 @@ html.still *, html.still *::before { animation: none !important; transition: non
       <p class="who"><svg class="ic"><use href="#i-pen"/></svg>담임 선생님 · 지각·조퇴·외출</p>
       <p class="entry">2-3 7번 김하늘 · 조퇴 <small>오늘 13:20에 나감</small></p>
       <p class="said">적는 것은 <b>반·번호·종류·시각·사유</b>. 한 번이면 됩니다.</p>
+      <div class="state" id="p-state" data-lit><p class="wait"><span class="dots"><i></i><i></i><i></i></span>아직 교문을 나가지 않음</p><p class="ok"><svg class="ic"><use href="#i-check"/></svg>13:21 나감 · 수위실에서 찍음</p></div>
     </div>
     <div class="leafs">
       <article class="dest" id="p-d1" data-on="1050">
@@ -363,80 +388,74 @@ html.still *, html.still *::before { animation: none !important; transition: non
       </article>
       <article class="dest" id="p-d3" data-on="1450">
         <h3><svg class="ic"><use href="#i-gate"/></svg>수위실<small>오늘 명단 · 로그인 없이</small></h3>
-        <div class="gate"><div><b>13:20 조퇴</b><p>2-3 7번 김*늘</p></div><span class="tap" data-on="2600"><span class="n">나감</span><span class="y">13:21 나감</span></span></div>
-        <p class="note">수위실에서 큰 단추를 누르면 나간 시각이 담임 화면에도 찍힙니다.</p>
+        <div class="gate"><div><b>13:20 조퇴</b><p>2-3 7번 김*늘</p></div><button type="button" class="tap tapme" data-act data-wires="p-back" data-lights="p-state"><span class="n">나감</span><span class="y">13:21 나감</span></button></div>
+        <p class="note">수위실에서 큰 단추를 누르면 나간 시각이 담임 화면에도 찍힙니다.<span class="hint">수위실이 되어 [나감]을 눌러 보세요</span></p>
       </article>
     </div>
-    <i hidden data-wire data-from="p-src" data-to="p-d1" data-on="250"></i><i hidden data-wire data-from="p-src" data-to="p-d2" data-on="450"></i><i hidden data-wire data-from="p-src" data-to="p-d3" data-on="650"></i>
+    <i hidden data-wire data-from="p-src" data-to="p-d1" data-on="250"></i><i hidden data-wire data-from="p-src" data-to="p-d2" data-on="450"></i><i hidden data-wire data-from="p-src" data-to="p-d3" data-on="650"></i><i hidden data-wire id="p-back" data-from="p-d3" data-to="p-src" data-shift="9" data-back data-manual></i>
   </div>
-  <p class="stays"><svg class="ic"><use href="#i-lock"/></svg><b>오가지 않는 것</b><span>사유</span><em>담임 화면에만 보입니다. 수위실·확인증의 이름은 「김*늘」처럼 가려집니다.</em></p>
+  <p class="stays"><svg class="ic"><use href="#i-lock"/></svg><b>오가지 않는 것</b><button type="button" data-stay><svg class="ic"><use href="#i-lock"/></svg>사유</button><em>담임 화면에만 보입니다. 수위실·확인증의 이름은 「김*늘」처럼 가려집니다.</em></p>
   <p class="more">외출한 학생이 돌아올 시각이 지나도 「돌아옴」이 없으면 담임 선생님께 알려 줍니다. 공식 출결은 지금처럼 나이스에 적습니다. <a href="guide.html#passes">따라 해 보기 →</a></p>
 </section>
 
 <!-- 4. 알림장 -->
 <section class="scene" id="news">
   <h2>하던 일을 하면,<br><em>학부모 알림장이 채워집니다</em></h2>
-  <p class="lede">학부모용 알림장을 따로 쓰는 분은 없습니다. 선생님들이 AI 교무실에서 하던 일 가운데 <b>공개해도 되는 것만</b> 골라 로그인 없는 알림장으로 나갑니다.</p>
+  <p class="lede">학부모용 알림장(<a href="https://mjms-news.vercel.app" target="_blank" rel="noopener">mjms-news.vercel.app</a>)을 따로 쓰는 분은 없습니다. 선생님들이 AI 교무실에서 하던 일 가운데 <b>공개해도 되는 것만</b> 골라 로그인 없는 알림장으로 나갑니다. 왼쪽 일을 하나씩 눌러 보세요.</p>
   <button class="again" type="button"><svg class="ic"><use href="#i-again"/></svg>다시 보기</button>
   <div class="board">
     <svg class="wires" aria-hidden="true"></svg>
     <div class="leafs in">
-      <div class="do small" id="s-1" data-on="0"><svg class="ic"><use href="#i-letter"/></svg><b>가정통신문 「올리기」</b><small>학교 홈페이지 글을 읽어 온 초안을 담당 선생님이 확인</small></div>
-      <div class="do small" id="s-2" data-on="300"><svg class="ic"><use href="#i-cal"/></svg><b>학사일정에 「알림장에 공개」 체크</b><small>체크한 일정만 나갑니다</small></div>
-      <div class="do small" id="s-3" data-on="600"><svg class="ic"><use href="#i-box"/></svg><b>분실물 함에 넣기</b><small>사진 한 장과 주운 곳</small></div>
-      <div class="do small" id="s-4" data-on="900"><svg class="ic"><use href="#i-swap"/></svg><b>수업 교체 확정</b><small>두 선생님이 수락을 마치면</small></div>
+      <button type="button" class="do small" id="s-1" data-act data-wires="sw-1" data-shot="letter" data-on="0"><svg class="ic"><use href="#i-letter"/></svg><b>가정통신문 「올리기」</b><small>학교 홈페이지 글을 읽어 온 초안을 담당 선생님이 확인</small></button>
+      <button type="button" class="do small" id="s-2" data-act data-wires="sw-2" data-shot="cal" data-on="300"><svg class="ic"><use href="#i-cal"/></svg><b>학사일정에 「알림장에 공개」 체크</b><small>체크한 일정만 나갑니다</small></button>
+      <button type="button" class="do small" id="s-3" data-act data-wires="sw-3" data-shot="lost" data-on="600"><svg class="ic"><use href="#i-box"/></svg><b>분실물 함에 넣기</b><small>사진 한 장과 주운 곳</small></button>
+      <button type="button" class="do small" id="s-4" data-act data-wires="sw-4" data-shot="tt" data-on="900"><svg class="ic"><use href="#i-swap"/></svg><b>수업 교체 확정</b><small>두 선생님이 수락을 마치면</small></button>
     </div>
     <article class="dest hub end" id="s-phone" data-hub data-on="950">
       <h3><svg class="ic"><use href="#i-news"/></svg>학부모·학생 알림장<small>로그인 없이</small></h3>
-      <div class="phone">
-        <p class="bar"><b>명지중 알림장</b><small>오늘</small></p>
-        <ul>
-          <li data-dim data-on="1000"><small>가정통신문</small><span>겨울방학 생활 안내</span></li>
-          <li data-dim data-on="1300"><small>이번 주 일정</small><span>12월 31일(목) 종업식</span></li>
-          <li data-dim data-on="1600"><small>분실물 · 보관 중</small><span>파란 우산</span><i>1층 본 교무실에서 찾아가요</i></li>
-          <li data-dim data-on="1900"><small>2학년 3반 시간표</small><span>3교시 과학 → 국어</span><i>바뀐 과목만 보입니다</i></li>
-          <li><small>오늘 급식</small><span>나이스에서 저절로</span></li>
-        </ul>
-      </div>
+      <div class="phone shots" id="s-shots"><img data-shot="today" class="on" src="img/news/today.jpg" alt="실제 알림장 첫 화면 — 오늘 수업, 급식, 다가오는 일정, 새 가정통신문" width="824" height="1728" loading="lazy"><img data-shot="letter" src="img/news/letter.jpg" alt="실제 알림장의 가정통신문 목록" width="824" height="1728" loading="lazy"><img data-shot="cal" src="img/news/cal.jpg" alt="실제 알림장의 학사일정 달력" width="824" height="1728" loading="lazy"><img data-shot="lost" src="img/news/lost.jpg" alt="실제 알림장의 분실물함 — 보관 중인 물건 사진" width="824" height="1728" loading="lazy"><img data-shot="tt" src="img/news/tt.jpg" alt="실제 알림장의 2학년 3반 시간표 — 바뀐 수업은 굵은 남색" width="824" height="1728" loading="lazy"></div>
+      <p class="tabs" role="group" aria-label="알림장 화면 고르기"><button type="button" data-tab="today" class="on">오늘</button><button type="button" data-tab="letter">가정통신문</button><button type="button" data-tab="cal">일정</button><button type="button" data-tab="lost">분실물</button><button type="button" data-tab="tt">시간표</button></p>
+      <p class="note">2026년 12월 17일에 찍은 <b>실제 알림장 화면</b>입니다.</p>
+      <a class="open" href="https://mjms-news.vercel.app" target="_blank" rel="noopener">실제 알림장 열어 보기 ↗</a>
     </article>
-    <i hidden data-wire data-from="s-1" data-to="s-phone" data-on="100"></i><i hidden data-wire data-from="s-2" data-to="s-phone" data-on="400"></i><i hidden data-wire data-from="s-3" data-to="s-phone" data-on="700"></i><i hidden data-wire data-from="s-4" data-to="s-phone" data-on="1000"></i>
+    <i hidden data-wire id="sw-1" data-from="s-1" data-to="s-phone" data-on="100"></i><i hidden data-wire id="sw-2" data-from="s-2" data-to="s-phone" data-on="400"></i><i hidden data-wire id="sw-3" data-from="s-3" data-to="s-phone" data-on="700"></i><i hidden data-wire id="sw-4" data-from="s-4" data-to="s-phone" data-on="1000"></i>
   </div>
-  <p class="stays"><svg class="ic"><use href="#i-lock"/></svg><b>오가지 않는 것</b><span>올리기 전 초안</span><span>선생님 이름</span><span>교체 사유</span><span>분실물 특징 칸</span><em>특징 칸은 주인을 확인할 때 쓰려고 교직원만 봅니다.</em></p>
+  <p class="stays"><svg class="ic"><use href="#i-lock"/></svg><b>오가지 않는 것</b><button type="button" data-stay><svg class="ic"><use href="#i-lock"/></svg>올리기 전 초안</button><button type="button" data-stay><svg class="ic"><use href="#i-lock"/></svg>선생님 이름</button><button type="button" data-stay><svg class="ic"><use href="#i-lock"/></svg>교체 사유</button><button type="button" data-stay><svg class="ic"><use href="#i-lock"/></svg>분실물 특징 칸</button><em>특징 칸은 주인을 확인할 때 쓰려고 교직원만 봅니다.</em></p>
 </section>
 
 <!-- 5. 전자칠판 -->
 <section class="scene" id="screen">
   <h2>정해 두면,<br><em>교실 전자칠판이 스스로 바뀝니다</em></h2>
-  <p class="lede">칠판에 직접 보내는 안내도 있지만, 대부분은 <b>다른 일을 하면 따라옵니다</b>. 교실에 가서 켜거나 붙일 것이 없습니다.</p>
+  <p class="lede">칠판에 직접 보내는 안내도 있지만, 대부분은 <b>다른 일을 하면 따라옵니다</b>. 교실에 가서 켜거나 붙일 것이 없습니다. 왼쪽 일을 하나씩 눌러 보세요.</p>
   <button class="again" type="button"><svg class="ic"><use href="#i-again"/></svg>다시 보기</button>
   <div class="board rows">
     <svg class="wires" aria-hidden="true"></svg>
     <div class="pairs">
       <div class="pair">
-        <div class="do small" id="b-1" data-on="0"><svg class="ic"><use href="#i-swap"/></svg><b>수업 교체 확정</b><small>신청하고 수락한 것이 전부</small></div>
+        <button type="button" class="do small" id="b-1" data-act data-wires="bw-1" data-lights="b-d1" data-on="0"><svg class="ic"><use href="#i-swap"/></svg><b>수업 교체 확정</b><small>신청하고 수락한 것이 전부</small></button>
         <article class="dest" id="b-d1" data-on="1050">
           <h3><svg class="ic"><use href="#i-board"/></svg>아침 8시 45분, 그 반 칠판<small>귀퉁이 쪽지</small></h3>
           <div class="screen"><p class="clock"><small>2학년 3반</small><b>8:45</b></p><p class="memo"><small>오늘 바뀐 수업</small><b>3교시 과학→국어<br>(2학년 3반 교실)</b></p></div>
         </article>
       </div>
       <div class="pair">
-        <div class="do small" id="b-2" data-on="300"><svg class="ic"><use href="#i-cal"/></svg><b>고사 시간표 · 담임 카드 저장</b><small>결시·별도 고사실은 담임이 휴대폰에서</small></div>
+        <button type="button" class="do small" id="b-2" data-act data-wires="bw-2" data-lights="b-d2" data-on="300"><svg class="ic"><use href="#i-cal"/></svg><b>고사 시간표 · 담임 카드 저장</b><small>결시·별도 고사실은 담임이 휴대폰에서</small></button>
         <article class="dest" id="b-d2" data-on="1350">
           <h3><svg class="ic"><use href="#i-board"/></svg>고사 시간, 그 교실 칠판<small>「고사 화면」 · 2초 안쪽</small></h3>
           <div class="screen"><img src="img/board/exam.jpg" alt="교실 칠판의 고사 화면 — 교시별 과목과 코드, 응시 현황(예시 화면)" loading="lazy" width="1600" height="900"></div>
         </article>
       </div>
       <div class="pair">
-        <div class="do small" id="b-3" data-on="600"><svg class="ic"><use href="#i-box"/></svg><b>분실물 함에 넣기</b><small>알림장에 나간 그 사진 그대로</small></div>
+        <button type="button" class="do small" id="b-3" data-act data-wires="bw-3" data-lights="b-d3" data-on="600"><svg class="ic"><use href="#i-box"/></svg><b>분실물 함에 넣기</b><small>알림장에 나간 그 사진 그대로</small></button>
         <article class="dest" id="b-d3" data-on="1650">
           <h3><svg class="ic"><use href="#i-board"/></svg>점심시간, 모든 교실 칠판<small>분실물 띠</small></h3>
           <div class="screen"><img src="img/board/lunch.jpg" alt="교실 칠판 아래쪽에 보관 중인 분실물 사진이 줄지어 지나가는 화면(예시 화면)" loading="lazy" width="1600" height="900"></div>
         </article>
       </div>
     </div>
-    <i hidden data-wire data-from="b-1" data-to="b-d1" data-on="250"></i><i hidden data-wire data-from="b-2" data-to="b-d2" data-on="550"></i><i hidden data-wire data-from="b-3" data-to="b-d3" data-on="850"></i>
+    <i hidden data-wire id="bw-1" data-from="b-1" data-to="b-d1" data-on="250"></i><i hidden data-wire id="bw-2" data-from="b-2" data-to="b-d2" data-on="550"></i><i hidden data-wire id="bw-3" data-from="b-3" data-to="b-d3" data-on="850"></i>
   </div>
-  <p class="stays"><svg class="ic"><use href="#i-lock"/></svg><b>오가지 않는 것</b><span>선생님 이름</span><span>교체 사유</span><em>학생이 보는 화면이라 쪽지에는 과목과 교실만 적힙니다.</em></p>
+  <p class="stays"><svg class="ic"><use href="#i-lock"/></svg><b>오가지 않는 것</b><button type="button" data-stay><svg class="ic"><use href="#i-lock"/></svg>선생님 이름</button><button type="button" data-stay><svg class="ic"><use href="#i-lock"/></svg>교체 사유</button><em>학생이 보는 화면이라 쪽지에는 과목과 교실만 적힙니다.</em></p>
   <p class="more">비 오는 날 체육 선생님이 수업 장소를 고르면 그 반 칠판 쪽지와 담임 선생님 넵이 함께 갑니다. AI 해죠에게 「2학년 전체 칠판에 내일 8시 20분에 띄워 줘」라고 말해도 됩니다. <a href="guide.html#p13">칠판에 직접 보내기 →</a></p>
 </section>
 
@@ -448,7 +467,7 @@ html.still *, html.still *::before { animation: none !important; transition: non
     <div class="row"><h3><svg class="ic"><use href="#i-health"/></svg>보건일지</h3><p class="go">학년-반-번호, 들어온·나간 시각, 침상안정 여부</p><p class="no">학생 이름, 증상, 처치 내용</p></div>
     <div class="row"><h3><svg class="ic"><use href="#i-talk"/></svg>위노트</h3><p class="go">날짜, 교시, 학번, 교과 선생님의 동의 여부</p><p class="no">학생 이름, 상담 내용, 사유, 위기 정보</p></div>
     <div class="row"><h3><svg class="ic"><use href="#i-gate"/></svg>수위실 · 확인증</h3><p class="go">학년-반-번호, 가린 이름, 종류, 나가고 돌아온 시각</p><p class="no">사유, 온전한 이름</p></div>
-    <div class="row"><h3><svg class="ic"><use href="#i-news"/></svg>알림장</h3><p class="go">올린 가정통신문, 공개 체크한 일정, 급식, 보관 중인 분실물, 학급 시간표의 바뀐 과목</p><p class="no">초안, 선생님 이름, 교체 사유, 분실물 특징 칸</p></div>
+    <div class="row"><h3><svg class="ic"><use href="#i-news"/></svg><a href="https://mjms-news.vercel.app" target="_blank" rel="noopener" style="color:inherit">알림장 ↗</a></h3><p class="go">올린 가정통신문, 공개 체크한 일정, 급식, 보관 중인 분실물, 학급 시간표의 바뀐 과목</p><p class="no">초안, 선생님 이름, 교체 사유, 분실물 특징 칸</p></div>
     <div class="row"><h3><svg class="ic"><use href="#i-board"/></svg>전자칠판</h3><p class="go">바뀐 교시의 과목과 교실, 고사 시간표, 분실물 사진과 보관 장소</p><p class="no">선생님 이름, 교체 사유</p></div>
   </div>
   <p class="more">보건일지와 위노트는 보건실·상담실 PC에서 쓰는 별도 프로그램입니다. AI 교무실과는 미리 정해 둔 항목만 주고받고, 정하지 않은 항목이 실려 오면 받지 않습니다.</p>
@@ -488,9 +507,35 @@ html.still *, html.still *::before { animation: none !important; transition: non
       base.setAttribute("class", "base"); pulse.setAttribute("class", "pulse" + (w.hasAttribute("data-back") ? " back" : ""));
       pulse.setAttribute("pathLength", "100");
       svg.appendChild(base); svg.appendChild(pulse);
-      return { a: document.getElementById(w.getAttribute("data-from")), b: document.getElementById(w.getAttribute("data-to")), at: +w.getAttribute("data-on") || 0, shift: +w.getAttribute("data-shift") || 0, base: base, pulse: pulse };
+      return { id: w.id, manual: w.hasAttribute("data-manual"), a: document.getElementById(w.getAttribute("data-from")), b: document.getElementById(w.getAttribute("data-to")), at: +w.getAttribute("data-on") || 0, shift: +w.getAttribute("data-shift") || 0, base: base, pulse: pulse };
     });
     var steps = Array.prototype.map.call(scene.querySelectorAll("[data-on]:not([data-wire])"), function (el) { return { el: el, at: +el.getAttribute("data-on") || 0 }; });
+    // 손으로 누르는 것: [data-act]를 누르면 data-wires의 선에 빛이 흐르고 data-lights가 켜진다
+    var acts = Array.prototype.slice.call(scene.querySelectorAll("[data-act]"));
+    var lits = Array.prototype.slice.call(scene.querySelectorAll("[data-lit]"));
+    function ids(el, k) { return (el.getAttribute(k) || "").split(",").filter(Boolean); }
+    function fire(w) { w.pulse.classList.remove("on"); void w.pulse.getBoundingClientRect(); w.pulse.classList.add("on"); w.base.classList.add("on"); }
+    // 알림장 휴대폰: 실제 화면 다섯 장 가운데 하나를 보인다
+    var shots = scene.querySelector(".shots");
+    function show(k) {
+      if (!shots) return;
+      Array.prototype.forEach.call(shots.children, function (im) { im.classList.toggle("on", im.getAttribute("data-shot") === k); });
+      Array.prototype.forEach.call(scene.querySelectorAll("[data-tab]"), function (t) { t.classList.toggle("on", t.getAttribute("data-tab") === k); });
+    }
+    Array.prototype.forEach.call(scene.querySelectorAll("[data-tab]"), function (t) { t.addEventListener("click", function () { show(t.getAttribute("data-tab")); }); });
+    acts.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var hint = (btn.closest(".dest") || scene).querySelector(".hint"); if (hint) hint.classList.add("gone");
+        btn.classList.remove("on"); void btn.offsetWidth; btn.classList.add("on");
+        wires.forEach(function (w) { if (ids(btn, "data-wires").indexOf(w.id) >= 0) fire(w); });
+        if (btn.hasAttribute("data-shot")) timers.push(setTimeout(function () { show(btn.getAttribute("data-shot")); }, still ? 0 : 820));
+        ids(btn, "data-lights").forEach(function (id) {
+          var t = document.getElementById(id); if (!t) return;
+          t.classList.remove("on"); void t.offsetWidth;
+          timers.push(setTimeout(function () { t.classList.add("on"); }, still ? 0 : 820));
+        });
+      });
+    });
     var timers = [];
 
     function box(el, o) { var r = el.getBoundingClientRect(); return { left: r.left - o.left, right: r.right - o.left, top: r.top - o.top, bottom: r.bottom - o.top, cy: (r.top + r.bottom) / 2 - o.top }; }
@@ -524,18 +569,38 @@ html.still *, html.still *::before { animation: none !important; transition: non
     }
     function all(on) {
       steps.forEach(function (s) { s.el.classList.toggle("on", on); });
+      acts.concat(lits).forEach(function (el) { if (!el.hasAttribute("data-on")) el.classList.toggle("on", on); });
+      Array.prototype.forEach.call(scene.querySelectorAll(".hint"), function (h) { h.classList.toggle("gone", on); });
       wires.forEach(function (w) { w.base.classList.toggle("on", on); w.pulse.classList.remove("on"); });
     }
     function play() {
       timers.forEach(clearTimeout); timers = [];
-      all(false); board.classList.add("armed");
+      all(false); board.classList.add("armed"); show("today");
       void board.offsetWidth;
       steps.forEach(function (s) { timers.push(setTimeout(function () { s.el.classList.add("on"); }, s.at)); });
-      wires.forEach(function (w) { timers.push(setTimeout(function () { w.pulse.classList.add("on"); w.base.classList.add("on"); }, w.at)); });
+      wires.forEach(function (w) { if (!w.manual) timers.push(setTimeout(function () { w.pulse.classList.add("on"); w.base.classList.add("on"); }, w.at)); });
     }
     scene.querySelector(".again").addEventListener("click", play);
     if (still) all(true); else board.classList.add("armed");
     return { scene: scene, board: board, draw: draw, play: play };
+  });
+
+  // 오가지 않는 것: 눌러도 넘어가지 않는다
+  Array.prototype.forEach.call(document.querySelectorAll(".stays"), function (box) {
+    var em = box.querySelector("em"), orig = em.textContent, t;
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-stay]"); if (!b) return;
+      b.classList.remove("no"); void b.offsetWidth; b.classList.add("no");
+      em.textContent = "「" + b.textContent.trim() + "」 — 여기서 넘어가지 않습니다."; em.classList.add("said");
+      clearTimeout(t); t = setTimeout(function () { em.textContent = orig; em.classList.remove("said"); b.classList.remove("no"); }, 2600);
+    });
+  });
+  // 별에 손을 올리면 그 선이 밝아진다
+  Array.prototype.forEach.call(document.querySelectorAll(".sky a[data-k]"), function (a) {
+    var k = document.getElementById(a.getAttribute("data-k"));
+    function hot(on) { return function () { k.classList.toggle("hot", on); }; }
+    a.addEventListener("pointerenter", hot(true)); a.addEventListener("pointerleave", hot(false));
+    a.addEventListener("focus", hot(true)); a.addEventListener("blur", hot(false));
   });
 
   function drawAll() { scenes.forEach(function (s) { s.draw(); }); }
