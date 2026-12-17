@@ -564,8 +564,39 @@
     [`<b>확인증</b>: 학생·부모가 보는 한 장 — 가린 이름·시각·담임 확인`, `<b>The pass</b>: one page for student and parents — masked name, time, teacher's confirmation`],
     [`그 시간 <b>교과 선생님</b>께는 알림 — 사유 없이, 그날 실제 시간표로`, `That period's <b>subject teacher</b> gets an alert — no reason, found from that day's real timetable`],
     [`<span><b>나이스 출결을 대신하지 않습니다</b> · 사유는 담임과 관리자만 · 45일 뒤 지움</span>`, `<span><b>It doesn't replace official attendance records</b> · reasons: homeroom teacher and admins only · deleted after 45 days</span>`],
-    [`11월 말에 새로 넣은 기능입니다. 그 전에는 종이 외출증·조퇴증과 전화뿐이었습니다. 담임 선생님이 반·번호·이름·종류·시각을 한 번 적으면 세 곳이 같은 사실을 봅니다 — <b>수위실</b>은 로그인 없이 여는 오늘 명단에서 「나감」·「돌아옴」을 누르고, <b>학생과 부모</b>는 확인증(QR이나 주소)을 받고, <b>그 시간 교과 선생님</b>은 알림을 받습니다. 로그인 없이 열리는 화면에는 이름을 「홍*동」처럼 가리고 사유는 싣지 않습니다. 나이스 출결을 대신하지 않고(공식 기록은 나이스) 45일 뒤 지웁니다. 같은 때에 카카오톡 봇으로 받던 결석 접수·체험학습 신청은 걷어냈습니다 — 담임 선생님들이 쓰지 않았고, 학교에서 실제로 필요한 것은 이쪽이었습니다. <b>넣는 것만큼 빼는 것도 합니다.</b> 급식실 태블릿이 읽는 선배식 명단도 같은 달에 넣었습니다.`,
-     `New at the end of November. Before, there were only paper slips and phone calls. The homeroom teacher enters class, number, name, type and time once, and three places see the same fact — <b>the gate office</b> taps “Left” and “Back” on today's list, opened without logging in; <b>the student and parents</b> get a pass (QR code or link); and <b>that period's subject teacher</b> gets an alert. Screens that open without a login mask names like 홍*동 and never show the reason. It doesn't replace attendance in NEIS (the official record), and records are deleted after 45 days. At the same time we removed the absence and field-trip intake that used to come in through a KakaoTalk bot — homeroom teachers weren't using it, and this is what the school actually needed. <b>We remove things as readily as we add them.</b> The early-lunch list read by the cafeteria's tablet was added the same month.`]
+    [`11월 말에 새로 넣은 기능입니다. 그 전에는 종이 외출증·조퇴증과 전화뿐이었습니다. 담임 선생님이 반·번호·이름·종류·시각을 한 번 적으면 세 곳이 같은 사실을 봅니다 — <b>수위실</b>은 로그인 없이 여는 오늘 명단에서 「나감」·「돌아옴」을 누르고, <b>학생과 부모</b>는 확인증(QR이나 주소)을 받고, <b>그 시간 교과 선생님</b>은 알림을 받습니다. 로그인 없이 열리는 화면에는 이름을 「홍*동」처럼 가리고 사유는 싣지 않습니다. 나이스 출결을 대신하지 않고(공식 기록은 나이스) 45일 뒤 지웁니다. 같은 때에 카카오톡 봇으로 받던 결석 접수·체험학습 신청은 걷어냈습니다 — 담임 선생님들이 쓰지 않았고, 학교에서 실제로 필요한 것은 이쪽이었습니다. <b>넣는 것만큼 빼는 것도 합니다.</b>`,
+     `New at the end of November. Before, there were only paper slips and phone calls. The homeroom teacher enters class, number, name, type and time once, and three places see the same fact — <b>the gate office</b> taps “Left” and “Back” on today's list, opened without logging in; <b>the student and parents</b> get a pass (QR code or link); and <b>that period's subject teacher</b> gets an alert. Screens that open without a login mask names like 홍*동 and never show the reason. It doesn't replace attendance in NEIS (the official record), and records are deleted after 45 days. At the same time we removed the absence and field-trip intake that used to come in through a KakaoTalk bot — homeroom teachers weren't using it, and this is what the school actually needed. <b>We remove things as readily as we add them.</b>`]
+  ]);
+
+  // ── 선배식 명단 · 급식실 태블릿(2026-12-18) ──
+  add([
+    [`선배식 명단`, `Early-lunch list`],
+    [`선배식 명단, <em>엑셀 한 번</em>으로`, `Early-lunch list: <em>one spreadsheet</em>`],
+    [`<b>점심을 먼저 받는 학생</b>(선배식) 명단 — 맨 위에 오늘 대상`, `The list of <b>students who get lunch early</b> — today's count at the top`],
+    [`<span class="k">엑셀 파일 올리기</span> → 미리보기에서 <b>반과 이름 확인</b>`, `<span class="k">Upload the spreadsheet</span> → <b>check class and name</b> in the preview`],
+    [`<b>시작일·끝일</b>만 고르면 주말과 쉬는 날은 저절로 빠져요`, `Pick a <b>start and end date</b> — weekends and school holidays drop out on their own`],
+    [`<span class="k">이 기간에 넣기</span> → 급식실 태블릿이 <b>그날 명단을 저절로</b>`, `<span class="k">Add for these dates</span> → the cafeteria tablet picks up <b>each day's list by itself</b>`],
+    [`바꿀 때는 <span class="k">지우기</span> → 엑셀을 고쳐 다시 올리기`, `To change it: <span class="k">Delete</span> → fix the spreadsheet and upload again`],
+    [`<span><b>학생 이름은 저장하지 않습니다</b> · 미리보기에서만 보임 · 30일 뒤 지움</span>`, `<span><b>Student names are never stored</b> · shown only in the preview · deleted after 30 days</span>`],
+    [`점심을 먼저 받는 학생들의 명단을 우리 학교에서는 <b>선배식 명단</b>이라고 부릅니다. 11월 말에 넣은 기능입니다. 담당 선생님이 양식 엑셀에 동아리·학년·반·이름을 한 줄씩 적어 올리면 먼저 <b>미리보기</b>가 나오고, 반과 이름을 확인한 뒤 시작일과 끝일을 고릅니다. 주말과 학사일정의 쉬는 날은 저절로 빠집니다 — 예시는 12월 21일부터 28일까지인데 수업일 5일입니다. 「이 기간에 넣기」를 누르면 끝이고, <b>급식실 태블릿이 그날 명단만 저절로</b> 받아 갑니다. 여기서도 원칙은 같습니다 — <b>학생 이름을 저장하지 않습니다.</b> 이름은 미리보기에서만 보이고, 서버에는 학년·반과 이름을 알아볼 수 없게 바꾼 대조값만 남깁니다. 그래서 기간만 늘리거나 한 명만 고칠 수는 없고, 지운 뒤 다시 올립니다. 지난 명단은 30일 뒤 지웁니다. 화면의 동아리와 이름은 예시입니다.`, `Some students get lunch before everyone else, and our school calls their roster the <b>early-lunch list</b>. We added this at the end of November. The teacher in charge fills in the template spreadsheet — club, grade, class, name, one student per row — and uploads it. A <b>preview</b> comes first; after checking classes and names, they pick a start and end date. Weekends and holidays on the school calendar drop out on their own — the example runs from Dec 21 to Dec 28 and comes to five school days. Tap “Add for these dates” and that is all: <b>the cafeteria tablet picks up just that day's list by itself</b>. The same principle applies here — <b>student names are never stored.</b> Names appear only in the preview; the server keeps grade and class plus a check value from which the name cannot be recovered. That is why you cannot simply extend the dates or fix one student — you delete the list and upload again. Past lists are deleted after 30 days. The clubs and names on screen are examples.`],
+    [`급식실 태블릿`, `Cafeteria tablet`],
+    [`급식실 입구`, `Cafeteria door`],
+    [`급식실 태블릿에는 이렇게`, `On the cafeteria tablet`],
+    [`급식실 태블릿에는 <em>이렇게</em>`, `On the <em>cafeteria tablet</em>`],
+    [`배식 전`, `Before serving`],
+    [`올린 명단이 저절로 들어와 있어요`, `the uploaded list is already there`],
+    [`입장`, `Enter (입장)`],
+    [`이미 입장`, `Already in (이미 입장)`],
+    [`대상 아님`, `Not on the list (대상 아님)`],
+    [`초록 — 오늘 대상. 동아리와 이름을 소리로도`, `green — on today's list. Club and name are spoken aloud too`],
+    [`노랑 — 같은 학생증이 다시 찍혔을 때`, `yellow — the same student card scanned again`],
+    [`빨강 — 오늘 명단에 없는 학생`, `red — a student not on today's list`],
+    [`배식 전 — 올린 명단이 「대상 5명」으로 저절로 들어와 있어요`, `Before serving — the uploaded list is already there (“대상 5명”: 5 students today)`],
+    [`입장(초록) — 오늘 대상. 동아리와 이름을 소리로도`, `Enter (green) — on today's list. Club and name are spoken aloud too`],
+    [`이미 입장(노랑) — 같은 학생증이 다시 찍혔을 때`, `Already in (yellow) — the same student card scanned again`],
+    [`대상 아님(빨강) — 오늘 명단에 없는 학생`, `Not on the list (red) — a student not on today's list`],
+    [`화면의 학생·학생증은 예시`, `Students and student cards on screen are examples`],
+    [`올린 명단은 급식실 입구 태블릿에서 이렇게 쓰입니다. 태블릿은 따로 만든 작은 앱이고, AI 교무실에서 <b>그날 명단만</b> 받아 옵니다. 학생이 <b>학생증 바코드</b>를 비추면 오늘 대상이면 <b>초록 「입장」</b>, 같은 학생증이 또 찍히면 <b>노랑 「이미 입장」</b>과 처음 들어온 시각, 명단에 없으면 <b>빨강 「대상 아님」</b>이 뜹니다. 엑셀에 동아리를 적었으면 동아리 이름도 함께 보이고, 음성 안내를 켜 두면 소리로도 말해 줍니다. 전교생 명단은 태블릿 안에만 있고, AI 교무실과 태블릿 사이에는 이름이 그대로 오가지 않습니다. 화면의 학생과 학생증은 모두 예시입니다.`, `This is how the uploaded list is used on the tablet at the cafeteria door. The tablet runs a small separate app and fetches <b>only that day's list</b> from AI Teachers' Office. A student holds up the <b>barcode on their student card</b>: if they are on today's list it shows <b>green “Enter” (입장)</b>; if the same card is scanned again, <b>yellow “Already in” (이미 입장)</b> with the time of the first scan; if they are not on the list, <b>red “Not on the list” (대상 아님)</b>. If the spreadsheet named a club, the club shows too, and with voice turned on the tablet says it aloud. The whole-school roster lives only on the tablet, and names never travel in the clear between AI Teachers' Office and the tablet. The students and student cards on screen are all examples.`]
   ]);
 
   // ── 다른 학교용 템플릿 ──

@@ -189,6 +189,9 @@
   .ar5 .n{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:#fff;font:600 26px var(--mono)}
   .ar5 h3{font:800 34px/1.25 var(--display);letter-spacing:-.02em}
   .ar5 p{font:500 25px/1.55 var(--body);color:var(--muted)}
+  .mtab{left:960px;top:270px;width:860px;height:550px;border-radius:34px;background:#1c2431;padding:16px;box-shadow:0 40px 90px rgba(14,28,48,.35)}
+  .mtab .in{position:relative;width:100%;height:100%;border-radius:20px;overflow:hidden;background:#fff}
+  .mtab .in img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
   .tv-note{left:960px;top:850px;width:860px;text-align:center;font:500 20px var(--body);color:var(--muted)}
 
   .hk-icon.hk-ai{border-radius:50%;background:radial-gradient(circle at 35% 30%,#3a8ad8,#0b4a8f 72%);color:#fff;align-content:center;gap:2px}
@@ -884,7 +887,55 @@
     ],
     note: { html: "<span><b>나이스 출결을 대신하지 않습니다</b> · 사유는 담임과 관리자만 · 45일 뒤 지움</span>" },
     screens: ["pass-form", "pass-list", "gate", "pass-cert"],
-    notes: "11월 말에 새로 넣은 기능입니다. 그 전에는 종이 외출증·조퇴증과 전화뿐이었습니다. 담임 선생님이 반·번호·이름·종류·시각을 한 번 적으면 세 곳이 같은 사실을 봅니다 — <b>수위실</b>은 로그인 없이 여는 오늘 명단에서 「나감」·「돌아옴」을 누르고, <b>학생과 부모</b>는 확인증(QR이나 주소)을 받고, <b>그 시간 교과 선생님</b>은 알림을 받습니다. 로그인 없이 열리는 화면에는 이름을 「홍*동」처럼 가리고 사유는 싣지 않습니다. 나이스 출결을 대신하지 않고(공식 기록은 나이스) 45일 뒤 지웁니다. 같은 때에 카카오톡 봇으로 받던 결석 접수·체험학습 신청은 걷어냈습니다 — 담임 선생님들이 쓰지 않았고, 학교에서 실제로 필요한 것은 이쪽이었습니다. <b>넣는 것만큼 빼는 것도 합니다.</b> 급식실 태블릿이 읽는 선배식 명단도 같은 달에 넣었습니다."
+    notes: "11월 말에 새로 넣은 기능입니다. 그 전에는 종이 외출증·조퇴증과 전화뿐이었습니다. 담임 선생님이 반·번호·이름·종류·시각을 한 번 적으면 세 곳이 같은 사실을 봅니다 — <b>수위실</b>은 로그인 없이 여는 오늘 명단에서 「나감」·「돌아옴」을 누르고, <b>학생과 부모</b>는 확인증(QR이나 주소)을 받고, <b>그 시간 교과 선생님</b>은 알림을 받습니다. 로그인 없이 열리는 화면에는 이름을 「홍*동」처럼 가리고 사유는 싣지 않습니다. 나이스 출결을 대신하지 않고(공식 기록은 나이스) 45일 뒤 지웁니다. 같은 때에 카카오톡 봇으로 받던 결석 접수·체험학습 신청은 걷어냈습니다 — 담임 선생님들이 쓰지 않았고, 학교에서 실제로 필요한 것은 이쪽이었습니다. <b>넣는 것만큼 빼는 것도 합니다.</b>"
+  });
+
+  // 선배식 명단(운영 앱 2026-11-27~28). 휴대폰 화면 넷은 2026-12-17 앱 화면을 예시 데이터로, 태블릿 화면 넷은 2026-12-18 태블릿 앱을 지어낸 학생·학생증으로 찍음
+  show({
+    id: "s-meal", part: 5, label: "선배식 명단", min: 1.2, isNew: true,
+    chips: [{ t: "학교 생활" }, { t: "NEW · 11~12월", c: "new" }],
+    title: "선배식 명단, <em>엑셀 한 번</em>으로",
+    ltTitle: "선배식 명단",
+    steps: [
+      { t: '<b>점심을 먼저 받는 학생</b>(선배식) 명단 — 맨 위에 오늘 대상', s: 0, r: R("meal-list", "today"), newf: true },
+      { t: '<span class="k">엑셀 파일 올리기</span> → 미리보기에서 <b>반과 이름 확인</b>', s: 1, r: R("meal-preview", "table"), newf: true },
+      { t: '<b>시작일·끝일</b>만 고르면 주말과 쉬는 날은 저절로 빠져요', s: 2, r: R("meal-period", "dates"), newf: true },
+      { t: '<span class="k">이 기간에 넣기</span> → 급식실 태블릿이 <b>그날 명단을 저절로</b>', s: 2, r: R("meal-period", "save"), z: 1.9, newf: true },
+      { t: '바꿀 때는 <span class="k">지우기</span> → 엑셀을 고쳐 다시 올리기', s: 3, r: R("meal-del", "ask"), newf: true }
+    ],
+    note: { html: "<span><b>학생 이름은 저장하지 않습니다</b> · 미리보기에서만 보임 · 30일 뒤 지움</span>" },
+    screens: ["meal-list", "meal-preview", "meal-period", "meal-del"],
+    notes: "점심을 먼저 받는 학생들의 명단을 우리 학교에서는 <b>선배식 명단</b>이라고 부릅니다. 11월 말에 넣은 기능입니다. 담당 선생님이 양식 엑셀에 동아리·학년·반·이름을 한 줄씩 적어 올리면 먼저 <b>미리보기</b>가 나오고, 반과 이름을 확인한 뒤 시작일과 끝일을 고릅니다. 주말과 학사일정의 쉬는 날은 저절로 빠집니다 — 예시는 12월 21일부터 28일까지인데 수업일 5일입니다. 「이 기간에 넣기」를 누르면 끝이고, <b>급식실 태블릿이 그날 명단만 저절로</b> 받아 갑니다. 여기서도 원칙은 같습니다 — <b>학생 이름을 저장하지 않습니다.</b> 이름은 미리보기에서만 보이고, 서버에는 학년·반과 이름을 알아볼 수 없게 바꾼 대조값만 남깁니다. 그래서 기간만 늘리거나 한 명만 고칠 수는 없고, 지운 뒤 다시 올립니다. 지난 명단은 30일 뒤 지웁니다. 화면의 동아리와 이름은 예시입니다."
+  });
+
+  var MEAL_TAB = TR([["배식 전", "올린 명단이 저절로 들어와 있어요", "home", "배식 전 — 올린 명단이 「대상 5명」으로 저절로 들어와 있어요"], ["입장", "초록 — 오늘 대상. 동아리와 이름을 소리로도", "ok", "입장(초록) — 오늘 대상. 동아리와 이름을 소리로도"], ["이미 입장", "노랑 — 같은 학생증이 다시 찍혔을 때", "again", "이미 입장(노랑) — 같은 학생증이 다시 찍혔을 때"], ["대상 아님", "빨강 — 오늘 명단에 없는 학생", "no", "대상 아님(빨강) — 오늘 명단에 없는 학생"]]);
+  D.add({
+    id: "s-meal-tab", part: 5, label: "급식실 태블릿", kind: "light", min: 0.8, isNew: true,
+    tour: { title: "급식실 태블릿에는 이렇게", html: '<div class="t-grid">' + MEAL_TAB.map(function (x) { return '<div class="t-box"><img src="img/meal-tab-' + x[2] + '.jpg" alt="" loading="lazy" style="width:100%;border-radius:8px"><span>' + x[3] + "</span></div>"; }).join("") + "</div>" },
+    notes: "올린 명단은 급식실 입구 태블릿에서 이렇게 쓰입니다. 태블릿은 따로 만든 작은 앱이고, AI 교무실에서 <b>그날 명단만</b> 받아 옵니다. 학생이 <b>학생증 바코드</b>를 비추면 오늘 대상이면 <b>초록 「입장」</b>, 같은 학생증이 또 찍히면 <b>노랑 「이미 입장」</b>과 처음 들어온 시각, 명단에 없으면 <b>빨강 「대상 아님」</b>이 뜹니다. 엑셀에 동아리를 적었으면 동아리 이름도 함께 보이고, 음성 안내를 켜 두면 소리로도 말해 줍니다. 전교생 명단은 태블릿 안에만 있고, AI 교무실과 태블릿 사이에는 이름이 그대로 오가지 않습니다. 화면의 학생과 학생증은 모두 예시입니다.",
+    html: chips([{ t: "학교 생활" }, { t: "급식실 입구", c: "ghost" }]) + '<h2 class="title" style="width:860px">급식실 태블릿에는 <em>이렇게</em></h2>' +
+      '<ol class="steps bt">' + MEAL_TAB.map(function (x) { return "<li><span><b>" + x[0] + "</b> · " + x[1] + "</span></li>"; }).join("") + "</ol>" +
+      '<div class="abs mtab"><div class="in">' + MEAL_TAB.map(function (x) { return '<img src="img/meal-tab-' + x[2] + '.jpg" alt="">'; }).join("") + "</div></div>" +
+      '<p class="abs tv-note">화면의 학생·학생증은 예시</p>',
+    build: function (el, A) {
+      var imgs = A.$$(".mtab img"), lis = A.$$(".steps.bt li"), cur = -1;
+      function showI(i) {
+        lis.forEach(function (li, k) { li.classList.toggle("on", k === i); li.classList.toggle("done", k < i); });
+        if (cur >= 0) A.go(imgs[cur], [{ opacity: 1 }, { opacity: 0 }], { d: 500, e: E.in });
+        A.go(imgs[i], [{ opacity: 0, transform: "scale(1.04)" }, { opacity: 1, transform: "none" }], { d: 700, e: E.out });
+        A.sfx("pop");
+        cur = i;
+      }
+      var beats = [function (A) {
+        A.wipe(".chiprow > *"); A.kinetic(".title", { delay: 100, each: 26 });
+        A.rise(".steps.bt li", { delay: 400, each: 70, y: 20 });
+        A.go(".mtab", [{ opacity: 0, transform: "translateY(60px) scale(.95)" }, { opacity: 1, transform: "none" }], { d: 1000, delay: 300, e: E.out });
+        A.rise(".tv-note", { delay: 900 });
+        A.later(function () { showI(0); }, 700);
+      }];
+      for (var i = 1; i < imgs.length; i++) (function (i) { beats.push(function () { showI(i); }); })(i);
+      return beats;
+    }
   });
 
   show({
@@ -1162,7 +1213,7 @@
   // ════════════════════════════════════════════════════════════
   var TRY = {};
   (window.MISSIONS || []).forEach(function (m) { (m.scenes || []).forEach(function (id) { (TRY[id] = TRY[id] || []).push(m.n); }); });
-  var NOT_IN_DEMO = { "s-life": L("체험판에는 없어요", "Not in the demo") };
+  var NOT_IN_DEMO = { "s-life": L("체험판에는 없어요", "Not in the demo"), "s-meal-tab": L("체험판에는 없어요", "Not in the demo") };
   ALL.forEach(function (d) {
     var t = TRY[d.id] ? L("체험판 미션 ", "Demo mission ") + TRY[d.id].join("·") : NOT_IN_DEMO[d.id];
     if (!t || typeof d.html !== "string") return;
