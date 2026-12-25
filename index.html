@@ -97,6 +97,15 @@ main { max-width: 1040px; margin: -26px auto 0; padding: 0 16px 60px; position: 
 .out-h .tag { font: 600 12px var(--mono); letter-spacing: .12em; color: var(--brand); }
 .out-h h2 { font: 800 24px/1.3 var(--body); letter-spacing: -.02em; }
 .out-h p { color: var(--muted); font-size: 15px; max-width: 40em; }
+.linked { position: relative; overflow: hidden; display: grid; gap: 6px; padding: 22px 22px 20px; border-radius: 22px; text-decoration: none; color: #fff; background: radial-gradient(120% 140% at 100% 0%, #17406f 0%, rgba(23, 64, 111, 0) 60%), var(--night); border: 1px solid #23406a; box-shadow: 0 16px 40px rgba(14, 28, 48, .18); }
+.linked:hover { border-color: var(--glow); }
+.linked h2 { font: 900 clamp(24px, 5.4vw, 34px)/1.2 var(--body); letter-spacing: -.03em; }
+.linked h2 b { color: var(--new); font-weight: 900; } .linked h2 em { font-style: normal; color: var(--glow); }
+.linked p { color: #cfe0f3; font-size: 15px; max-width: 38em; }
+.linked .go { margin-top: 6px; font-weight: 700; color: var(--glow); }
+.linked svg { position: absolute; right: -10px; top: 50%; width: 220px; height: 150px; transform: translateY(-50%); opacity: .9; pointer-events: none; }
+@media (max-width: 719px) { .linked svg { display: none; } }
+@media (min-width: 720px) { .linked { padding-right: 230px; } }
 :focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .hero .art { animation: none; } }
 </style>
@@ -135,6 +144,12 @@ main { max-width: 1040px; margin: -26px auto 0; padding: 0 16px 60px; position: 
       <span class="go" data-i18n="open">열기 →</span>
     </a>
   </div>
+  <a class="linked" href="linked.html">
+    <h2 data-i18n="lkh"><b>한 번</b> 적으면, <em>나머지는 저절로</em></h2>
+    <p data-i18n="lkp">보건일지·위노트·수위실·알림장·전자칠판·생기부 점검이 AI 교무실 하나로 이어지는 모습을 장면 여섯으로 봅니다. 직접 눌러 보면서, 무엇이 전해지고 무엇이 전해지지 않는지도 함께.</p>
+    <span class="go" data-i18n="lkgo">이어지는 모습 보기 →</span>
+    <svg viewBox="0 0 220 150" aria-hidden="true" fill="none"><g stroke="#3d6ea6" stroke-width="1.5"><path d="M110 75L40 28M110 75L186 30M110 75L190 112M110 75L110 136M110 75L34 110M110 75L112 14"/></g><g fill="#10243e" stroke="#8fd0ff" stroke-width="1.5"><circle cx="40" cy="28" r="9"/><circle cx="186" cy="30" r="9"/><circle cx="190" cy="112" r="9"/><circle cx="110" cy="136" r="9"/><circle cx="34" cy="110" r="9"/><circle cx="112" cy="14" r="9"/></g><circle cx="110" cy="75" r="15" fill="#f5a524"/><circle cx="110" cy="75" r="24" stroke="#f5a524" stroke-opacity=".35"/></svg>
+  </a>
   <section class="asks" aria-labelledby="asks-h">
     <span class="tag" data-i18n="askt">AI에게 부탁하기</span>
     <h2 id="asks-h" data-i18n="askh">AI에게 하는 부탁 열 문장</h2>
@@ -180,6 +195,9 @@ main { max-width: 1040px; margin: -26px auto 0; padding: 0 16px 60px; position: 
   <div data-k="w3h">Feature tour</div>
   <div data-k="w3p">The talk, made easy to read on a phone: ten things to ask the AI at the top, then real screens and key points for each feature.</div>
   <div data-k="open">Open →</div>
+  <div data-k="lkh">Write it <b>once</b>, <em>the rest follows</em></div>
+  <div data-k="lkp">Six scenes showing how the nurse's log, Wee Note, the gate, the parent bulletin, the classroom board and the record check connect through AI Teachers' Office. Tap through them — and see what is passed on and what never is.</div>
+  <div data-k="lkgo">See how it connects →</div>
   <div data-k="askt">Asking the AI</div>
   <div data-k="askh">Ten things to ask the AI</div>
   <div data-k="askp">Things teachers actually ask — pick one and try it in the demo. A card stays a draft only you can see until you tap it — registering, sending and requesting are always done by the teacher. The app is in Korean: ask in English, or copy the Korean line under each one. <a href="visit.html">Demo guide →</a></div>

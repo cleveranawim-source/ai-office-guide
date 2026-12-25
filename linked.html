@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="lang.js"></script>
+<meta name="author" content="명지중학교 이승열">
+<title>저절로 이어지는 것들 — AI 교무실 소개</title>
+<meta name="description" content="한 번 적으면 나머지는 저절로 — 보건일지·위노트·수위실·알림장·전자칠판·생기부 점검이 AI 교무실 하나로 이어지는 모습(화면 속 이름·번호는 예시)">
+<link rel="alternate" hreflang="ko" href="https://ai-office-intro.vercel.app/linked.html?lang=ko">
+<link rel="alternate" hreflang="en" href="https://ai-office-intro.vercel.app/linked.html?lang=en">
+<meta name="theme-color" content="#06121f">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="fonts/pretendard/pretendard.css">
+<style>
+/* 이 페이지: 밤하늘 바탕(연수 표지와 같은 세계) 위에 「선생님이 하는 일 한 가지(노랑) → 저절로 닿는 곳(하늘빛)」을 선으로 잇는다.
+   선은 화면 크기에 맞춰 스크립트가 다시 긋고(넓으면 왼쪽→오른쪽, 좁으면 위→아래 줄기), 장면이 보이면 빛이 한 번 흐른다.
+   ?still=1 이면 움직임 없이 다 켠 모습(화면 찍기·인쇄용). */
+:root {
+  --night: #06121f; --deep: #040c18; --panel: #0c1c31; --panel-2: #10243e; --line: #1f3757; --line-soft: #162a45;
+  --ink: #eaf2fb; --muted: #a3b8d1; --dim: #7d94b0;
+  --glow: #8fd0ff; --glow-strong: #c5e6ff; --act: #f5a524; --act-ink: #3b2600; --ok: #5fd39a;
+  --paper: #f6f9fc; --paper-ink: #0e1c30; --paper-muted: #55677f; --memo: #ffe14a;
+  --body: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --out: cubic-bezier(.16, 1, .3, 1);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; scrollbar-color: #2a4668 var(--deep); }
+body { margin: 0; background: var(--night); color: var(--ink); font: 400 16px/1.65 var(--body); word-break: keep-all; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+::selection { background: var(--glow); color: var(--deep); }
+p, h1, h2, h3, ol, ul, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: var(--glow); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--glow); outline-offset: 3px; border-radius: 6px; }
+.ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* 위 띠 */
+.top { position: sticky; top: 0; z-index: 30; background: rgba(6, 18, 31, .86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line-soft); padding-top: env(safe-area-inset-top, 0px); }
+.top .in { max-width: 1120px; margin: 0 auto; padding: 10px 16px; display: flex; gap: 12px; align-items: center; }
+.top .back { display: flex; gap: 8px; align-items: center; text-decoration: none; color: var(--ink); font-weight: 700; white-space: nowrap; }
+.top .back img { width: 28px; height: 28px; border-radius: 8px; background: #fff; padding: 3px; }
+.top nav { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-left: auto; min-width: 0; }
+.top .lang-sw { flex: none; }
+.top nav::-webkit-scrollbar { display: none; }
+.top nav a { flex: none; text-decoration: none; font-weight: 600; font-size: 13px; color: var(--muted); padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line); }
+.top nav a:hover { color: var(--ink); border-color: var(--glow); }
+
+/* 첫 화면: 왼쪽 큰 글, 오른쪽 별자리(여섯 곳이 AI 교무실 하나에 이어진 모습) */
+.hero { position: relative; overflow: hidden; background: radial-gradient(120% 90% at 88% -10%, #143a6b 0%, rgba(20, 58, 107, 0) 55%), linear-gradient(180deg, var(--deep), var(--night)); }
+.hero .in { max-width: 1120px; margin: 0 auto; padding: 44px 16px 36px; display: grid; gap: 20px; align-items: center; }
+.hero h1 { font: 900 clamp(40px, 10.5vw, 78px)/1.08 var(--body); letter-spacing: -.035em; text-wrap: balance; }
+.hero h1 em { font-style: normal; color: var(--glow); }
+.hero h1 b { font-weight: 900; color: var(--act); }
+.hero .lede { color: #cfe0f3; font-size: clamp(16px, 2.2vw, 19px); max-width: 30em; margin-top: 18px; }
+.hero .lede b { color: #fff; }
+.hero .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 22px; font-size: 14px; color: var(--muted); }
+.hero .legend span { display: inline-flex; align-items: center; gap: 8px; }
+.hero .legend i { width: 12px; height: 12px; border-radius: 50%; }
+.hero .legend .a i { background: var(--act); }
+.hero .legend .g i { background: var(--glow); box-shadow: 0 0 10px 2px rgba(143, 208, 255, .55); }
+.hero .legend .l i { background: none; border: 1.5px dashed var(--dim); border-radius: 4px; }
+.sky { width: 100%; max-width: 520px; justify-self: center; display: block; overflow: visible; }
+.sky .dust circle { fill: #bfe0ff; }
+.sky .link { stroke: #2c5486; stroke-width: 1.5; fill: none; }
+.sky .run { stroke: var(--glow-strong); stroke-width: 3; stroke-linecap: round; fill: none; stroke-dasharray: 9 100; stroke-dashoffset: 9; filter: drop-shadow(0 0 5px rgba(143, 208, 255, .9)); animation: orbit 4.6s linear infinite; }
+.sky .run.r2 { animation-delay: -.9s; } .sky .run.r3 { animation-delay: -1.9s; } .sky .run.r4 { animation-delay: -2.8s; } .sky .run.r5 { animation-delay: -3.7s; } .sky .run.r6 { animation-delay: -4.6s; }
+@keyframes orbit { 0% { stroke-dashoffset: 9; } 45%, 100% { stroke-dashoffset: -101; } }
+.sky a { text-decoration: none; cursor: pointer; }
+.sky .star circle.halo { fill: rgba(143, 208, 255, .12); transition: r .3s var(--out), fill .3s; }
+.sky .star circle.core { fill: var(--panel-2); stroke: var(--glow); stroke-width: 1.5; }
+.sky .star use { color: var(--glow-strong); }
+.sky .star text { fill: #fff; font: 800 15px var(--body); text-anchor: middle; paint-order: stroke; stroke: var(--night); stroke-width: 6px; stroke-linejoin: round; }
+.sky .star text.sub { fill: var(--muted); font: 500 11.5px var(--body); }
+.sky a:hover .halo, .sky a:focus-visible .halo { r: 34px; fill: rgba(143, 208, 255, .24); }
+.sky .link { transition: stroke .3s, stroke-width .3s; } .sky .link.hot { stroke: var(--glow); stroke-width: 2.5; }
+.sky .hub rect { fill: #fff; }
+.sky .hub circle { fill: none; stroke: rgba(143, 208, 255, .35); stroke-width: 1; }
+.sky .hub text { fill: #fff; font: 900 17px var(--body); text-anchor: middle; paint-order: stroke; stroke: var(--night); stroke-width: 6px; stroke-linejoin: round; }
+@media (min-width: 900px) { .hero .in { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); padding: 68px 24px 56px; gap: 36px; } }
+
+/* 장면 */
+main { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+.scene { padding: 72px 0 60px; border-top: 1px solid var(--line-soft); }
+.scene:first-child { border-top: 0; }
+.scene h2 { font: 800 clamp(27px, 5.6vw, 44px)/1.2 var(--body); letter-spacing: -.03em; text-wrap: balance; max-width: 18em; }
+.scene h2 em { font-style: normal; color: var(--glow); }
+.scene .lede { color: var(--muted); font-size: 17px; max-width: 36em; margin-top: 12px; }
+.scene .lede b { color: var(--ink); font-weight: 700; }
+.again { margin-top: 16px; display: inline-flex; align-items: center; gap: 8px; font: 700 14px var(--body); color: var(--glow); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px 8px 12px; cursor: pointer; transition: border-color .2s, background .2s; }
+.again:hover { border-color: var(--glow); background: rgba(143, 208, 255, .08); }
+.again:active { transform: translateY(1px); }
+.again .ic { width: 18px; height: 18px; }
+html.still .again { display: none; }
+
+/* 판: 줄기(hub) 하나와 가지(leaf) 여럿. 좁으면 위아래, 넓으면 좌우. 선은 스크립트가 긋는다. */
+.board { position: relative; margin-top: 34px; display: grid; gap: 16px; }
+.wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+.wires .base { fill: none; stroke: var(--line); stroke-width: 1.5; transition: stroke .6s; }
+.wires .base.on { stroke: #3d6ea6; }
+.wires .pulse { fill: none; stroke: var(--glow-strong); stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 8 100; stroke-dashoffset: 8; opacity: 0; filter: drop-shadow(0 0 6px rgba(143, 208, 255, .95)); }
+.wires .pulse.on { animation: run .95s cubic-bezier(.45, .05, .25, 1) forwards; }
+.wires .pulse.back { stroke: #ffe3a6; filter: drop-shadow(0 0 6px rgba(245, 165, 36, .9)); }
+@keyframes run { 0% { stroke-dashoffset: 8; opacity: 1; } 92% { opacity: 1; } 100% { stroke-dashoffset: -100; opacity: 0; } }
+.board > *:not(.wires) { position: relative; z-index: 1; min-width: 0; }
+.leafs { display: grid; gap: 14px; padding-left: 36px; }
+.pairs { display: grid; gap: 34px; }
+.pair { display: grid; gap: 34px; }
+@media (min-width: 900px) {
+  .board { grid-template-columns: minmax(250px, 320px) minmax(80px, 1fr) minmax(360px, 480px); align-items: center; gap: 0; }
+  .board > .hub, .board > .leafs.in { grid-column: 1; }
+  .board > .leafs, .board > .hub.end { grid-column: 3; }
+  .board > .leafs.in { grid-row: 1; }
+  .leafs { padding-left: 0; gap: 16px; }
+  .board.rows { display: block; }
+  .pair { grid-template-columns: minmax(250px, 320px) minmax(80px, 1fr) minmax(360px, 480px); align-items: center; gap: 0; }
+  .pair > :first-child { grid-column: 1; } .pair > :last-child { grid-column: 3; }
+}
+
+/* 선생님이 하는 일(노랑 테두리 카드) */
+.do { background: var(--panel); border: 1.5px solid var(--act); border-radius: 18px; padding: 16px 18px; }
+.do .who { display: flex; align-items: center; gap: 8px; color: var(--act); font-weight: 700; font-size: 14px; }
+.do .entry { margin-top: 10px; background: var(--deep); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-weight: 700; font-size: 17px; line-height: 1.4; }
+.do .entry small { display: block; font-weight: 500; font-size: 13px; color: var(--muted); }
+.do .said { margin-top: 10px; color: var(--muted); font-size: 14.5px; }
+.do .said b { color: var(--ink); }
+.do.on { animation: press .7s var(--out); }
+@keyframes press { 0% { box-shadow: 0 0 0 0 rgba(245, 165, 36, .7); } 100% { box-shadow: 0 0 0 18px rgba(245, 165, 36, 0); } }
+.do.small { padding: 12px 14px; border-radius: 14px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; align-items: center; }
+.do.small .ic { color: var(--act); grid-row: span 2; }
+.do.small b { font-size: 15.5px; } .do.small small { color: var(--muted); font-size: 13px; }
+.state { margin-top: 12px; display: grid; }
+.state > * { grid-area: 1 / 1; display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14.5px; transition: opacity .4s, transform .5s var(--out); }
+.state .wait { color: var(--muted); } .state .ok { color: var(--ok); opacity: 0; transform: translateY(6px); }
+.state.on .wait { opacity: 0; } .state.on .ok { opacity: 1; transform: none; }
+.state .dots i { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: currentColor; margin-right: 3px; animation: blink 1.2s infinite; } .state .dots i:nth-child(2) { animation-delay: .2s; } .state .dots i:nth-child(3) { animation-delay: .4s; }
+@keyframes blink { 0%, 100% { opacity: .25; } 40% { opacity: 1; } }
+
+/* 닿는 곳 */
+.dest { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px 16px; transition: opacity .5s, border-color .6s; }
+.dest > h3 { display: flex; align-items: center; gap: 8px; font: 700 15px var(--body); color: var(--glow); }
+.dest > h3 small { margin-left: auto; font-weight: 500; font-size: 12.5px; color: var(--dim); text-align: right; }
+.dest .note { margin-top: 10px; color: var(--muted); font-size: 14px; }
+.dest .note b { color: var(--ink); font-weight: 600; }
+.armed .dest:not(.on), .armed [data-dim]:not(.on) { opacity: .38; }
+.dest.on { border-color: #35618f; animation: arrive .9s var(--out); }
+@keyframes arrive { 0% { box-shadow: 0 0 0 0 rgba(143, 208, 255, .55); } 100% { box-shadow: 0 0 0 16px rgba(143, 208, 255, 0); } }
+
+/* 알림 한 장 */
+.push { margin-top: 10px; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 2px 10px; background: var(--panel-2); border: 1px solid #27466d; border-radius: 14px; padding: 10px 12px; }
+.push img { width: 30px; height: 30px; border-radius: 8px; background: #fff; padding: 3px; grid-row: span 3; }
+.push .app { font-size: 12px; color: var(--dim); display: flex; justify-content: space-between; }
+.push b { font-weight: 700; font-size: 15.5px; line-height: 1.4; }
+.push span { font-size: 14.5px; color: #cddbec; line-height: 1.45; }
+.push .btn { grid-column: 2; justify-self: start; margin-top: 8px; font: 700 14px var(--body); padding: 7px 16px; border-radius: 10px; border: 0; background: var(--glow); color: var(--deep); transition: background .3s, transform .2s; }
+.push .btn span { color: inherit; font-size: inherit; }
+button.btn, button.tap, button.do, .stays button { font-family: var(--body); cursor: pointer; }
+button.do { text-align: left; color: inherit; width: 100%; }
+button.do.small:hover { background: var(--panel-2); }
+button.do.small:active, button.btn:active, button.tap:active { transform: scale(.97); }
+.tapme { position: relative; }
+.tapme:not(.on)::after { content: ""; position: absolute; inset: -5px; border-radius: inherit; border: 2px solid currentColor; opacity: 0; animation: tapme 1.8s var(--out) infinite; pointer-events: none; }
+.push .tapme:not(.on)::after { border-color: var(--glow); border-radius: 14px; } .gate .tapme:not(.on)::after { border-color: #163d73; border-radius: 16px; }
+@keyframes tapme { 0% { opacity: .9; transform: scale(.92); } 100% { opacity: 0; transform: scale(1.18); } }
+.hint { display: block; margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--act); }
+.hint.gone { visibility: hidden; }
+.push .btn .y { display: none; }
+.push .btn.on { background: var(--ok); transform: scale(.97); } .push .btn.on .n { display: none; } .push .btn.on .y { display: inline; }
+
+/* 확인증(종이) · 수위실 명단(밝은 화면) */
+.paper { margin-top: 10px; background: var(--paper); color: var(--paper-ink); border-radius: 14px; padding: 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.paper b { display: block; font-weight: 800; font-size: 16px; }
+.paper p { font-size: 14px; color: var(--paper-muted); line-height: 1.5; }
+.paper p strong { color: var(--paper-ink); }
+.paper .seal { display: inline-block; margin-top: 6px; font-size: 12.5px; font-weight: 700; color: #1f6f4a; background: #dff3e8; border-radius: 6px; padding: 2px 8px; }
+.paper svg.qr { width: 74px; height: 74px; }
+.gate { margin-top: 10px; background: var(--paper); color: var(--paper-ink); border-radius: 14px; padding: 12px 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+.gate b { font-weight: 800; font-size: 16px; } .gate p { font-size: 14px; color: var(--paper-muted); }
+.gate .tap { font: 800 16px var(--body); border: 0; border-radius: 12px; padding: 12px 18px; background: #163d73; color: #fff; min-width: 96px; text-align: center; transition: background .3s; }
+.gate .tap .y { display: none; } .gate .tap.on { background: #1f8a5a; } .gate .tap.on .n { display: none; } .gate .tap.on .y { display: inline; }
+
+/* 알림장(학부모 휴대폰) */
+.phone { margin: 10px auto 0; width: min(100%, 300px); background: var(--paper); color: var(--paper-ink); border-radius: 26px; border: 6px solid #1b2c44; padding: 14px 12px 12px; box-shadow: 0 24px 50px rgba(0, 0, 0, .45); }
+.phone.shots { padding: 0; overflow: hidden; display: grid; width: min(100%, 290px); background: #f2f5f9; }
+.phone.shots img { grid-area: 1 / 1; width: 100%; height: auto; display: block; opacity: 0; transition: opacity .45s; }
+.phone.shots img.on { opacity: 1; }
+.tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 12px; }
+.tabs button { font: 600 13.5px var(--body); color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.tabs button.on { color: var(--deep); background: var(--glow); border-color: var(--glow); }
+.dest .tabs + .note { text-align: center; }
+.phone .bar { display: flex; align-items: baseline; justify-content: space-between; padding: 0 4px 8px; border-bottom: 1px solid #dbe3ec; }
+.phone .bar b { font-weight: 800; font-size: 17px; } .open { display: inline-flex; margin-top: 14px; font-weight: 700; font-size: 14.5px; } .phone .bar small { font-size: 12px; color: var(--paper-muted); }
+.phone li { padding: 9px 4px; border-bottom: 1px solid #e6ecf3; display: grid; gap: 1px; transition: opacity .5s, background .6s; border-radius: 8px; }
+.phone li:last-child { border-bottom: 0; }
+.phone li small { font-size: 12px; font-weight: 700; color: #295c9e; } .phone li span { font-size: 14.5px; font-weight: 600; line-height: 1.4; }
+.phone li i { font-style: normal; font-size: 12.5px; color: var(--paper-muted); }
+.phone li.on { animation: fresh 1.4s var(--out); }
+@keyframes fresh { 0% { background: #ffe9b0; } 100% { background: transparent; } }
+
+/* 교실 칠판 */
+.screen { margin-top: 10px; border-radius: 12px; overflow: hidden; border: 5px solid #1b2c44; background: #0c1f3d; aspect-ratio: 16 / 9; position: relative; box-shadow: 0 20px 44px rgba(0, 0, 0, .45); }
+.screen img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.screen .clock { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; color: #fff; }
+.screen .clock small { font-size: clamp(11px, 2.6vw, 15px); font-weight: 700; } .screen .clock b { font: 800 clamp(30px, 9vw, 54px)/1 var(--body); letter-spacing: -.02em; }
+.screen .memo { position: absolute; top: 5%; right: 3%; width: 46%; background: var(--memo); color: #1d1a05; padding: 6px 9px; transform: rotate(-.6deg); box-shadow: 0 6px 14px rgba(0, 0, 0, .35); }
+.screen .memo small { display: block; font-size: clamp(8px, 1.9vw, 11px); color: #5b5210; } .screen .memo b { font-weight: 800; font-size: clamp(10px, 2.5vw, 14.5px); line-height: 1.35; display: block; }
+
+/* 오가지 않는 것 */
+.stays { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 14px 16px; border: 1.5px dashed #33506f; border-radius: 16px; color: var(--muted); font-size: 14.5px; }
+.stays .ic { color: var(--dim); }
+.stays b { color: var(--ink); font-weight: 700; margin-right: 4px; }
+.stays button { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px 4px 9px; color: var(--ink); background: var(--deep); font-weight: 600; font-size: 14.5px; }
+.stays button .ic { width: 15px; height: 15px; }
+.stays button:hover { border-color: var(--dim); }
+.stays button.no { animation: nope .5s; border-color: #d98a6a; }
+@keyframes nope { 0%, 100% { transform: none; } 20% { transform: translateX(-7px); } 45% { transform: translateX(6px); } 70% { transform: translateX(-4px); } 88% { transform: translateX(2px); } }
+.stays em.said { color: #f0b39b; font-weight: 600; }
+.stays em { font-style: normal; flex-basis: 100%; }
+@media (min-width: 720px) { .stays em { flex-basis: auto; margin-left: auto; } }
+.more { margin-top: 14px; color: var(--dim); font-size: 14.5px; max-width: 46em; }
+.more a { font-weight: 600; }
+
+/* 맺음: 한눈 표 */
+.sum { padding: 72px 0 40px; border-top: 1px solid var(--line-soft); }
+.sum h2 { font: 800 clamp(27px, 5.6vw, 44px)/1.2 var(--body); letter-spacing: -.03em; text-wrap: balance; }
+.sum > p { color: var(--muted); font-size: 17px; max-width: 36em; margin-top: 12px; }
+.table { margin-top: 28px; display: grid; gap: 10px; }
+.row { display: grid; gap: 8px 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+.row h3 { font: 800 17px var(--body); display: flex; gap: 8px; align-items: center; color: #fff; }
+.row h3 .ic { color: var(--glow); }
+.row p { font-size: 14.5px; color: #cddbec; }
+.row p.no { color: var(--muted); }
+.row p::before { display: block; font-size: 12px; font-weight: 700; margin-bottom: 1px; }
+.row p.go::before { content: "오가는 것"; color: var(--glow); } .row p.no::before { content: "오가지 않는 것"; color: var(--dim); }
+html[data-lang="en"] .row p.go::before { content: "What goes"; } html[data-lang="en"] .row p.no::before { content: "What never does"; }
+@media (min-width: 820px) { .row { grid-template-columns: 190px minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+.ends { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 10px; }
+.cta { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 12px; font: 700 15.5px var(--body); text-decoration: none; background: var(--glow); color: var(--deep); }
+.cta.ghost { background: none; color: var(--ink); border: 1px solid var(--line); }
+.cta:hover { filter: brightness(1.08); } .cta.ghost:hover { border-color: var(--glow); filter: none; }
+footer { max-width: 1120px; margin: 0 auto; padding: 30px 16px 60px; display: grid; gap: 14px; justify-items: center; color: var(--dim); font-size: 13px; text-align: center; }
+.by { display: flex; align-items: center; gap: 10px; color: var(--muted); } .by b { color: var(--ink); font-weight: 700; } .by img { width: auto; height: 56px; }
+
+@media (prefers-reduced-motion: reduce) { .sky .run, .state .dots i { animation: none; } html { scroll-behavior: auto; } }
+html.still *, html.still *::before { animation: none !important; transition: none !important; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-health" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="i-talk" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z"/><path d="M8.5 9h7M8.5 12h4.5"/></symbol>
+  <symbol id="i-gate" viewBox="0 0 24 24"><path d="M3 20.5h18M5.5 20.5V5.5A1.5 1.5 0 0 1 7 4h7.5v16.5M14.5 7.5l4 1.5v11.5"/><path d="M11 12.5v.01"/></symbol>
+  <symbol id="i-news" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M9.5 7.5h5M9.5 11h5M9.5 14.5h3M11 18.5h2"/></symbol>
+  <symbol id="i-board" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17v3.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8 18.5z"/><path d="M14.5 6l3 3"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></symbol>
+  <symbol id="i-again" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4.5 4.5v4h4"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16.5" rx="2.5"/><path d="M9 4.5V3h6v1.5M8.5 13l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 8.5l8.5-4.5 8.5 4.5v8L12 21l-8.5-4.5z"/><path d="M3.5 8.5L12 13l8.5-4.5M12 13v8"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8.5h14l-3.5-3.5M20 15.5H6l3.5 3.5"/></symbol>
+  <symbol id="i-letter" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5l8.5 6 8.5-6"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="in">
+    <a class="back" href="index.html"><img src="img/symbol-128.png" alt="">AI 교무실 소개</a>
+    <nav aria-label="장면">
+      <a href="#nurse">보건일지</a><a href="#wee">위노트</a><a href="#pass">지각·조퇴·외출</a><a href="#news">알림장</a><a href="#screen">전자칠판</a><a href="#record">생기부 점검</a><a href="#sum">한눈에</a>
+    </nav>
+    <div data-lang-switch></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="in">
+    <div>
+      <h1><b>한 번</b> 적으면,<br><em>나머지는 저절로</em></h1>
+      <p class="lede">보건실·상담실·수위실·교실 칠판·학부모 알림장이 <b>AI 교무실 하나로 이어져</b> 있습니다. 선생님은 평소 하던 일 한 가지만 하면 됩니다. 알아야 할 분께, <b>필요한 만큼만</b> 전해집니다.</p>
+      <p class="legend"><span class="a"><i></i>선생님이 하는 일</span><span class="g"><i></i>저절로 닿는 곳</span><span class="l"><i></i>오가지 않는 것</span></p>
+    </div>
+    <svg class="sky" viewBox="0 0 400 372" role="img" aria-label="AI 교무실을 가운데 두고 보건일지·위노트·수위실·알림장·전자칠판·생기부 점검이 선으로 이어진 그림">
+      <g class="dust"><circle cx="28" cy="150" r="1.2" opacity=".5"/><circle cx="118" cy="24" r="1" opacity=".7"/><circle cx="372" cy="150" r="1.1" opacity=".6"/><circle cx="300" cy="330" r="1.3" opacity=".5"/><circle cx="92" cy="330" r="1" opacity=".6"/><circle cx="140" cy="150" r=".9" opacity=".5"/><circle cx="276" cy="126" r="1" opacity=".5"/><circle cx="386" cy="42" r="1.2" opacity=".4"/></g>
+      <path class="link" id="k1" pathLength="100" d="M200 182 L72 74"/><path class="link" id="k2" pathLength="100" d="M200 182 L330 66"/><path class="link" id="k3" pathLength="100" d="M200 182 L344 244"/><path class="link" id="k4" pathLength="100" d="M200 182 L200 312"/><path class="link" id="k5" pathLength="100" d="M200 182 L56 240"/><path class="link" id="k6" pathLength="100" d="M200 182 L200 40"/>
+      <path class="run r1" pathLength="100" d="M72 74 L200 182"/><path class="run r2" pathLength="100" d="M330 66 L200 182"/><path class="run r3" pathLength="100" d="M200 182 L344 244"/><path class="run r4" pathLength="100" d="M200 182 L200 312"/><path class="run r5" pathLength="100" d="M200 182 L56 240"/><path class="run r6" pathLength="100" d="M200 40 L200 182"/>
+      <g class="hub"><circle cx="200" cy="182" r="52"/><rect x="170" y="152" width="60" height="60" rx="16"/><image href="img/symbol-128.png" x="179" y="161" width="42" height="42"/><text x="200" y="232">AI 교무실</text></g>
+      <a href="#nurse" class="star" data-k="k1"><circle class="halo" cx="72" cy="74" r="28"/><circle class="core" cx="72" cy="74" r="19"/><use href="#i-health" class="ic" x="61" y="63" width="22" height="22"/><text x="72" y="116">보건일지</text><text class="sub" x="72" y="132">보건실</text></a>
+      <a href="#wee" class="star" data-k="k2"><circle class="halo" cx="330" cy="66" r="28"/><circle class="core" cx="330" cy="66" r="19"/><use href="#i-talk" class="ic" x="319" y="55" width="22" height="22"/><text x="330" y="108">위노트</text><text class="sub" x="330" y="124">상담실</text></a>
+      <a href="#pass" class="star" data-k="k3"><circle class="halo" cx="344" cy="244" r="28"/><circle class="core" cx="344" cy="244" r="19"/><use href="#i-gate" class="ic" x="333" y="233" width="22" height="22"/><text x="344" y="286">수위실</text><text class="sub" x="344" y="302">지각·조퇴·외출</text></a>
+      <a href="#news" class="star" data-k="k4"><circle class="halo" cx="200" cy="312" r="28"/><circle class="core" cx="200" cy="312" r="19"/><use href="#i-news" class="ic" x="189" y="301" width="22" height="22"/><text x="200" y="354">알림장</text><text class="sub" x="200" y="370">학부모·학생</text></a>
+      <a href="#screen" class="star" data-k="k5"><circle class="halo" cx="56" cy="240" r="28"/><circle class="core" cx="56" cy="240" r="19"/><use href="#i-board" class="ic" x="45" y="229" width="22" height="22"/><text x="56" y="282">전자칠판</text><text class="sub" x="56" y="298">교실</text></a>
+      <a href="#record" class="star" data-k="k6"><circle class="halo" cx="200" cy="40" r="28"/><circle class="core" cx="200" cy="40" r="19"/><use href="#i-clip" class="ic" x="189" y="29" width="22" height="22"/><text x="200" y="82">생기부 점검</text><text class="sub" x="200" y="98">수정 요청 · 점검표</text></a>
+    </svg>
+  </div>
+</section>
+
+<main>
+
+<!-- 1. 보건일지 -->
+<section class="scene" id="nurse">
+  <h2>보건일지에 적으면,<br><em>담임과 교과 선생님이 압니다</em></h2>
+  <p class="lede">보건 선생님은 보건일지에 평소처럼 적습니다. 누구에게 알릴지는 AI 교무실이 <b>그 시각 시간표</b>를 보고 찾습니다. 수업 교체가 있었다면 실제로 그 교실에 들어간 선생님께 갑니다.</p>
+  <button class="again" type="button"><svg class="ic"><use href="#i-again"/></svg>다시 보기</button>
+  <div class="board">
+    <svg class="wires" aria-hidden="true"></svg>
+    <div class="do hub" id="n-src" data-hub data-on="0">
+      <p class="who"><svg class="ic"><use href="#i-health"/></svg>보건실 · 보건일지</p>
+      <p class="entry">2-3-12 입실 <small>10:12 · 2교시 수업 중</small></p>
+      <p class="said">보건 선생님이 하는 일은 <b>방문 기록 하나</b>입니다.</p>
+      <div class="state" id="n-state" data-lit><p class="wait"><span class="dots"><i></i><i></i><i></i></span>침상안정 · 선생님 확인 전</p><p class="ok"><svg class="ic"><use href="#i-check"/></svg>침상안정 · 선생님이 확인함</p></div>
+    </div>
+    <div class="leafs">
+      <article class="dest" id="n-d1" data-on="1050">
+        <h3><svg class="ic"><use href="#i-bell"/></svg>담임 선생님<small>휴대폰 · PC 알림</small></h3>
+        <div class="push"><img src="img/symbol-128.png" alt=""><p class="app"><span>AI 교무실</span><span>지금</span></p><b>[보건실 입실] 2-3-12</b><span>10:12 · 2교시 수업 중에 보건실에 들어왔어요.</span></div>
+      </article>
+      <article class="dest" id="n-d2" data-on="1250">
+        <h3><svg class="ic"><use href="#i-bell"/></svg>그 교시 교과 선생님<small>수업 중 · 시작 5분 전</small></h3>
+        <div class="push"><img src="img/symbol-128.png" alt=""><p class="app"><span>AI 교무실</span><span>지금</span></p><b>[보건실 퇴실] 2-3-12 보건실에서 나갔어요</b><span>10:31 · 2교시</span></div>
+        <p class="note">빈자리를 보고 찾지 않아도 됩니다. 나갈 때도 한 번 더 알려 줍니다.</p>
+      </article>
+      <article class="dest" id="n-d3" data-on="1450">
+        <h3><svg class="ic"><use href="#i-bell"/></svg>누워서 쉬게 되면<small>담임 · 그 시간 선생님</small></h3>
+        <div class="push"><img src="img/symbol-128.png" alt=""><p class="app"><span>AI 교무실</span><span>지금</span></p><b>[침상안정 확인] 2-3-12</b><span>10:20부터 보건실에서 쉬고 있어요. 눌러서 확인해 주세요.</span><button type="button" class="btn tapme" data-act data-wires="n-back" data-lights="n-state"><span class="n">확인</span><span class="y">확인함</span></button></div>
+        <p class="note">선생님이 <b>[확인]</b>을 누르면 보건일지에 「확인함」이 돌아갑니다.<span class="hint">위 [확인]을 직접 눌러 보세요</span></p>
+      </article>
+      <article class="dest" id="n-d4" data-on="1650">
+        <h3><svg class="ic"><use href="#i-bell"/></svg>하루가 끝나면<small>담임 · 오후 4시 뒤 한 번</small></h3>
+        <div class="push"><img src="img/symbol-128.png" alt=""><p class="app"><span>AI 교무실</span><span>16:05</span></p><b>[보건실 오늘] 2-3 3번 다녀갔어요</b><span>우리 반이 오늘 보건실을 몇 번 찾았는지 한 줄로.</span></div>
+      </article>
+    </div>
+    <i hidden data-wire data-from="n-src" data-to="n-d1" data-on="250"></i><i hidden data-wire data-from="n-src" data-to="n-d2" data-on="450"></i><i hidden data-wire data-from="n-src" data-to="n-d3" data-on="650"></i><i hidden data-wire data-from="n-src" data-to="n-d4" data-on="850"></i><i hidden data-wire id="n-back" data-from="n-d3" data-to="n-src" data-shift="9" data-back data-manual></i>
+  </div>
+  <p class="stays"><svg class="ic"><use href="#i-lock"/></svg><b>오가지 않는 것</b><button type="button" data-stay><svg class="ic"><use href="#i-lock"/></svg>학생 이름</button><button type="button" data-stay><svg class="ic"><use href="#i-lock"/></svg>증상</button><button type="button" data-stay><svg class="ic"><use href="#i-lock"/></svg>처치 내용</button><em>보건일지 안에만 남습니다. 알림에는 학년-반-번호뿐입니다.</em></p>
+  <p class="more">거꾸로도 이어집니다. 보건일지가 「이 반 담임이 누구인지, 지금 무슨 수업인지」를 AI 교무실에 물어 화면에 보여 줍니다.</p>
+</section>
+
+<!-- 2. 위노트 -->
+<section class="scene" id="wee">
+  <h2>위노트로 상담을 잡으면,<br><em>동의 요청이 먼저 갑니다</em></h2>
+  <p class="lede">상담 선생님이 위노트에서 날짜·교시·학번을 고릅니다. 학생을 부르기 전에, 그 시간 <b>교과 선생님께 동의 요청</b>이 가고 <b>담임 선생님께는 안내</b>가 갑니다. 교과 선생님이 동의하면 상담을 진행합니다.</p>
+  <button class="again" type="button"><svg class="ic"><use href="#i-again"/></svg>다시 보기</button>
+  <div class="board">
+    <svg class="wires" aria-hidden="true"></svg>
+    <div class="do hub" id="w-src" data-hub data-on="0">
+      <p class="who"><svg class="ic"><use href="#i-talk"/></svg>상담실 · 위노트</p>
+      <p class="entry">3월 8일(월) 3교시 · 20307 <small>날짜 · 교시 · 학번만 고릅니다</small></p>
+      <div class="state" id="w-state" data-lit>
+        <p class="wait"><span class="dots"><i></i><i></i><i></i></span>동의를 기다리는 중</p>
+        <p class="ok"><svg class="ic"><use href="#i-check"/></svg>박수학 선생님 동의 · 상담 진행</p>
+      </div>
+    </div>
+    <div class="leafs">
+      <article class="dest" id="w-d1" data-on="1050">
+        <h3><svg class="ic"><use href="#i-bell"/></svg>그 교시 교과 선생님<small>먼저 · 동의 요청</small></h3>
+        <div class="push"><img src="img/symbol-128.png" alt=""><p class="app"><span>AI 교무실</span><span>지금</span></p><b>상담 동의 요청</b><span>3월 8일(월) 3교시 20307 학생 상담에 동의해 주세요</span><button type="button" class="btn tapme" data-act data-wires="w-back" data-lights="w-state"><span class="n">동의</span><span class="y">동의함</span></button></div>
+        <p class="note">단추는 <b>[동의]</b> 하나입니다. 누르면 상담 선생님께 바로 돌아갑니다.<span class="hint">교과 선생님이 되어 [동의]를 눌러 보세요</span></p>
+      </article>
+      <article class="dest" id="w-d2" data-on="1250">
+        <h3><svg class="ic"><use href="#i-bell"/></svg>담임 선생님<small>안내</small></h3>
+        <div class="push"><img src="img/symbol-128.png" alt=""><p class="app"><span>AI 교무실</span><span>지금</span></p><b>상담 안내</b><span>3월 8일(월) 3교시 20307 학생이 상담실에서 상담을 받습니다</span></div>
+      </article>
+    </div>
+    <i hidden data-wire data-from="w-src" data-to="w-d1" data-on="250" data-shift="-9"></i><i hidden data-wire data-from="w-src" data-to="w-d2" data-on="450"></i>
+    <i hidden data-wire id="w-back" data-from="w-d1" data-to="w-src" data-shift="9" data-back data-manual></i>
+  </div>
+  <p class="stays"><svg class="ic"><use href="#i-lock"/></svg><b>오가지 않는 것</b><button type="button" data-stay><svg class="ic"><use href="#i-lock"/></svg>학생 이름</button><button type="button" data-stay><svg class="ic"><use href="#i-lock"/></svg>상담 내용</button><button type="button" data-stay><svg class="ic"><use href="#i-lock"/></svg>사유</button><button type="button" data-stay><svg class="ic"><use href="#i-lock"/></svg>위기 정보</button><em>상담실 PC 안에만 남습니다. 알림에는 날짜·교시·학번뿐입니다.</em></p>
+  <p class="more">그 사이 수업 교체가 생겨 다른 선생님이 그 시간을 맡게 되면, 그날 아침 새로 맡은 선생님께 동의 요청이 다시 갑니다. 상담이 취소되면 받았던 분 모두에게 「상담 취소」가 갑니다.</p>
+</section>
+
+<!-- 3. 지각·조퇴·외출 -->
+<section class="scene" id="pass">
+  <h2>조퇴를 한 번 적으면,<br><em>교실·가정·수위실이 함께 압니다</em></h2>
+  <p class="lede">담임 선생님이 AI 교무실 「지각·조퇴·외출」에 한 줄 적습니다. 종이 조퇴증을 쓰고, 교과 선생님께 말하고, 수위실에 전화하던 일이 <b>이 한 줄</b>로 끝납니다.</p>
+  <button class="again" type="button"><svg class="ic"><use href="#i-again"/></svg>다시 보기</button>
+  <div class="board">
+    <svg class="wires" aria-hidden="true"></svg>
+    <div class="do hub" id="p-src" data-hub data-on="0">
+      <p class="who"><svg class="ic"><use href="#i-pen"/></svg>담임 선생님 · 지각·조퇴·외출</p>
+      <p class="entry">2-3 7번 김하늘 · 조퇴 <small>오늘 13:20에 나감</small></p>
+      <p class="said">적는 것은 <b>반·번호·종류·시각·사유</b>. 한 번이면 됩니다.</p>
+      <div class="state" id="p-state" data-lit><p class="wait"><span class="dots"><i></i><i></i><i></i></span>아직 교문을 나가지 않음</p><p class="ok"><svg class="ic"><use href="#i-check"/></svg>13:21 나감 · 수위실에서 찍음</p></div>
+    </div>
+    <div class="leafs">
+      <article class="dest" id="p-d1" data-on="1050">
+        <h3><svg class="ic"><use href="#i-bell"/></svg>남은 시간 교과 선생님<small>그날 실제 시간표로</small></h3>
+        <div class="push"><img src="img/symbol-128.png" alt=""><p class="app"><span>AI 교무실</span><span>지금</span></p><b>2-3 7번 김하늘 조퇴</b><span>5교시부터 수업에 없어요</span></div>
+      </article>
+      <article class="dest" id="p-d2" data-on="1250">
+        <h3><svg class="ic"><use href="#i-letter"/></svg>학생과 보호자<small>확인증 · 주소나 QR로</small></h3>
+        <div class="paper"><div><b>명지중학교 조퇴 확인</b><p><strong>2학년 3반 7번 김*늘</strong><br>오늘 13:20 나감</p><span class="seal">담임 확인</span></div><svg class="qr" viewBox="0 0 21 21" aria-hidden="true" data-qr></svg></div>
+        <p class="note">종이 조퇴증 대신 학생이 자기 휴대폰으로 보여 줍니다. 그림 속 QR은 모양만 낸 것입니다.</p>
+      </article>
+      <article class="dest" id="p-d3" data-on="1450">
+        <h3><svg class="ic"><use href="#i-gate"/></svg>수위실<small>오늘 명단 · 로그인 없이</small></h3>
+        <div class="gate"><div><b>13:20 조퇴</b><p>2-3 7번 김*늘</p></div><button type="button" class="tap tapme" data-act data-wires="p-back" data-lights="p-state"><span class="n">나감</span><span class="y">13:21 나감</span></button></div>
+        <p class="note">수위실에서 큰 단추를 누르면 나간 시각이 담임 화면에도 찍힙니다.<span class="hint">수위실이 되어 [나감]을 눌러 보세요</span></p>
+      </article>
+    </div>
+    <i hidden data-wire data-from="p-src" data-to="p-d1" data-on="250"></i><i hidden data-wire data-from="p-src" data-to="p-d2" data-on="450"></i><i hidden data-wire data-from="p-src" data-to="p-d3" data-on="650"></i><i hidden data-wire id="p-back" data-from="p-d3" data-to="p-src" data-shift="9" data-back data-manual></i>
+  </div>
+  <p class="stays"><svg class="ic"><use href="#i-lock"/></svg><b>오가지 않는 것</b><button type="button" data-stay><svg class="ic"><use href="#i-lock"/></svg>사유</button><em>담임 화면에만 보입니다. 수위실·확인증의 이름은 「김*늘」처럼 가려집니다.</em></p>
+  <p class="more">외출한 학생이 돌아올 시각이 지나도 「돌아옴」이 없으면 담임 선생님께 알려 줍니다. 공식 출결은 지금처럼 나이스에 적습니다. <a href="tour.html#s-pass">기능 둘러보기에서 보기 →</a></p>
+</section>
+
+<!-- 4. 알림장 -->
+<section class="scene" id="news">
+  <h2>하던 일을 하면,<br><em>학부모 알림장이 채워집니다</em></h2>
+  <p class="lede">학부모용 알림장(<a href="https://mjms-news.vercel.app" target="_blank" rel="noopener">mjms-news.vercel.app</a>)을 따로 쓰는 분은 없습니다. 선생님들이 AI 교무실에서 하던 일 가운데 <b>공개해도 되는 것만</b> 골라 로그인 없는 알림장으로 나갑니다. 왼쪽 일을 하나씩 눌러 보세요.</p>
+  <button class="again" type="button"><svg class="ic"><use href="#i-again"/></svg>다시 보기</button>
+  <div class="board">
+    <svg class="wires" aria-hidden="true"></svg>
+    <div class="leafs in">
+      <button type="button" class="do small" id="s-1" data-act data-wires="sw-1" data-shot="letter" data-on="0"><svg class="ic"><use href="#i-letter"/></svg><b>가정통신문 「올리기」</b><small>학교 홈페이지 글을 읽어 온 초안을 담당 선생님이 확인</small></button>
+      <button type="button" class="do small" id="s-2" data-act data-wires="sw-2" data-shot="cal" data-on="300"><svg class="ic"><use href="#i-cal"/></svg><b>학사일정에 「알림장에 공개」 체크</b><small>체크한 일정만 나갑니다</small></button>
+      <button type="button" class="do small" id="s-3" data-act data-wires="sw-3" data-shot="lost" data-on="600"><svg class="ic"><use href="#i-box"/></svg><b>분실물 함에 넣기</b><small>사진 한 장과 주운 곳</small></button>
+      <button type="button" class="do small" id="s-4" data-act data-wires="sw-4" data-shot="tt" data-on="900"><svg class="ic"><use href="#i-swap"/></svg><b>수업 교체 확정</b><small>두 선생님이 수락을 마치면</small></button>
+    </div>
+    <article class="dest hub end" id="s-phone" data-hub data-on="950">
+      <h3><svg class="ic"><use href="#i-news"/></svg>학부모·학생 알림장<small>로그인 없이</small></h3>
+      <div class="phone shots" id="s-shots"><img data-shot="today" class="on" src="img/news/today.jpg" alt="실제 알림장 첫 화면 — 오늘 수업, 급식, 다가오는 일정, 새 가정통신문" width="824" height="1728" loading="lazy"><img data-shot="letter" src="img/news/letter.jpg" alt="실제 알림장의 가정통신문 목록" width="824" height="1728" loading="lazy"><img data-shot="cal" src="img/news/cal.jpg" alt="실제 알림장의 학사일정 달력" width="824" height="1728" loading="lazy"><img data-shot="lost" src="img/news/lost.jpg" alt="실제 알림장의 분실물함 — 보관 중인 물건 사진" width="824" height="1728" loading="lazy"><img data-shot="tt" src="img/news/tt.jpg" alt="실제 알림장의 2학년 3반 시간표 — 바뀐 수업은 굵은 남색" width="824" height="1728" loading="lazy"></div>
+      <p class="tabs" role="group" aria-label="알림장 화면 고르기"><button type="button" data-tab="today" class="on">오늘</button><button type="button" data-tab="letter">가정통신문</button><button type="button" data-tab="cal">일정</button><button type="button" data-tab="lost">분실물</button><button type="button" data-tab="tt">시간표</button></p>
+      <p class="note">2026년 12월 17일에 찍은 <b>명지중학교의 실제 알림장 화면</b>입니다. 누구나 로그인 없이 여는 공개 페이지입니다.</p>
+      <a class="open" href="https://mjms-news.vercel.app" target="_blank" rel="noopener">실제 알림장 열어 보기 ↗</a>
+    </article>
+    <i hidden data-wire id="sw-1" data-from="s-1" data-to="s-phone" data-on="100"></i><i hidden data-wire id="sw-2" data-from="s-2" data-to="s-phone" data-on="400"></i><i hidden data-wire id="sw-3" data-from="s-3" data-to="s-phone" data-on="700"></i><i hidden data-wire id="sw-4" data-from="s-4" data-to="s-phone" data-on="1000"></i>
+  </div>
+  <p class="stays"><svg class="ic"><use href="#i-lock"/></svg><b>오가지 않는 것</b><button type="button" data-stay><svg class="ic"><use href="#i-lock"/></svg>올리기 전 초안</button><button type="button" data-stay><svg class="ic"><use href="#i-lock"/></svg>선생님 이름</button><button type="button" data-stay><svg class="ic"><use href="#i-lock"/></svg>교체 사유</button><button type="button" data-stay><svg class="ic"><use href="#i-lock"/></svg>분실물 특징 칸</button><em>특징 칸은 주인을 확인할 때 쓰려고 교직원만 봅니다.</em></p>
+</section>
+
+<!-- 5. 전자칠판 -->
+<section class="scene" id="screen">
+  <h2>정해 두면,<br><em>교실 전자칠판이 스스로 바뀝니다</em></h2>
+  <p class="lede">칠판에 직접 보내는 안내도 있지만, 대부분은 <b>다른 일을 하면 따라옵니다</b>. 교실에 가서 켜거나 붙일 것이 없습니다. 왼쪽 일을 하나씩 눌러 보세요.</p>
+  <button class="again" type="button"><svg class="ic"><use href="#i-again"/></svg>다시 보기</button>
+  <div class="board rows">
+    <svg class="wires" aria-hidden="true"></svg>
+    <div class="pairs">
+      <div class="pair">
+        <button type="button" class="do small" id="b-1" data-act data-wires="bw-1" data-lights="b-d1" data-on="0"><svg class="ic"><use href="#i-swap"/></svg><b>수업 교체 확정</b><small>신청하고 수락한 것이 전부</small></button>
+        <article class="dest" id="b-d1" data-on="1050">
+          <h3><svg class="ic"><use href="#i-board"/></svg>아침 8시 45분, 그 반 칠판<small>귀퉁이 쪽지</small></h3>
+          <div class="screen"><p class="clock"><small>2학년 3반</small><b>8:45</b></p><p class="memo"><small>오늘 바뀐 수업</small><b>3교시 과학→국어<br>(2학년 3반 교실)</b></p></div>
+        </article>
+      </div>
+      <div class="pair">
+        <button type="button" class="do small" id="b-2" data-act data-wires="bw-2" data-lights="b-d2" data-on="300"><svg class="ic"><use href="#i-cal"/></svg><b>고사 시간표 · 담임 카드 저장</b><small>결시·별도 고사실은 담임이 휴대폰에서</small></button>
+        <article class="dest" id="b-d2" data-on="1350">
+          <h3><svg class="ic"><use href="#i-board"/></svg>고사 시간, 그 교실 칠판<small>「고사 화면」 · 2초 안쪽</small></h3>
+          <div class="screen"><img src="img/board/exam.jpg" alt="교실 칠판의 고사 화면 — 교시별 과목과 코드, 응시 현황(예시 화면)" loading="lazy" width="1600" height="900"></div>
+        </article>
+      </div>
+      <div class="pair">
+        <button type="button" class="do small" id="b-3" data-act data-wires="bw-3" data-lights="b-d3" data-on="600"><svg class="ic"><use href="#i-box"/></svg><b>분실물 함에 넣기</b><small>알림장에 나간 그 사진 그대로</small></button>
+        <article class="dest" id="b-d3" data-on="1650">
+          <h3><svg class="ic"><use href="#i-board"/></svg>점심시간, 모든 교실 칠판<small>분실물 띠</small></h3>
+          <div class="screen"><img src="img/board/lunch.jpg" alt="교실 칠판 아래쪽에 보관 중인 분실물 사진이 줄지어 지나가는 화면(예시 화면)" loading="lazy" width="1600" height="900"></div>
+        </article>
+      </div>
+    </div>
+    <i hidden data-wire id="bw-1" data-from="b-1" data-to="b-d1" data-on="250"></i><i hidden data-wire id="bw-2" data-from="b-2" data-to="b-d2" data-on="550"></i><i hidden data-wire id="bw-3" data-from="b-3" data-to="b-d3" data-on="850"></i>
+  </div>
+  <p class="stays"><svg class="ic"><use href="#i-lock"/></svg><b>오가지 않는 것</b><button type="button" data-stay><svg class="ic"><use href="#i-lock"/></svg>선생님 이름</button><button type="button" data-stay><svg class="ic"><use href="#i-lock"/></svg>교체 사유</button><em>학생이 보는 화면이라 쪽지에는 과목과 교실만 적힙니다.</em></p>
+  <p class="more">비 오는 날 체육 선생님이 수업 장소를 고르면 그 반 칠판 쪽지와 담임 선생님 넵이 함께 갑니다. AI 해죠에게 「2학년 전체 칠판에 내일 8시 20분에 띄워 줘」라고 말해도 됩니다. <a href="tour.html#s-board">칠판에 직접 보내기 →</a></p>
+</section>
+
+<!-- 생기부 점검 -->
+<section class="scene" id="record">
+  <h2>수정 요청을 적으면,<br><em>알림도 점검표도 따라옵니다</em></h2>
+  <p class="lede">생기부를 점검하다 고칠 곳을 보면 메뉴 「생기부 점검」의 <b>「적기」에 한 번</b> 적습니다. 고칠 선생님께 <b>알림</b>이 가고, 내가 낼 <b>2·3차 점검표</b>에는 그 요청이 저절로 들어갑니다. 따로 전하고, 따로 옮겨 적던 일입니다.</p>
+  <button class="again" type="button"><svg class="ic"><use href="#i-again"/></svg>다시 보기</button>
+  <div class="board">
+    <svg class="wires" aria-hidden="true"></svg>
+    <div class="do hub" id="r-src" data-hub data-on="0">
+      <p class="who"><svg class="ic"><use href="#i-clip"/></svg>점검하는 선생님 · 생기부 점검 「적기」</p>
+      <p class="entry">2차 · 3학년 2반 15번 · 교과세특(국어) <small>학생은 학년·반·번호로만 적습니다</small></p>
+      <div class="state" id="r-state" data-lit>
+        <p class="wait"><span class="dots"><i></i><i></i><i></i></span>고침을 기다리는 중</p>
+        <p class="ok"><svg class="ic"><use href="#i-check"/></svg>「생기부 고침 1건」 도착 · 다시 보고 [확인]</p>
+      </div>
+    </div>
+    <div class="leafs">
+      <article class="dest" id="r-d1" data-on="1050">
+        <h3><svg class="ic"><use href="#i-bell"/></svg>고칠 선생님<small>넵 알림 · 건수만</small></h3>
+        <div class="push"><img src="img/symbol-128.png" alt=""><p class="app"><span>AI 교무실</span><span>지금</span></p><b>생기부 수정 요청 1건</b><span>고쳐 주실 생기부 수정 요청이 1건 있어요.</span><button type="button" class="btn tapme" data-act data-wires="r-back" data-lights="r-state"><span class="n">고침</span><span class="y">고침 누름</span></button></div>
+        <p class="note">메뉴 옆에도 빨간 숫자가 뜹니다. 넵의 「나에게 온 요청 보기」로 들어가 내용을 보고, NEIS에서 고친 뒤 <b>[고침]</b>을 누릅니다.<span class="hint">고칠 선생님이 되어 [고침]을 눌러 보세요</span></p>
+      </article>
+      <article class="dest" id="r-d2" data-on="1250">
+        <h3><svg class="ic"><use href="#i-clip"/></svg>내 2차 점검표<small>볼 때마다 지금 것으로</small></h3>
+        <div class="paper"><div><b>2차 항목별 점검표 · 3학년 2반</b><p><strong>15번 교과세특(국어): 문장 끝 마침표 빠짐</strong><br>내 2차 수정 요청 1건 · 자동으로 들어가요</p><span class="seal">한글 파일로</span></div></div>
+        <p class="note">학교 양식 그대로 채워진 한글 파일을 받아 내면 됩니다. 요청을 지우거나 더 적어도 다시 옮길 것이 없습니다.</p>
+      </article>
+    </div>
+    <i hidden data-wire data-from="r-src" data-to="r-d1" data-on="250" data-shift="-9"></i><i hidden data-wire data-from="r-src" data-to="r-d2" data-on="450"></i>
+    <i hidden data-wire id="r-back" data-from="r-d1" data-to="r-src" data-shift="9" data-back data-manual></i>
+  </div>
+  <p class="stays"><svg class="ic"><use href="#i-lock"/></svg><b>오가지 않는 것</b><button type="button" data-stay><svg class="ic"><use href="#i-lock"/></svg>학생 이름</button><button type="button" data-stay><svg class="ic"><use href="#i-lock"/></svg>요청 글</button><button type="button" data-stay><svg class="ic"><use href="#i-lock"/></svg>적은 분 이름</button><em>알림에는 건수만 실립니다. 요청 글은 적은 분과 고칠 분만 메뉴 안에서 봅니다.</em></p>
+  <p class="more">학생 이름은 어디에도 저장하지 않습니다. 근무 시간 밖에 적은 요청은 다음 근무일 아침에 알립니다. 2차·3차 요청과 점검표는 정해진 점검 기간에만 적을 수 있습니다.</p>
+</section>
+
+<!-- 한눈에 -->
+<section class="sum" id="sum">
+  <h2>이어지되, 넘어가지 않습니다</h2>
+  <p>이어 놓을수록 조심할 것은 「어디까지 보내느냐」입니다. 여섯 길 모두 받는 분이 움직이는 데 필요한 것만 지나가고, 나머지는 적은 자리에 남습니다.</p>
+  <div class="table">
+    <div class="row"><h3><svg class="ic"><use href="#i-health"/></svg>보건일지</h3><p class="go">학년-반-번호, 들어온·나간 시각, 침상안정 여부</p><p class="no">학생 이름, 증상, 처치 내용</p></div>
+    <div class="row"><h3><svg class="ic"><use href="#i-talk"/></svg>위노트</h3><p class="go">날짜, 교시, 학번, 교과 선생님의 동의 여부</p><p class="no">학생 이름, 상담 내용, 사유, 위기 정보</p></div>
+    <div class="row"><h3><svg class="ic"><use href="#i-gate"/></svg>수위실 · 확인증</h3><p class="go">학년-반-번호, 가린 이름, 종류, 나가고 돌아온 시각</p><p class="no">사유, 온전한 이름</p></div>
+    <div class="row"><h3><svg class="ic"><use href="#i-news"/></svg><a href="https://mjms-news.vercel.app" target="_blank" rel="noopener" style="color:inherit">알림장 ↗</a></h3><p class="go">올린 가정통신문, 공개 체크한 일정, 급식, 보관 중인 분실물, 학급 시간표의 바뀐 과목</p><p class="no">초안, 선생님 이름, 교체 사유, 분실물 특징 칸</p></div>
+    <div class="row"><h3><svg class="ic"><use href="#i-board"/></svg>전자칠판</h3><p class="go">바뀐 교시의 과목과 교실, 고사 시간표, 분실물 사진과 보관 장소</p><p class="no">선생님 이름, 교체 사유</p></div>
+    <div class="row"><h3><svg class="ic"><use href="#i-clip"/></svg>생기부 점검</h3><p class="go">알림에는 건수, 점검표에는 내가 적은 요청(학년·반·번호)</p><p class="no">학생 이름, 알림 속 요청 글과 적은 분 이름</p></div>
+  </div>
+  <p class="more">보건일지와 위노트는 보건실·상담실 PC에서 쓰는 별도 프로그램입니다. AI 교무실과는 미리 정해 둔 항목만 주고받고, 정하지 않은 항목이 실려 오면 받지 않습니다.</p>
+  <p class="ends"><a class="cta" href="tour.html">기능 둘러보기</a><a class="cta ghost" href="visit.html">체험판으로 써 보기</a><a class="cta ghost" href="index.html">소개 첫 화면</a></p>
+</section>
+
+</main>
+<footer>
+  <p>화면 속 이름·번호·날짜는 모두 지어낸 예시입니다. 알림장 휴대폰 속 화면만 명지중학교의 실제 공개 알림장을 찍은 것입니다.</p>
+  <p class="by"><img src="img/yeol.png" alt="" width="50" height="56"><span data-i18n="by">만든이 <b>명지중학교 이승열</b></span></p>
+</footer>
+
+<script src="linked.en.js"></script>
+<script>
+// 영어로 볼 때: 글 덩어리(문장 단위 요소)의 한국어 HTML을 linked.en.js의 짝으로 바꿔 끼운다. 아이콘은 {i-이름}으로 적는다.
+// 못 찾은 글은 한국어로 남고 window.I18N_MISSING에 모인다(영어로 열어 한글이 남은 곳 확인).
+(function () {
+  var HAN = /[가-힣]/, MISS = (window.I18N_MISSING = []), KEYS = (window.I18N_KEYS = []);
+  function norm(h) { return h.replace(/<svg class="ic"><use href="#(i-[a-z]+)"><\/use><\/svg>/g, "{$1}").replace(/\s+/g, " ").trim(); }
+  function back(h) { return h.replace(/\{(i-[a-z]+)\}/g, '<svg class="ic"><use href="#$1"/></svg>'); }
+  var map = {};
+  (window.LINKED_EN || []).forEach(function (p) { map[norm(p[0])] = p[1]; });
+  var EN = window.LANG === "en", COLLECT = /[?&]i18nkeys=1/.test(location.search);
+  if (!EN && !COLLECT) { if (window.LANGSW) LANGSW.apply(); return; }
+  var INLINE = { B: 1, EM: 1, STRONG: 1, BR: 1, SMALL: 1, SPAN: 1, A: 1, svg: 1, I: 1 };
+  function unit(el) {
+    var own = false, i, c;
+    for (i = 0; i < el.childNodes.length; i++) { c = el.childNodes[i]; if (c.nodeType === 3 && HAN.test(c.nodeValue)) own = true; }
+    if (!own) return false;
+    for (i = 0; i < el.children.length; i++) { c = el.children[i]; if (!INLINE[c.tagName] || c.id || c.hasAttribute("data-act") || c.hasAttribute("data-stay") || c.hasAttribute("data-tab")) return false; }
+    return true;
+  }
+  function put(k, set) { KEYS.push(k); if (map[k] != null) { if (EN) set(map[k]); } else MISS.push(k); }
+  function attrs(el) {
+    ["alt", "aria-label", "title"].forEach(function (a) { var v = el.getAttribute && el.getAttribute(a); if (v && HAN.test(v)) put(norm(v), function (en) { el.setAttribute(a, en); }); });
+  }
+  function walk(n) {
+    if (n.nodeType === 3) { if (HAN.test(n.nodeValue)) put(norm(n.nodeValue), function (en) { n.nodeValue = en; }); return; }
+    if (n.nodeType !== 1 || n.tagName === "SCRIPT" || n.tagName === "STYLE" || n.tagName === "TEMPLATE" || n.hasAttribute("data-i18n")) return;
+    attrs(n);
+    if (unit(n)) { put(norm(n.innerHTML), function (en) { n.innerHTML = back(en); }); return; }
+    Array.prototype.slice.call(n.childNodes).forEach(walk);
+  }
+  walk(document.body);
+  put(norm(document.title), function (en) { document.title = en; });
+  var md = document.querySelector('meta[name="description"]');
+  if (md) put(norm(md.getAttribute("content")), function (en) { md.setAttribute("content", en); });
+  if (window.LANGSW) LANGSW.apply();
+})();
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  var still = /[?&]still=1/.test(location.search) || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var wide = matchMedia("(min-width: 900px)");
+  if (still) document.documentElement.classList.add("still");
+
+  // 확인증 QR: 모양만(읽히지 않는다) — 세 귀퉁이 네모 + 고정된 무늬
+  Array.prototype.forEach.call(document.querySelectorAll("[data-qr]"), function (svg) {
+    var s = 7, out = "";
+    function rnd() { s = (s * 16807) % 2147483647; return s / 2147483647; }
+    function eye(x, y) { return '<path fill="#0e1c30" d="M' + x + " " + y + 'h7v7h-7z"/><path fill="#f6f9fc" d="M' + (x + 1) + " " + (y + 1) + 'h5v5h-5z"/><path fill="#0e1c30" d="M' + (x + 2) + " " + (y + 2) + 'h3v3h-3z"/>'; }
+    for (var y = 0; y < 21; y++) for (var x = 0; x < 21; x++) {
+      var corner = (x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12);
+      if (!corner && rnd() > .52) out += '<path fill="#0e1c30" d="M' + x + " " + y + 'h1v1h-1z"/>';
+    }
+    svg.innerHTML = out + eye(0, 0) + eye(14, 0) + eye(0, 14);
+  });
+
+  var scenes = Array.prototype.map.call(document.querySelectorAll(".scene"), function (scene) {
+    var board = scene.querySelector(".board"), svg = board.querySelector(".wires");
+    var wires = Array.prototype.map.call(board.querySelectorAll("[data-wire]"), function (w) {
+      var base = document.createElementNS(NS, "path"), pulse = document.createElementNS(NS, "path");
+      base.setAttribute("class", "base"); pulse.setAttribute("class", "pulse" + (w.hasAttribute("data-back") ? " back" : ""));
+      pulse.setAttribute("pathLength", "100");
+      svg.appendChild(base); svg.appendChild(pulse);
+      return { id: w.id, manual: w.hasAttribute("data-manual"), a: document.getElementById(w.getAttribute("data-from")), b: document.getElementById(w.getAttribute("data-to")), at: +w.getAttribute("data-on") || 0, shift: +w.getAttribute("data-shift") || 0, base: base, pulse: pulse };
+    });
+    var steps = Array.prototype.map.call(scene.querySelectorAll("[data-on]:not([data-wire])"), function (el) { return { el: el, at: +el.getAttribute("data-on") || 0 }; });
+    // 손으로 누르는 것: [data-act]를 누르면 data-wires의 선에 빛이 흐르고 data-lights가 켜진다
+    var acts = Array.prototype.slice.call(scene.querySelectorAll("[data-act]"));
+    var lits = Array.prototype.slice.call(scene.querySelectorAll("[data-lit]"));
+    function ids(el, k) { return (el.getAttribute(k) || "").split(",").filter(Boolean); }
+    function fire(w) { w.pulse.classList.remove("on"); void w.pulse.getBoundingClientRect(); w.pulse.classList.add("on"); w.base.classList.add("on"); }
+    // 알림장 휴대폰: 실제 화면 다섯 장 가운데 하나를 보인다
+    var shots = scene.querySelector(".shots");
+    function show(k) {
+      if (!shots) return;
+      Array.prototype.forEach.call(shots.children, function (im) { im.classList.toggle("on", im.getAttribute("data-shot") === k); });
+      Array.prototype.forEach.call(scene.querySelectorAll("[data-tab]"), function (t) { t.classList.toggle("on", t.getAttribute("data-tab") === k); });
+    }
+    Array.prototype.forEach.call(scene.querySelectorAll("[data-tab]"), function (t) { t.addEventListener("click", function () { show(t.getAttribute("data-tab")); }); });
+    acts.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var hint = (btn.closest(".dest") || scene).querySelector(".hint"); if (hint) hint.classList.add("gone");
+        btn.classList.remove("on"); void btn.offsetWidth; btn.classList.add("on");
+        wires.forEach(function (w) { if (ids(btn, "data-wires").indexOf(w.id) >= 0) fire(w); });
+        if (btn.hasAttribute("data-shot")) timers.push(setTimeout(function () { show(btn.getAttribute("data-shot")); }, still ? 0 : 820));
+        ids(btn, "data-lights").forEach(function (id) {
+          var t = document.getElementById(id); if (!t) return;
+          t.classList.remove("on"); void t.offsetWidth;
+          timers.push(setTimeout(function () { t.classList.add("on"); }, still ? 0 : 820));
+        });
+      });
+    });
+    var timers = [];
+
+    function box(el, o) { var r = el.getBoundingClientRect(); return { left: r.left - o.left, right: r.right - o.left, top: r.top - o.top, bottom: r.bottom - o.top, cy: (r.top + r.bottom) / 2 - o.top }; }
+    function n(v) { return Math.round(v * 10) / 10; }
+    function draw() {
+      var o = board.getBoundingClientRect();
+      svg.setAttribute("viewBox", "0 0 " + n(o.width) + " " + n(o.height));
+      wires.forEach(function (w) {
+        var A = box(w.a, o), B = box(w.b, o), sh = w.shift, d;
+        if (wide.matches) {
+          // 왼쪽 것의 오른쪽 가운데 → 오른쪽 것의 왼쪽 가운데, 부드러운 곡선
+          var fwd = A.left < B.left, L = fwd ? A : B, R = fwd ? B : A;
+          var x1 = n(L.right), y1 = n(L.cy + sh), x2 = n(R.left), y2 = n(R.cy + sh), mx = n((x1 + x2) / 2);
+          d = fwd ? "M" + x1 + " " + y1 + " C" + mx + " " + y1 + " " + mx + " " + y2 + " " + x2 + " " + y2
+                  : "M" + x2 + " " + y2 + " C" + mx + " " + y2 + " " + mx + " " + y1 + " " + x1 + " " + y1;
+        } else {
+          var ah = w.a.hasAttribute("data-hub"), bh = w.b.hasAttribute("data-hub");
+          if (ah || bh) {
+            // 줄기(hub)에서 왼쪽 여백을 타고 내려가(올라가) 가지(leaf)의 왼쪽 가운데로 꺾인다
+            var hub = ah ? A : B, leaf = ah ? B : A, above = hub.cy < leaf.cy, r = 12;
+            var tx = n(hub.left + 17 + sh), hy = n(above ? hub.bottom : hub.top), ly = n(leaf.cy + sh), vy = n(ly + (above ? -r : r)), lx = n(leaf.left);
+            d = ah ? "M" + tx + " " + hy + " V" + vy + " Q" + tx + " " + ly + " " + (tx + r) + " " + ly + " H" + lx
+                   : "M" + lx + " " + ly + " H" + (tx + r) + " Q" + tx + " " + ly + " " + tx + " " + vy + " V" + hy;
+          } else {
+            var down = A.top < B.top, U = down ? A : B, D = down ? B : A, x = n(U.left + 28 + sh);
+            d = down ? "M" + x + " " + n(U.bottom) + " V" + n(D.top) : "M" + x + " " + n(D.top) + " V" + n(U.bottom);
+          }
+        }
+        w.base.setAttribute("d", d); w.pulse.setAttribute("d", d);
+      });
+    }
+    function all(on) {
+      steps.forEach(function (s) { s.el.classList.toggle("on", on); });
+      acts.concat(lits).forEach(function (el) { if (!el.hasAttribute("data-on")) el.classList.toggle("on", on); });
+      Array.prototype.forEach.call(scene.querySelectorAll(".hint"), function (h) { h.classList.toggle("gone", on); });
+      wires.forEach(function (w) { w.base.classList.toggle("on", on); w.pulse.classList.remove("on"); });
+    }
+    function play() {
+      timers.forEach(clearTimeout); timers = [];
+      all(false); board.classList.add("armed"); show("today");
+      void board.offsetWidth;
+      steps.forEach(function (s) { timers.push(setTimeout(function () { s.el.classList.add("on"); }, s.at)); });
+      wires.forEach(function (w) { if (!w.manual) timers.push(setTimeout(function () { w.pulse.classList.add("on"); w.base.classList.add("on"); }, w.at)); });
+    }
+    scene.querySelector(".again").addEventListener("click", play);
+    if (still) all(true); else board.classList.add("armed");
+    return { scene: scene, board: board, draw: draw, play: play };
+  });
+
+  // 오가지 않는 것: 눌러도 넘어가지 않는다
+  Array.prototype.forEach.call(document.querySelectorAll(".stays"), function (box) {
+    var em = box.querySelector("em"), orig = em.textContent, t;
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-stay]"); if (!b) return;
+      b.classList.remove("no"); void b.offsetWidth; b.classList.add("no");
+      em.textContent = L("「" + b.textContent.trim() + "」 — 여기서 넘어가지 않습니다.", "“" + b.textContent.trim() + "” — this never crosses over."); em.classList.add("said");
+      clearTimeout(t); t = setTimeout(function () { em.textContent = orig; em.classList.remove("said"); b.classList.remove("no"); }, 2600);
+    });
+  });
+  // 별에 손을 올리면 그 선이 밝아진다
+  Array.prototype.forEach.call(document.querySelectorAll(".sky a[data-k]"), function (a) {
+    var k = document.getElementById(a.getAttribute("data-k"));
+    function hot(on) { return function () { k.classList.toggle("hot", on); }; }
+    a.addEventListener("pointerenter", hot(true)); a.addEventListener("pointerleave", hot(false));
+    a.addEventListener("focus", hot(true)); a.addEventListener("blur", hot(false));
+  });
+
+  function drawAll() { scenes.forEach(function (s) { s.draw(); }); }
+  drawAll();
+  if (window.ResizeObserver) { var ro = new ResizeObserver(drawAll); scenes.forEach(function (s) { ro.observe(s.board); }); }
+  window.addEventListener("resize", drawAll);
+  window.addEventListener("load", drawAll);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawAll);
+
+  if (!still) {
+    if (!window.IntersectionObserver) { scenes.forEach(function (s) { s.board.classList.remove("armed"); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        scenes.forEach(function (s) { if (s.board === e.target) s.play(); });
+      });
+    }, { rootMargin: "0px 0px -28% 0px", threshold: 0.12 });
+    scenes.forEach(function (s) { io.observe(s.board); });
+  }
+})();
+</script>
+</body>
+</html>
