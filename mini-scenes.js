@@ -1,4 +1,4 @@
-/* AI 교무실 짧은 연수(약 35분) — 전자칠판 · 분실물 함 · 넵 · PC 설치본 · AI 버튼
+/* AI 교무실 짧은 연수(약 40분) — 전자칠판 · 분실물 함 · 넵 · PC 설치본 · AI 버튼 · 저절로 이어지는 것들(linked-scenes.js)
  * 연수 발표와 같은 엔진(deck.js)과 같은 화면 그림(img/*.jpg, 412×864 기준 좌표)을 쓴다. 동그라미 자리는 img/rects.js의 R(화면, 키).
  * 교실 칠판 그림은 img/board/*.jpg(1600×900). 발표 멘트(notes)는 N(노트)·P(발표자 창)에서 보인다.
  */
@@ -314,7 +314,7 @@
     notes: "시작 전부터 이 화면을 띄워 둡니다. <b>휴대폰 카메라로 QR을 찍어 AI 교무실을 열어 두시라고</b> 안내합니다. 오늘은 짧게 다섯 가지 — <b>교실 전자칠판에 띄우기</b>(시험 날 담임 선생님이 할 일 포함), 새로 열린 <b>분실물 함</b>, 10월 18일에 메신저처럼 바뀐 <b>넵</b>, 10월 19일에 생긴 <b>PC 설치본</b>, 그리고 아래 탭 가운데 <b>AI 버튼</b>입니다. 듣기만 하기보다 휴대폰으로 함께 눌러 보는 시간이라고 말씀드립니다.",
     html: darkBg("cover") +
       '<div class="abs cv-brand"><img src="img/symbol-128.png" alt=""><div><small>MYONGJI MIDDLE SCHOOL</small><b>AI 교무실</b></div></div>' +
-      '<p class="abs cv-kicker">교직원 연수 · 약 35분</p>' +
+      '<p class="abs cv-kicker">교직원 연수 · 약 40분</p>' +
       '<h1 class="abs cv-title"><span class="ln">칠판, 분실물, 넵,</span><span class="ln">그리고 <em>AI 버튼</em></span></h1>' +
       '<div class="abs cv-three"><span><i>1</i>전자칠판·시험 날</span><span><i>2</i>분실물 함</span><span><i>3</i>넵</span><span><i>4</i>PC 설치본</span><span><i>5</i>AI 버튼</span></div>' +
       '<p class="abs cv-lead">휴대폰 카메라로 오른쪽 <b>QR</b>을 찍어 열어 두세요.</p>' +
@@ -338,7 +338,7 @@
 
   practice({
     id: "map", part: 0, num: null, label: "오늘 볼 세 곳", min: 1, trans: "whip",
-    chips: [{ t: "오늘 순서" }, { t: "약 35분", c: "ghost" }], title: "오늘은 <em>네 곳</em>만 기억하세요",
+    chips: [{ t: "오늘 순서" }, { t: "약 40분", c: "ghost" }], title: "오늘은 <em>네 곳</em>만 기억하세요",
     steps: [
       { t: '더보기 → 도구의 <span class="k">전자칠판 알림</span> · 교실 칠판에 안내·쪽지·긴급', s: 0, r: R("more-tools", "board") },
       { t: '더보기 → 학생의 <span class="k">분실물 함</span> · 사진 한 장으로 넣고, 돌려주고', s: 0, r: R("more-tools", "lost") },
@@ -792,6 +792,9 @@
   // ════════════════════════════════════════════════════════════
   // 마무리
   // ════════════════════════════════════════════════════════════
+  // 저절로 이어지는 것들(보건일지·위노트·수위실·알림장·전자칠판·생기부 점검) — 연수 발표와 같은 여덟 장면(linked-scenes.js), 마무리 앞에
+  if (window.LINKED_SCENES) window.LINKED_SCENES(D, { part: 6 });
+
   var DO = [
     ["1", "칠판에 쪽지 하나", "더보기 → 전자칠판 알림 → 쪽지 → 「내 반」", ""],
     ["2", "시험 날 아침엔 결시 입력", "전자칠판 알림 맨 위 카드 → 번호 누르기 → 저장(담임)", ""],
