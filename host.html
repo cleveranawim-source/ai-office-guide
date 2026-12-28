@@ -96,7 +96,7 @@ section { display: grid; gap: 12px; min-width: 0; }
 <header class="hero"><div class="in">
   <div class="hrow"><small data-i18n="kick">AI 교무실 · 다른 학교 연수를 여는 분께</small><div data-lang-switch></div></div>
   <h1 data-i18n="h1">연수 진행 꾸러미</h1>
-  <p data-i18n="lead">소개 발표(약 45분) → <b>체험 20분</b> → 질문 10분. 발표 화면과 체험 안내는 같은 QR 하나로 이어집니다. 비밀번호는 저장소에 두지 않으니, 아래 칸에 넣고 [소개 발표 열기]를 누르면 발표의 체험판 장면에 크게 뜹니다(이 컴퓨터에 기억하지 않음).</p>
+  <p data-i18n="lead">소개 발표(약 60분) → <b>체험 20분</b> → 질문 10분. 발표 화면과 체험 안내는 같은 QR 하나로 이어집니다. 비밀번호는 저장소에 두지 않으니, 아래 칸에 넣고 [소개 발표 열기]를 누르면 발표의 체험판 장면에 크게 뜹니다(이 컴퓨터에 기억하지 않음).</p>
   <div class="pwbox"><label for="pw" data-i18n="pwL">체험판 비밀번호</label><input id="pw" type="text" autocomplete="off" spellcheck="false" placeholder="입력" data-i18n-attr="placeholder:pwPh"></div>
   <div class="acts">
     <a class="btn" id="go-intro" href="intro.html" target="_blank" rel="noopener" data-i18n="goIntro">소개 발표 열기 ↗</a>
@@ -134,7 +134,7 @@ section { display: grid; gap: 12px; min-width: 0; }
   <div data-k="_desc">For anyone running an AI Teachers' Office session at another school: running order, checks before you start, and scenes to jump to for questions</div>
   <div data-k="kick">AI Teachers' Office · for anyone running a session at another school</div>
   <div data-k="h1">Facilitator kit</div>
-  <div data-k="lead">Introduction talk (about 45 min) → <b>20 min hands-on</b> → 10 min questions. The talk and the demo guide share one QR code. The password isn't stored anywhere on this site: type it in the box below and press [Open the talk], and it shows large on the talk's demo scene (it isn't saved on this computer).</div>
+  <div data-k="lead">Introduction talk (about 60 min) → <b>20 min hands-on</b> → 10 min questions. The talk and the demo guide share one QR code. The password isn't stored anywhere on this site: type it in the box below and press [Open the talk], and it shows large on the talk's demo scene (it isn't saved on this computer).</div>
   <div data-k="pwL">Demo password</div>
   <div data-k="pwPh">Enter</div>
   <div data-k="goIntro">Open the talk ↗</div>
@@ -159,6 +159,7 @@ section { display: grid; gap: 12px; min-width: 0; }
 <script src="missions.js"></script>
 <script src="asks.js"></script>
 <script>if (window.LANG === "en") document.write('<script src="intro-scenes.en.js"><\/script>');</script>
+<script src="linked-scenes.js"></script>
 <script src="intro-scenes.js"></script>
 <script>
 (function () {
